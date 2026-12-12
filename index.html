@@ -526,20 +526,6 @@
         <a href="#darkroom-gallery" class="hover:text-sky-600 transition-colors">04. 暗房画廊</a>
         <a href="#winter-studio" class="hover:text-sky-600 transition-colors">05. 纪念工坊</a>
       </nav>
-
-      <!-- 右侧低调优雅的「换图」相机按钮 -->
-      <button
-        id="open-config-btn"
-        type="button"
-        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/75 backdrop-blur-md border border-white/90 text-xs font-sans text-[#1E293B] hover:text-sky-700 hover:bg-white transition-all shadow-xs cursor-pointer"
-        title="一键替换页面图片素材"
-      >
-        <svg class="w-3.5 h-3.5 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-        </svg>
-        <span>换图</span>
-      </button>
     </div>
   </header>
 
@@ -2727,7 +2713,8 @@
      * 9. 一键换图素材替换抽屉
      * =========================================================================
      */
-    document.getElementById('open-config-btn').addEventListener('click', openConfigDrawer);
+    const openConfigBtn = document.getElementById('open-config-btn');
+    if (openConfigBtn) openConfigBtn.addEventListener('click', openConfigDrawer);
 
     function openConfigDrawer() {
       document.getElementById('cfg-hero-main').value = IMAGE_CONFIG.hero.main;
