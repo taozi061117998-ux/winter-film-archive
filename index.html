@@ -992,7 +992,7 @@
                   </p>
                   <div class="mt-1.5 flex items-center justify-center gap-2">
                     <img
-                      src="https://commons.wikimedia.org/wiki/Special:FilePath/Winter-signature.png"
+                      src="./image/remote/winter-signature.png"
                       alt="Winter Signature"
                       loading="lazy"
                       onerror="this.style.display='none'"
@@ -1324,26 +1324,26 @@
      */
     const DEFAULT_IMAGE_CONFIG = {
       hero: {
-        main: "https://commons.wikimedia.org/wiki/Special:FilePath/250315-16_aespa_Winter_06.jpg?width=960",
-        sub1: "https://commons.wikimedia.org/wiki/Special:FilePath/WINTER_(%EC%9C%88%ED%84%B0)_%E2%80%93_POLO_RALPH_LAUREN_%E2%80%93_2025.03.26_%E2%80%93_P1.jpg?width=960",
-        sub2: "https://commons.wikimedia.org/wiki/Special:FilePath/250315-16_aespa_Winter_01.jpg?width=960"
+        main: "./image/remote/hero-main.jpg",
+        sub1: "./image/remote/hero-sub1.jpg",
+        sub2: "./image/remote/hero-sub2.jpg"
       },
       eras: {
-        savage: "https://commons.wikimedia.org/wiki/Special:FilePath/Winter_for_Eternal_Return_%C3%97_aespa_collaboration_BTS_photoshoot.jpg",
-        spicy: "https://commons.wikimedia.org/wiki/Special:FilePath/230601_Winter_(aespa).jpg",
-        drama: "https://commons.wikimedia.org/wiki/Special:FilePath/Aespa's_Winter_8.jpg?width=960",
-        supernova: "https://commons.wikimedia.org/wiki/Special:FilePath/241005_Winter_K-Link_Festival_02.jpg",
-        whiplash: "https://assets-metrostyle.abs-cbn.com/prod/metrostyle/attachments/7c12c2d6-2bbf-4925-bd1b-7aaf83b4f191_winter%202.jpg"
+        savage: "./image/remote/era-savage.jpg",
+        spicy: "./image/remote/era-spicy.jpg",
+        drama: "./image/remote/era-drama.jpg",
+        supernova: "./image/remote/era-supernova.jpg",
+        whiplash: "./image/remote/era-whiplash.jpg"
       },
       gallery: [
-        "https://commons.wikimedia.org/wiki/Special:FilePath/250315-16_aespa_Winter_03.jpg?width=960",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/250315-16_aespa_Winter_05.jpg?width=960",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/250315-16_aespa_Winter_02.jpg?width=960",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/250315-16_aespa_Winter_04.jpg?width=960",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/250315-16_aespa_Winter_07.jpg?width=960",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/250111_aespa_Winter_02.jpg?width=960",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Aespa_(54295363203).jpg?width=960",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Aespa_(54295994548).jpg?width=960",
+        "./image/remote/gallery-01.jpg",
+        "./image/remote/gallery-02.jpg",
+        "./image/remote/gallery-03.jpg",
+        "./image/remote/gallery-04.jpg",
+        "./image/remote/gallery-05.jpg",
+        "./image/remote/gallery-06.jpg",
+        "./image/remote/gallery-07.jpg",
+        "./image/remote/gallery-08.jpg",
         "./image/665526B477C2C678458BC877456B9A02.png",
         "./image/6DCCF1A6592B5601B93CADE34025BD07.png",
         "./image/98BDF09567E6CF4558C352A276C201A9.png",
@@ -1358,12 +1358,12 @@
         "./image/FF7E97945736DB3FD983CF96592B4C11.png"
       ],
       photocards: [
-        "https://commons.wikimedia.org/wiki/Special:FilePath/WINTER_(%EC%9C%88%ED%84%B0)_%E2%80%93_POLO_RALPH_LAUREN_%E2%80%93_2025.03.26_%E2%80%93_P3.jpg?width=960",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/WINTER_(%EC%9C%88%ED%84%B0)_%E2%80%93_POLO_RALPH_LAUREN_%E2%80%93_2025.03.26_%E2%80%93_P4.jpg?width=960",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/250111_aespa_Winter_03.jpg?width=960",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Aespa_(54294251677).jpg?width=960",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Aespa_(54295113021).jpg?width=960",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Aespa_(54295113191).jpg?width=960",
+        "./image/remote/card-01.jpg",
+        "./image/remote/card-02.jpg",
+        "./image/remote/card-03.jpg",
+        "./image/remote/card-04.jpg",
+        "./image/remote/card-05.jpg",
+        "./image/remote/card-06.jpg",
         "./image/665526B477C2C678458BC877456B9A02.png",
         "./image/6DCCF1A6592B5601B93CADE34025BD07.png",
         "./image/98BDF09567E6CF4558C352A276C201A9.png",
@@ -1388,7 +1388,7 @@
 
     function loadImageConfig() {
       try {
-        const saved = localStorage.getItem('winter_35mm_images_v7');
+        const saved = localStorage.getItem('winter_35mm_images_v8');
         if (saved) return JSON.parse(saved);
       } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_IMAGE_CONFIG));
@@ -2773,7 +2773,7 @@
       });
 
       try {
-        localStorage.setItem('winter_35mm_images_v7', JSON.stringify(IMAGE_CONFIG));
+        localStorage.setItem('winter_35mm_images_v8', JSON.stringify(IMAGE_CONFIG));
       } catch (e) {}
 
       renderAll();
@@ -2783,7 +2783,7 @@
 
     function resetImagesToDefault() {
       IMAGE_CONFIG = JSON.parse(JSON.stringify(DEFAULT_IMAGE_CONFIG));
-      localStorage.removeItem('winter_35mm_images_v7');
+      localStorage.removeItem('winter_35mm_images_v8');
       renderAll();
       openConfigDrawer();
       showToast('已恢复默认冬日高清占位图');
