@@ -227,7 +227,7 @@
       display: flex;
       gap: 1.75rem;
       width: max-content;
-      animation: darkroomBelt 46s linear infinite;
+      animation: darkroomBelt 108s linear infinite;
       will-change: transform;
     }
 
@@ -318,6 +318,21 @@
       border-color: #7DD3FC;
     }
 
+    #lightbox-thumbs::-webkit-scrollbar {
+      height: 4px;
+    }
+    #lightbox-thumbs::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+    }
+    #lightbox-thumbs::-webkit-scrollbar-thumb {
+      background: rgba(125, 211, 252, 0.38);
+      border-radius: 999px;
+    }
+    #lightbox-thumbs::-webkit-scrollbar-thumb:hover {
+      background: rgba(125, 211, 252, 0.65);
+    }
+
     /* 5. 滚动字幕条 Marquee */
     @keyframes marqueeScroll {
       0% { transform: translateX(0); }
@@ -380,8 +395,26 @@
     .darkroom-polaroid .gallery-card-title {
       color: #0F172A !important;
     }
+    .darkroom-polaroid .gallery-card-en {
+      color: #0284C7 !important;
+    }
+    .darkroom-polaroid .gallery-card-desc {
+      color: #475569 !important;
+    }
     .darkroom-polaroid .gallery-card-meta {
       color: #64748B !important;
+    }
+    .darkroom-polaroid .gallery-card-foot {
+      border-color: rgba(15, 23, 42, 0.1) !important;
+    }
+    .darkroom-polaroid .gallery-dl-btn {
+      color: #0F172A !important;
+      background: rgba(15, 23, 42, 0.06) !important;
+      border-color: rgba(15, 23, 42, 0.14) !important;
+    }
+    .darkroom-polaroid .gallery-dl-btn:hover {
+      background: #0F172A !important;
+      color: #FFFFFF !important;
     }
 
     /* 胶片齿孔装饰条 */
@@ -832,13 +865,13 @@
       <div class="focus-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10">
         <div>
           <div class="font-mono text-[11px] tracking-[0.24em] text-ice-300 uppercase mb-3">
-            CHAPTER 03 // 35MM DARKROOM CONVEYOR · 08 FRAMES
+            CHAPTER 03 // 35MM DARKROOM CONVEYOR · 20 FRAMES
           </div>
           <h2 class="font-display italic text-4xl sm:text-5xl font-semibold text-white">
             Midnight Darkroom <span class="font-serif not-italic text-2xl sm:text-3xl font-normal text-ice-200/80 ml-2">冬夜胶片暗房</span>
           </h2>
           <p class="font-sans text-sm sm:text-base text-slate-400 mt-3 max-w-2xl leading-relaxed">
-            八帧精选舞台与画报底片在暗房胶片传送带上缓缓流动。悬停即可定格细赏，切换显影药水滤镜，点击任意一张画面将以丝滑窗口展开全屏暗房灯箱。
+            二十帧精选舞台与珍藏胶片底片在暗房传送带上缓缓流动。悬停即可定格细赏、切换显影滤镜或直接下载原图，点击任意画面将以丝滑窗口展开全屏暗房灯箱。
           </p>
         </div>
 
@@ -888,7 +921,7 @@
         “ 在零度以下的午夜蓝光里，每一帧快门都是舞台灯海与呼吸节奏的交汇。”
       </p>
       <span class="font-mono text-[10px] tracking-[0.2em] text-ice-300/80 uppercase shrink-0">
-        8 FRAMES · 35MM INFINITE REEL
+        20 FRAMES · 35MM INFINITE REEL
       </span>
     </div>
   </section>
@@ -1166,14 +1199,26 @@
   <!-- ===================================================================== -->
   <div id="lightbox-modal" onclick="if (event.target === this) closeLightbox()" class="apple-modal fixed inset-0 z-50 flex flex-col items-center justify-center p-4 sm:p-8 bg-midnight-900/92 backdrop-blur-xl text-white">
     <div id="lightbox-window" class="apple-modal-window w-full max-w-5xl flex flex-col items-center">
-      <div class="w-full flex items-center justify-between mb-4">
+      <div class="w-full flex items-center justify-between gap-3 mb-4">
         <div class="flex items-center gap-3">
-          <div id="lightbox-counter" class="font-mono text-xs tracking-[0.2em] text-ice-200">FRAME 01 / 08</div>
+          <div id="lightbox-counter" class="font-mono text-xs tracking-[0.2em] text-ice-200">FRAME 01 / 20</div>
           <span class="hidden sm:inline font-mono text-[10px] tracking-[0.16em] text-slate-400">← / → 切换底片</span>
         </div>
-        <button type="button" onclick="closeLightbox()" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-mono tracking-wider cursor-pointer transition-colors">
-          ESC 关闭 ✕
-        </button>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="downloadDarkroomPhoto(currentLightboxIdx)"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-ice-300/20 hover:bg-ice-300/35 border border-ice-300/40 text-xs font-sans text-ice-100 cursor-pointer transition-colors"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>下载原图</span>
+          </button>
+          <button type="button" onclick="closeLightbox()" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-mono tracking-wider cursor-pointer transition-colors">
+            ESC 关闭 ✕
+          </button>
+        </div>
       </div>
 
       <div class="relative w-full max-w-4xl flex items-center justify-center">
@@ -1194,8 +1239,8 @@
         <div id="lightbox-meta" class="font-mono text-[11px] tracking-[0.18em] text-ice-300 mt-1.5"></div>
       </div>
 
-      <!-- 底部 8 帧快速切图胶片缩略条 -->
-      <div id="lightbox-thumbs" class="mt-5 flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap">
+      <!-- 底部 20 帧快速切图胶片缩略条 -->
+      <div id="lightbox-thumbs" class="mt-5 w-full max-w-4xl flex items-center justify-start sm:justify-center gap-2 overflow-x-auto px-2 pb-1.5">
         <!-- JS 动态生成 -->
       </div>
     </div>
@@ -1298,7 +1343,19 @@
         "https://commons.wikimedia.org/wiki/Special:FilePath/250315-16_aespa_Winter_07.jpg?width=960",
         "https://commons.wikimedia.org/wiki/Special:FilePath/250111_aespa_Winter_02.jpg?width=960",
         "https://commons.wikimedia.org/wiki/Special:FilePath/Aespa_(54295363203).jpg?width=960",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Aespa_(54295994548).jpg?width=960"
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Aespa_(54295994548).jpg?width=960",
+        "./image/665526B477C2C678458BC877456B9A02.png",
+        "./image/6DCCF1A6592B5601B93CADE34025BD07.png",
+        "./image/98BDF09567E6CF4558C352A276C201A9.png",
+        "./image/9EBBDD6108E8664BAFFF417079B520B3.png",
+        "./image/A0A04F1A9BBDF11B7C034A05F725B095.png",
+        "./image/A337502F06D3C2D3508B35E1C83A9C29.png",
+        "./image/A33B231133918CE0D285E0D12E250EA7.png",
+        "./image/A3436BB97160F8DB2462469201D9D320.png",
+        "./image/A757A7D9B7F64DD994C190EB55AC2128.png",
+        "./image/C6F59666012BC520F2DCE383B69C4DCC.png",
+        "./image/DEDFA4DAFCED9CACAE19A18630908B71.png",
+        "./image/FF7E97945736DB3FD983CF96592B4C11.png"
       ],
       photocards: [
         "https://commons.wikimedia.org/wiki/Special:FilePath/WINTER_(%EC%9C%88%ED%84%B0)_%E2%80%93_POLO_RALPH_LAUREN_%E2%80%93_2025.03.26_%E2%80%93_P3.jpg?width=960",
@@ -1306,7 +1363,19 @@
         "https://commons.wikimedia.org/wiki/Special:FilePath/250111_aespa_Winter_03.jpg?width=960",
         "https://commons.wikimedia.org/wiki/Special:FilePath/Aespa_(54294251677).jpg?width=960",
         "https://commons.wikimedia.org/wiki/Special:FilePath/Aespa_(54295113021).jpg?width=960",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Aespa_(54295113191).jpg?width=960"
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Aespa_(54295113191).jpg?width=960",
+        "./image/665526B477C2C678458BC877456B9A02.png",
+        "./image/6DCCF1A6592B5601B93CADE34025BD07.png",
+        "./image/98BDF09567E6CF4558C352A276C201A9.png",
+        "./image/9EBBDD6108E8664BAFFF417079B520B3.png",
+        "./image/A0A04F1A9BBDF11B7C034A05F725B095.png",
+        "./image/A337502F06D3C2D3508B35E1C83A9C29.png",
+        "./image/A33B231133918CE0D285E0D12E250EA7.png",
+        "./image/A3436BB97160F8DB2462469201D9D320.png",
+        "./image/A757A7D9B7F64DD994C190EB55AC2128.png",
+        "./image/C6F59666012BC520F2DCE383B69C4DCC.png",
+        "./image/DEDFA4DAFCED9CACAE19A18630908B71.png",
+        "./image/FF7E97945736DB3FD983CF96592B4C11.png"
       ]
     };
 
@@ -1319,7 +1388,7 @@
 
     function loadImageConfig() {
       try {
-        const saved = localStorage.getItem('winter_35mm_images_v6');
+        const saved = localStorage.getItem('winter_35mm_images_v7');
         if (saved) return JSON.parse(saved);
       } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_IMAGE_CONFIG));
@@ -1407,58 +1476,154 @@
     ];
 
     const GALLERY_META = [
-      { title: 'Snowfall Silence // 初雪静谧', meta: 'FRAME 01 · 35MM · f/1.4 · 1/250s', desc: '深邃舞台暗光下，冷白聚光灯勾勒出清冽轮廓，仿佛初雪落进午夜场馆。' },
-      { title: 'Frost Light // 冰雾晨光', meta: 'FRAME 02 · ISO 400 · f/2.0 · 1/500s', desc: '回眸瞬间微微扬起的眼尾与银色耳饰折射出冰雾般的清澈光芒。' },
-      { title: 'Midnight Starlight // 冬夜星芒', meta: 'FRAME 03 · 50MM · f/1.2 · 1/125s', desc: '握紧红色手麦唱响安可段落，松弛而真诚的微笑点亮整片灯海。' },
-      { title: 'Crystal Resonance // 澄澈回响', meta: 'FRAME 04 · ISO 200 · f/1.8 · 1/320s', desc: '灵动双马尾与冷银配饰相映，俏皮手势中透着清澈干净的少年感。' },
-      { title: 'Silver Horizon // 银色地平线', meta: 'FRAME 05 · 35MM · f/2.8 · 1/400s', desc: '复古贝雷帽与舞台侧逆光交织，极具电影质感的暗房特写一帧。' },
-      { title: 'Winter Epilogue // 冬日终章', meta: 'FRAME 06 · ISO 800 · f/1.4 · 1/160s', desc: '利落交叉手势定格节拍终点，在深蓝冷光里展现从容的舞台掌控力。' },
-      { title: 'Glacier Encore // 冰川安可', meta: 'FRAME 07 · 35MM · f/1.8 · 1/320s', desc: '光束穿透烟雾落于肩头，记录巡演夜晚最具呼吸感的胶片现场。' },
-      { title: 'Starlight Reel // 星河定格', meta: 'FRAME 08 · ISO 400 · f/1.4 · 1/250s', desc: '胶片卷末的珍藏显影，将属于冬日的清透与炽热永远留在快门之中。' }
+      { cn: '初雪静谧', en: 'Snowfall Silence', title: 'Snowfall Silence // 初雪静谧', spec: '35MM · f/1.4 · 1/250s', meta: 'FRAME 01 · 35MM · f/1.4 · 1/250s', desc: '深邃舞台暗光下，冷白聚光灯勾勒出清冽轮廓，仿佛初雪落进午夜场馆。' },
+      { cn: '冰雾晨光', en: 'Frost Light', title: 'Frost Light // 冰雾晨光', spec: 'ISO 400 · f/2.0 · 1/500s', meta: 'FRAME 02 · ISO 400 · f/2.0 · 1/500s', desc: '回眸瞬间微微扬起的眼尾与银色耳饰折射出冰雾般的清澈光芒。' },
+      { cn: '冬夜星芒', en: 'Midnight Starlight', title: 'Midnight Starlight // 冬夜星芒', spec: '50MM · f/1.2 · 1/125s', meta: 'FRAME 03 · 50MM · f/1.2 · 1/125s', desc: '握紧红色手麦唱响安可段落，松弛而真诚的微笑点亮整片灯海。' },
+      { cn: '澄澈回响', en: 'Crystal Resonance', title: 'Crystal Resonance // 澄澈回响', spec: 'ISO 200 · f/1.8 · 1/320s', meta: 'FRAME 04 · ISO 200 · f/1.8 · 1/320s', desc: '灵动双马尾与冷银配饰相映，俏皮手势中透着清澈干净的少年感。' },
+      { cn: '银色地平线', en: 'Silver Horizon', title: 'Silver Horizon // 银色地平线', spec: '35MM · f/2.8 · 1/400s', meta: 'FRAME 05 · 35MM · f/2.8 · 1/400s', desc: '复古贝雷帽与舞台侧逆光交织，极具电影质感的暗房特写一帧。' },
+      { cn: '冬日终章', en: 'Winter Epilogue', title: 'Winter Epilogue // 冬日终章', spec: 'ISO 800 · f/1.4 · 1/160s', meta: 'FRAME 06 · ISO 800 · f/1.4 · 1/160s', desc: '利落交叉手势定格节拍终点，在深蓝冷光里展现从容的舞台掌控力。' },
+      { cn: '冰川安可', en: 'Glacier Encore', title: 'Glacier Encore // 冰川安可', spec: '35MM · f/1.8 · 1/320s', meta: 'FRAME 07 · 35MM · f/1.8 · 1/320s', desc: '光束穿透烟雾落于肩头，记录巡演夜晚最具呼吸感的胶片现场。' },
+      { cn: '星河定格', en: 'Starlight Reel', title: 'Starlight Reel // 星河定格', spec: 'ISO 400 · f/1.4 · 1/250s', meta: 'FRAME 08 · ISO 400 · f/1.4 · 1/250s', desc: '暗黑皮革与紫色射灯碰撞，凌厉节奏里藏着毫不动摇的眼神焦点。' },
+      { cn: '雾蓝侧影', en: 'Mist Silhouette', title: 'Mist Silhouette // 雾蓝侧影', spec: 'PORTRA 400 · f/1.8', meta: 'FRAME 09 · PORTRA 400 · f/1.8 · ARCHIVE', desc: '柔和光线漫过发梢与肩线，安静的一瞬自带冬日画报的呼吸留白。' },
+      { cn: '雪夜胶片', en: 'Snowy Negative', title: 'Snowy Negative // 雪夜胶片', spec: 'LEICA M6 · 35MM', meta: 'FRAME 10 · LEICA M6 · 35MM · ARCHIVE', desc: '宽幅显影留住空气里的微光与静谧，宛如一帧未剪辑的午夜电影。' },
+      { cn: '清冽凝视', en: 'Crystal Gaze', title: 'Crystal Gaze // 清冽凝视', spec: '50MM · f/1.4 · RAW', meta: 'FRAME 11 · 50MM · f/1.4 · ARCHIVE', desc: '直视镜头的清澈双眸仿佛落满星屑，冷感与温柔在此刻达成微妙平衡。' },
+      { cn: '月色长帧', en: 'Moonlit Portrait', title: 'Moonlit Portrait // 月色长帧', spec: 'CINESTILL 800T', meta: 'FRAME 12 · CINESTILL 800T · ARCHIVE', desc: '修长画幅勾勒出轻盈姿态，如月光掠过初雪屋檐般干净透亮。' },
+      { cn: '微风显影', en: 'Breeze Exposure', title: 'Breeze Exposure // 微风显影', spec: 'ISO 400 · f/2.0', meta: 'FRAME 13 · ISO 400 · f/2.0 · ARCHIVE', desc: '定格发丝轻扬的半秒快门，胶片色温把冬日的微凉晕染得格外柔和。' },
+      { cn: '星尘序曲', en: 'Stardust Prelude', title: 'Stardust Prelude // 星尘序曲', spec: '35MM · f/1.6 · 1/320s', meta: 'FRAME 14 · 35MM · f/1.6 · ARCHIVE', desc: '镜头里每一道高光都恰到好处，记录属于金冬天的清透少女感。' },
+      { cn: '银白信笺', en: 'Silver Letter', title: 'Silver Letter // 银白信笺', spec: 'FUJI PRO 400H', meta: 'FRAME 15 · FUJI PRO 400H · ARCHIVE', desc: '像一封夹在旧画册里的冬日手写信，越看越能品出细腻光影层次。' },
+      { cn: '霜花余韵', en: 'Frost Echo', title: 'Frost Echo // 霜花余韵', spec: '50MM · f/1.8 · 1/200s', meta: 'FRAME 16 · 50MM · f/1.8 · ARCHIVE', desc: '清冷色调衬出灵动神情，于无声处流露出极富辨识度的画面张力。' },
+      { cn: '极光切片', en: 'Aurora Frame', title: 'Aurora Frame // 极光切片', spec: 'ISO 800 · f/1.4', meta: 'FRAME 17 · ISO 800 · f/1.4 · ARCHIVE', desc: '纵向延展的胶片构图把光影情绪拉长，每一寸细节都清澈动人。' },
+      { cn: '零度温柔', en: 'Zero Degree Grace', title: 'Zero Degree Grace // 零度温柔', spec: '35MM · f/2.0 · 1/250s', meta: 'FRAME 18 · 35MM · f/2.0 · ARCHIVE', desc: '看似克制的冷调画面里，眉眼间却带着足以融化寒冬的柔和暖意。' },
+      { cn: '冬日藏帧', en: 'Winter Keepsake', title: 'Winter Keepsake // 冬日藏帧', spec: 'PORTRA 800 · f/1.4', meta: 'FRAME 19 · PORTRA 800 · f/1.4 · ARCHIVE', desc: '值得放进私人相册反复翻看的一格底片，记录最真实的灵气瞬间。' },
+      { cn: '新岁初光', en: 'First Dawn 01.01', title: 'First Dawn 01.01 // 新岁初光', spec: '35MM · f/1.4 · FINALE', meta: 'FRAME 20 · 35MM · f/1.4 · FINALE', desc: '二十帧胶卷的尾声显影，把新年第一日的清澈与祝愿永远定格于此。' }
     ];
 
     const PHOTOCARD_POOL = [
       {
         serial: 'NO. 0101-S01',
-        rarity: 'SSR · 01/06',
+        rarity: 'SSR · 01/18',
         eraTag: 'SNOWFALL ED.',
         quote: '“ 在下雪的日子里，愿你也被温柔的星光照亮。”',
         bg: 'linear-gradient(145deg, #E0F2FE 0%, #F8FAFC 50%, #CFE8FA 100%)'
       },
       {
         serial: 'NO. 0101-S02',
-        rarity: 'SSR · 02/06',
+        rarity: 'SSR · 02/18',
         eraTag: 'SPARK SOLO',
         quote: '“ 即使在最安静的冬夜，小小的火花也能点亮整片宇宙。”',
         bg: 'linear-gradient(145deg, #DBEAFE 0%, #F0F9FF 50%, #BAE6FD 100%)'
       },
       {
         serial: 'NO. 0101-S03',
-        rarity: 'SP · 03/06',
+        rarity: 'SP · 03/18',
         eraTag: 'SUPERNOVA',
         quote: '“ 我们相遇的每一秒，都是不可复制的奇迹瞬间。”',
         bg: 'linear-gradient(145deg, #E2E8F0 0%, #F8FAFC 50%, #CBD5E1 100%)'
       },
       {
         serial: 'NO. 0101-S04',
-        rarity: 'SSR · 04/06',
+        rarity: 'SSR · 04/18',
         eraTag: 'DRAMA NOIR',
         quote: '“ 不必害怕寒冷，因为冬天总是伴随着最清澈的星空。”',
         bg: 'linear-gradient(145deg, #FCE7F3 0%, #F8FAFC 50%, #E0F2FE 100%)'
       },
       {
         serial: 'NO. 0101-S05',
-        rarity: 'UR · 05/06',
+        rarity: 'UR · 05/18',
         eraTag: 'WHIPLASH',
         quote: '“ 保持属于自己的节奏，在舞台中央闪闪发光吧。”',
         bg: 'linear-gradient(145deg, #F1F5F9 0%, #E0F2FE 50%, #94A3B8 100%)'
       },
       {
         serial: 'NO. 0101-S06',
-        rarity: 'UR · 06/06',
+        rarity: 'UR · 06/18',
         eraTag: '01.01 BIRTHDAY',
         quote: '“ 新年的第一天，把所有的温柔与好运都送给你。”',
         bg: 'linear-gradient(145deg, #CFFAFE 0%, #F8FAFC 50%, #BAE6FD 100%)'
+      },
+      {
+        serial: 'NO. 0101-S07',
+        rarity: 'SSR · 07/18',
+        eraTag: 'WINTER ARCHIVE',
+        quote: '“ 只要听见你们的欢呼声，舞台上的每一束光都会变得更暖。”',
+        bg: 'linear-gradient(145deg, #E0F2FE 0%, #FFFFFF 50%, #DBEAFE 100%)'
+      },
+      {
+        serial: 'NO. 0101-S08',
+        rarity: 'UR · 08/18',
+        eraTag: '35MM NEGATIVE',
+        quote: '“ 把此刻的心动装进胶片，以后每个冬天都拿出来重温。”',
+        bg: 'linear-gradient(145deg, #E2E8F0 0%, #F0F9FF 50%, #BAE6FD 100%)'
+      },
+      {
+        serial: 'NO. 0101-S09',
+        rarity: 'SSR · 09/18',
+        eraTag: 'CRYSTAL GAZE',
+        quote: '“ 像初雪一样干净，像清风一样自由地奔向下一个春天。”',
+        bg: 'linear-gradient(145deg, #EFF6FF 0%, #F8FAFC 50%, #C7D2FE 100%)'
+      },
+      {
+        serial: 'NO. 0101-S10',
+        rarity: 'SP · 10/18',
+        eraTag: 'MOONLIT REEL',
+        quote: '“ 抬头看看今晚的月亮，我们正共享同一片清澈夜色。”',
+        bg: 'linear-gradient(145deg, #DBEAFE 0%, #F8FAFC 50%, #A5F3FC 100%)'
+      },
+      {
+        serial: 'NO. 0101-S11',
+        rarity: 'SSR · 11/18',
+        eraTag: 'BREEZE FILM',
+        quote: '“ 不论走过多少季节，谢谢你始终在台下对我微笑。”',
+        bg: 'linear-gradient(145deg, #F0F9FF 0%, #FFFFFF 50%, #E0E7FF 100%)'
+      },
+      {
+        serial: 'NO. 0101-S12',
+        rarity: 'UR · 12/18',
+        eraTag: 'STARDUST ED.',
+        quote: '“ 歌声穿过灯海的那一瞬间，就是我最喜欢的奇迹。”',
+        bg: 'linear-gradient(145deg, #E0F2FE 0%, #FDF2F8 50%, #DBEAFE 100%)'
+      },
+      {
+        serial: 'NO. 0101-S13',
+        rarity: 'SP · 13/18',
+        eraTag: 'SILVER LETTER',
+        quote: '“ 希望你今天也过得开心，像吃到最爱的甜点一样。”',
+        bg: 'linear-gradient(145deg, #F1F5F9 0%, #FFFFFF 50%, #CFE8FA 100%)'
+      },
+      {
+        serial: 'NO. 0101-S14',
+        rarity: 'SSR · 14/18',
+        eraTag: 'FROST ECHO',
+        quote: '“ 即使相隔千里，耳机里的旋律也会替我向你问好。”',
+        bg: 'linear-gradient(145deg, #CFFAFE 0%, #F0F9FF 50%, #DDD6FE 100%)'
+      },
+      {
+        serial: 'NO. 0101-S15',
+        rarity: 'UR · 15/18',
+        eraTag: 'AURORA FRAME',
+        quote: '“ 闪耀不是一瞬间的事，而是和你并肩走过的每一天。”',
+        bg: 'linear-gradient(145deg, #DBEAFE 0%, #F8FAFC 50%, #93C5FD 100%)'
+      },
+      {
+        serial: 'NO. 0101-S16',
+        rarity: 'SSR · 16/18',
+        eraTag: 'ZERO DEGREE',
+        quote: '“ 愿你被世界温柔相待，也永远保留心里那份清澈。”',
+        bg: 'linear-gradient(145deg, #E0F2FE 0%, #F8FAFC 50%, #CBD5E1 100%)'
+      },
+      {
+        serial: 'NO. 0101-S17',
+        rarity: 'SP · 17/18',
+        eraTag: 'KEEPSAKE 35MM',
+        quote: '“ 下一场演出见吧，我准备了更亮眼的舞台等你。”',
+        bg: 'linear-gradient(145deg, #FCE7F3 0%, #F0F9FF 50%, #BAE6FD 100%)'
+      },
+      {
+        serial: 'NO. 0101-S18',
+        rarity: 'UR · 18/18',
+        eraTag: 'FIRST DAWN',
+        quote: '“ 从元旦的第一场雪开始，愿今年的每个季节都有你。”',
+        bg: 'linear-gradient(145deg, #E0F2FE 0%, #FFFFFF 50%, #A5F3FC 100%)'
       }
     ];
 
@@ -1943,19 +2108,24 @@
     let beltPaused = false;
     let lightboxSwitchTimer = null;
 
+    function padTwo(n) {
+      return String(n).padStart(2, '0');
+    }
+
     function buildBeltCardHTML(meta, idx) {
       const imgUrl = IMAGE_CONFIG.gallery[idx] || FALLBACK_SVG;
+      const frameNum = padTwo(idx + 1);
       return `
         <div
           onclick="openLightbox(${idx})"
           role="button"
           tabindex="0"
           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(${idx});}"
-          class="gallery-card belt-frame-card group rounded-2xl bg-midnight-800/85 border border-slate-700/60 p-3 hover:border-ice-300/70 cursor-pointer"
+          class="gallery-card belt-frame-card group rounded-2xl bg-midnight-800/85 border border-slate-700/60 p-3 hover:border-ice-300/70 cursor-pointer flex flex-col"
         >
           <div class="flex items-center justify-between px-1 pb-2 font-mono text-[9px] tracking-[0.18em] text-amber-300/75">
             <span>KODAK 400</span>
-            <span>NO. 0${idx + 1}A</span>
+            <span>NO. ${frameNum}A</span>
           </div>
           <div class="gallery-img-wrap relative aspect-[4/5] rounded-xl overflow-hidden bg-midnight-700">
             <img
@@ -1971,12 +2141,86 @@
               </span>
             </div>
           </div>
-          <div class="pt-3.5 px-1">
-            <div class="gallery-card-title font-serif text-sm text-snow font-medium truncate">${meta.title}</div>
-            <div class="gallery-card-meta font-mono text-[10px] tracking-[0.14em] text-slate-400 mt-1">${meta.meta}</div>
+
+          <!-- 重新设计的 35mm 暗房底片署名栏 + 一键下载入口 -->
+          <div class="pt-3.5 px-1 flex-1 flex flex-col justify-between gap-2.5">
+            <div>
+              <div class="flex items-baseline justify-between gap-2">
+                <span class="gallery-card-title font-serif text-[15px] text-snow font-medium truncate">${meta.cn}</span>
+                <span class="gallery-card-en font-display italic text-xs text-ice-300/90 shrink-0">${meta.en}</span>
+              </div>
+              <p class="gallery-card-desc font-sans text-[11px] text-slate-400/90 mt-1 line-clamp-1 leading-relaxed">
+                ${meta.desc}
+              </p>
+            </div>
+            <div class="gallery-card-foot pt-2.5 border-t border-slate-700/60 flex items-center justify-between gap-2">
+              <span class="gallery-card-meta font-mono text-[9.5px] tracking-[0.14em] text-slate-400 truncate">${meta.spec}</span>
+              <button
+                type="button"
+                onclick="event.stopPropagation(); downloadDarkroomPhoto(${idx})"
+                aria-label="下载第 ${frameNum} 张原图：${meta.cn}"
+                title="下载高清原图"
+                class="gallery-dl-btn shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/8 hover:bg-ice-300/25 border border-white/15 text-[10px] font-sans text-ice-200 hover:text-white transition-colors cursor-pointer"
+              >
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>下载</span>
+              </button>
+            </div>
           </div>
         </div>
       `;
+    }
+
+    async function downloadDarkroomPhoto(idx) {
+      const url = IMAGE_CONFIG.gallery[idx];
+      const meta = GALLERY_META[idx];
+      if (!url || !meta) return;
+
+      const frameNum = padTwo(idx + 1);
+      const extMatch = url.split('?')[0].match(/\.(png|jpe?g|webp)$/i);
+      const ext = extMatch ? extMatch[1].toLowerCase() : 'jpg';
+      const safeName = (meta.en || `Frame_${frameNum}`).replace(/[^a-zA-Z0-9_-]/g, '_');
+      const fileName = `Winter_Darkroom_${frameNum}_${safeName}.${ext}`;
+
+      const isExternal = /^https?:\/\//i.test(url) && !url.startsWith(window.location.origin);
+
+      if (isExternal) {
+        const externalLink = document.createElement('a');
+        externalLink.href = url;
+        externalLink.target = '_blank';
+        externalLink.rel = 'noopener noreferrer';
+        externalLink.download = fileName;
+        document.body.appendChild(externalLink);
+        externalLink.click();
+        document.body.removeChild(externalLink);
+        showToast(`已在新窗口打开「${meta.cn}」高清原图，右键即可另存为`);
+        return;
+      }
+
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const blob = await res.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 2500);
+        showToast(`已开始下载：${fileName}`);
+      } catch (err) {
+        const fallbackLink = document.createElement('a');
+        fallbackLink.href = url;
+        fallbackLink.download = fileName;
+        document.body.appendChild(fallbackLink);
+        fallbackLink.click();
+        document.body.removeChild(fallbackLink);
+        showToast(`已触发下载：${fileName}`);
+      }
     }
 
     function renderGallery() {
@@ -2088,16 +2332,21 @@
       const imgEl = document.getElementById('lightbox-img');
 
       const applyContent = () => {
-        document.getElementById('lightbox-counter').textContent = `FRAME 0${currentLightboxIdx + 1} / 0${total}`;
+        document.getElementById('lightbox-counter').textContent = `FRAME ${padTwo(currentLightboxIdx + 1)} / ${padTwo(total)}`;
         imgEl.src = IMAGE_CONFIG.gallery[currentLightboxIdx] || FALLBACK_SVG;
         imgEl.alt = meta.title;
-        document.getElementById('lightbox-title').textContent = meta.title;
+        document.getElementById('lightbox-title').textContent = `${meta.cn} · ${meta.en}`;
         const descEl = document.getElementById('lightbox-desc');
         if (descEl) descEl.textContent = meta.desc || '';
         document.getElementById('lightbox-meta').textContent = meta.meta;
 
-        document.querySelectorAll('#lightbox-thumbs .lightbox-thumb').forEach((btn, i) => {
-          btn.classList.toggle('is-active', i === currentLightboxIdx);
+        const thumbBtns = document.querySelectorAll('#lightbox-thumbs .lightbox-thumb');
+        thumbBtns.forEach((btn, i) => {
+          const active = i === currentLightboxIdx;
+          btn.classList.toggle('is-active', active);
+          if (active && btn.scrollIntoView) {
+            btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          }
         });
       };
 
@@ -2490,7 +2739,7 @@
 
       document.getElementById('cfg-gallery-inputs').innerHTML = GALLERY_META.map((g, idx) => `
         <div>
-          <label class="block text-[11px] text-ink-600 mb-1">画廊 0${idx + 1} · ${g.title.split('//')[0].trim()}</label>
+          <label class="block text-[11px] text-ink-600 mb-1">画廊 ${padTwo(idx + 1)} · ${g.cn}</label>
           <input type="text" data-g-idx="${idx}" value="${IMAGE_CONFIG.gallery[idx] || ''}" class="cfg-gallery-input w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-mono focus:outline-none focus:border-ice-400" />
         </div>
       `).join('');
@@ -2520,7 +2769,7 @@
       });
 
       try {
-        localStorage.setItem('winter_35mm_images_v6', JSON.stringify(IMAGE_CONFIG));
+        localStorage.setItem('winter_35mm_images_v7', JSON.stringify(IMAGE_CONFIG));
       } catch (e) {}
 
       renderAll();
@@ -2530,7 +2779,7 @@
 
     function resetImagesToDefault() {
       IMAGE_CONFIG = JSON.parse(JSON.stringify(DEFAULT_IMAGE_CONFIG));
-      localStorage.removeItem('winter_35mm_images_v6');
+      localStorage.removeItem('winter_35mm_images_v7');
       renderAll();
       openConfigDrawer();
       showToast('已恢复默认冬日高清占位图');
