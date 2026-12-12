@@ -1,0 +1,12 @@
+# Local tools / virtualenvs / unrelated folders
+music/
+.venv/
+__pycache__/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
