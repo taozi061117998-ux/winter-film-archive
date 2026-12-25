@@ -1466,6 +1466,39 @@
       color: rgba(186, 230, 253, 0.65);
     }
 
+    /* Cycle 17 (v4.17 — Awwwards Masked Split-Line Hero Typography Choreography) */
+    .hero-line-mask {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.14em;
+      margin-bottom: -0.14em;
+    }
+    .hero-line-reveal {
+      display: block;
+      transform: translateY(108%);
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: heroSplitReveal 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: var(--hero-delay, 0.12s);
+    }
+    @keyframes heroSplitReveal {
+      from {
+        transform: translateY(108%);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0%);
+        opacity: 1;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-line-reveal {
+        animation: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+    }
+
     /* 细滚动条美化 */
     ::-webkit-scrollbar {
       width: 6px;
@@ -1564,21 +1597,27 @@
 
           <div class="relative">
             <h1 class="font-display italic font-semibold text-6xl sm:text-7xl xl:text-[5.5rem] leading-[0.95] tracking-tight text-[#1E293B]">
-              Winter
+              <span class="hero-line-mask">
+                <span class="hero-line-reveal" style="--hero-delay: 0.08s;">Winter</span>
+              </span>
             </h1>
-            <div class="flex items-baseline gap-4 mt-2">
-              <span class="font-serif text-2xl sm:text-3xl font-medium tracking-[0.22em] text-[#1E293B]">
-                金冬天
-              </span>
-              <span class="font-display italic text-xl sm:text-2xl text-sky-700">
-                Kim Min-jeong
-              </span>
+            <div class="hero-line-mask mt-2">
+              <div class="hero-line-reveal flex items-baseline gap-4" style="--hero-delay: 0.2s;">
+                <span class="font-serif text-2xl sm:text-3xl font-medium tracking-[0.22em] text-[#1E293B]">
+                  金冬天
+                </span>
+                <span class="font-display italic text-xl sm:text-2xl text-sky-700">
+                  Kim Min-jeong
+                </span>
+              </div>
             </div>
           </div>
 
-          <p class="font-serif text-base sm:text-lg text-[#475569] leading-[1.9] max-w-lg">
-            清透如初雪降临的瞬间，炽热如星河爆发的清亮高音。<br />
-            用 35mm 胶片的细腻颗粒，定格属于冬日少女的光影、舞台与心动瞬间。
+          <p class="hero-line-mask font-serif text-base sm:text-lg text-[#475569] leading-[1.9] max-w-lg">
+            <span class="hero-line-reveal" style="--hero-delay: 0.32s;">
+              清透如初雪降临的瞬间，炽热如星河爆发的清亮高音。<br />
+              用 35mm 胶片的细腻颗粒，定格属于冬日少女的光影、舞台与心动瞬间。
+            </span>
           </p>
           <p class="font-sans text-xs sm:text-sm text-slate-500 leading-[1.85] max-w-md border-l-2 border-sky-300/80 pl-3.5">
             生于新岁第一日的釜山女孩，在赛博冷光与柔软冬雪之间自由游走——一开口是极具穿透力的冷冽主唱，一转身又带着令人心动的清澈笑意。
