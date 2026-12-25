@@ -1725,6 +1725,40 @@
       hanging-punctuation: first;
     }
 
+    /* Cycle 30 (v4.30 — Awwwards Minimalist Animated Hairline Scroll Cue) */
+    .hero-scroll-cue {
+      transition: opacity 420ms var(--apple-ease), transform 420ms var(--apple-ease);
+    }
+    .hero-scroll-cue.is-hidden {
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+    }
+    .hero-hairline-track {
+      position: relative;
+      width: 44px;
+      height: 1px;
+      background: rgba(30, 41, 59, 0.18);
+      overflow: hidden;
+    }
+    .hero-hairline-thumb {
+      position: absolute;
+      inset: 0;
+      background: #0284C7;
+      animation: heroHairlineGlide 2.2s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+    }
+    @keyframes heroHairlineGlide {
+      0% { transform: translateX(-100%); }
+      50% { transform: translateX(0%); }
+      100% { transform: translateX(100%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-hairline-thumb {
+        animation: none;
+        transform: translateX(0);
+      }
+    }
+
     /* Cycle 26 (v4.26 — Awwwards Print Monograph Stylesheet) */
     @media print {
       #editorial-curtain,
@@ -2022,6 +2056,18 @@
           </div>
         </div>
       </div>
+
+      <!-- Cycle 30: Awwwards 极简细线滚动引导（滚动后自动淡隐） -->
+      <a
+        id="hero-scroll-cue"
+        href="#artist-profile"
+        class="hero-scroll-cue mt-10 md:mt-14 hidden sm:inline-flex items-center gap-3 font-mono text-[10px] tracking-[0.24em] text-slate-500 hover:text-sky-700 uppercase transition-colors"
+      >
+        <span>SCROLL TO EXPLORE</span>
+        <span class="hero-hairline-track" aria-hidden="true">
+          <span class="hero-hairline-thumb"></span>
+        </span>
+      </a>
     </div>
   </section>
 
@@ -2715,6 +2761,15 @@
             title="点击放大或还原底片细节"
           >
             <span>2× 检视</span>
+          </button>
+          <button
+            id="lightbox-copy-btn"
+            type="button"
+            onclick="copyLightboxFrameLink()"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-mono text-slate-200 cursor-pointer transition-colors"
+            title="复制当前底片直链"
+          >
+            <span>复制直链</span>
           </button>
           <button
             type="button"
@@ -3433,6 +3488,10 @@
       }
       if (floatingDockEl) {
         floatingDockEl.classList.toggle('is-visible', scrollTop > 420);
+      }
+      const heroScrollCueEl = document.getElementById('hero-scroll-cue');
+      if (heroScrollCueEl) {
+        heroScrollCueEl.classList.toggle('is-hidden', scrollTop > 120);
       }
 
       if (siteHeaderEl && darkroomSectionEl) {
@@ -4611,6 +4670,32 @@
       lb.classList.remove('is-open', 'is-lights-out');
       if (!document.getElementById('stage-modal').classList.contains('is-open')) {
         document.body.style.overflow = '';
+      }
+    }
+
+    // Cycle 30 (v4.30): 灯箱当前底片直链一键复制微交互
+    let copyBtnResetTimer = null;
+    function copyLightboxFrameLink() {
+      const frameUrl = `${location.origin}${location.pathname}${location.search}#frame-${padTwo(currentLightboxIdx + 1)}`;
+      const btn = document.getElementById('lightbox-copy-btn');
+      const onCopied = () => {
+        if (btn) {
+          btn.textContent = '✓ 已复制';
+          btn.classList.add('bg-ice-300/25', 'border-ice-300/50', 'text-ice-100');
+          clearTimeout(copyBtnResetTimer);
+          copyBtnResetTimer = setTimeout(() => {
+            btn.textContent = '复制直链';
+            btn.classList.remove('bg-ice-300/25', 'border-ice-300/50', 'text-ice-100');
+          }, 1800);
+        }
+        showToast(`已复制第 ${padTwo(currentLightboxIdx + 1)} 帧直链`);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(frameUrl).then(onCopied).catch(() => {
+          onCopied();
+        });
+      } else {
+        onCopied();
       }
     }
 
