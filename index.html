@@ -1519,6 +1519,36 @@
       }
     }
 
+    /* Cycle 20 (v4.20 — Awwwards Sculptural Pull Quote & Lightroom Lights-Out HUD) */
+    .editorial-pullquote {
+      position: relative;
+      padding-left: 1.5rem;
+      border-left: 2px solid rgba(56, 189, 248, 0.55);
+    }
+    .editorial-pullquote::before {
+      content: "“";
+      position: absolute;
+      left: 0.45rem;
+      top: -0.9rem;
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 3.4rem;
+      line-height: 1;
+      color: rgba(125, 211, 252, 0.36);
+      pointer-events: none;
+      user-select: none;
+    }
+    #lightbox-modal.is-lights-out #lightbox-caption-bar,
+    #lightbox-modal.is-lights-out #lightbox-thumbs {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+    }
+    #lightbox-caption-bar,
+    #lightbox-thumbs {
+      transition: opacity 320ms var(--apple-ease), transform 320ms var(--apple-ease);
+    }
+
     /* 细滚动条美化 */
     ::-webkit-scrollbar {
       width: 6px;
@@ -1825,6 +1855,15 @@
               无论是《Savage》《Armageddon》里劈开重拍电子音墙的高音华彩，还是个人单曲《Spark》中轻柔贴耳的星河独白，她总能以极稳的呼吸与精准的情绪层次，把每一首歌唱成自带银白光晕的电影片段。
             </p>
           </div>
+
+          <figure class="editorial-pullquote py-1">
+            <blockquote class="font-serif italic text-sm sm:text-[15px] text-[#1E293B] leading-relaxed">
+              在冷冽节拍与柔软笑意之间，每一帧快门都恰如初雪降临。
+            </blockquote>
+            <figcaption class="font-mono text-[9.5px] tracking-[0.2em] text-slate-400 uppercase mt-1">
+              — WINTER MONOGRAPH · NOTE 01.01
+            </figcaption>
+          </figure>
 
           <!-- 档案参数条 -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-slate-200/70">
@@ -2395,6 +2434,9 @@
             <span class="opacity-40">·</span>
             <kbd class="px-1.5 py-0.5 rounded bg-white/10 border border-white/15 text-slate-200">Space</kbd>
             <span>幻灯片</span>
+            <span class="opacity-40">·</span>
+            <kbd class="px-1.5 py-0.5 rounded bg-white/10 border border-white/15 text-slate-200">I</kbd>
+            <span>熄灯</span>
           </span>
         </div>
         <div class="flex items-center gap-2">
@@ -2444,7 +2486,7 @@
         </button>
       </div>
 
-      <div class="mt-4 text-center max-w-xl px-2">
+      <div id="lightbox-caption-bar" class="mt-4 text-center max-w-xl px-2">
         <div id="lightbox-title" class="font-serif text-lg sm:text-xl font-medium text-white"></div>
         <div id="lightbox-desc" class="font-sans text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed"></div>
         <div id="lightbox-meta" class="font-mono text-[11px] tracking-[0.18em] text-ice-300 mt-1.5"></div>
@@ -3831,9 +3873,9 @@
             style="--sheet-delay: ${Math.min(idx * 24, 360)}ms;"
             class="contact-sheet-card group cursor-pointer flex flex-col"
           >
-            <div class="flex items-center justify-between font-mono text-[9px] tracking-[0.18em] mb-2">
-              <span class="sheet-meta-code text-amber-300/90">NO. ${frameNum}</span>
-              <span class="text-slate-400 truncate max-w-[125px]">${meta.spec || '35MM FILM'}</span>
+            <div class="flex items-center justify-between font-mono text-[8.5px] tracking-[0.14em] mb-2 gap-1.5">
+              <span class="sheet-meta-code text-amber-300/90 shrink-0">NO. ${frameNum}</span>
+              <span class="text-slate-400 truncate max-w-[148px]">${meta.spec || '35MM FILM'}</span>
             </div>
             <div class="relative aspect-[4/5] rounded-lg overflow-hidden bg-midnight-900/90">
               <img
@@ -4150,15 +4192,23 @@
         closeStageModal();
         closeConfigDrawer();
       } else if (document.getElementById('lightbox-modal').classList.contains('is-open')) {
-        if (e.key === 'ArrowLeft') { stopLightboxSlideshow(); navigateLightbox(-1); }
-        else if (e.key === 'ArrowRight') { stopLightboxSlideshow(); navigateLightbox(1); }
+        if (e.key === 'ArrowLeft' || e.key === 'j' || e.key === 'J') { stopLightboxSlideshow(); navigateLightbox(-1); }
+        else if (e.key === 'ArrowRight' || e.key === 'k' || e.key === 'K') { stopLightboxSlideshow(); navigateLightbox(1); }
         else if (e.code === 'Space') { e.preventDefault(); toggleLightboxSlideshow(); }
         else if (e.key === 'z' || e.key === 'Z') { toggleLightboxZoom(); }
+        else if (e.key === 'i' || e.key === 'I') {
+          const lb = document.getElementById('lightbox-modal');
+          const hidden = lb.classList.toggle('is-lights-out');
+          showToast(hidden ? '暗房纯净熄灯模式（按 I 恢复信息）' : '已恢复暗房底片信息栏');
+        }
       } else if (document.getElementById('stage-modal').classList.contains('is-open')) {
         if (e.key === 'ArrowLeft') navigateStageModal(-1);
         else if (e.key === 'ArrowRight') navigateStageModal(1);
       } else if (!isTyping && (e.key === 'm' || e.key === 'M')) {
         vinylBtn.click();
+      } else if (!isTyping && (e.key === 'g' || e.key === 'G')) {
+        const viewBtn = document.getElementById('darkroom-view-btn');
+        if (viewBtn) viewBtn.click();
       } else if (!isTyping && e.key === '?') {
         e.preventDefault();
         openCmdPalette();
