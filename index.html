@@ -1153,6 +1153,23 @@
       border-color: rgba(125, 211, 252, 0.8);
     }
 
+    /* Cycle 7 (v4.7 — Vogue/Kinfolk Editorial Drop Cap & Scroll-Velocity Kinetic Skew) */
+    .editorial-dropcap::first-letter {
+      font-family: "Noto Serif SC", "Cormorant Garamond", serif;
+      font-size: 2.65rem;
+      font-weight: 600;
+      line-height: 0.92;
+      float: left;
+      padding-top: 3px;
+      padding-right: 10px;
+      color: #0F172A;
+    }
+
+    .marquee-velocity-wrap {
+      will-change: transform;
+      transform-origin: center center;
+    }
+
     /* 细滚动条美化 */
     ::-webkit-scrollbar {
       width: 6px;
@@ -1416,13 +1433,15 @@
     </div>
   </section>
 
-  <!-- 极细滚动字幕条 Marquee -->
+  <!-- 极细滚动字幕条 Marquee（支持滚动速度动力学微斜） -->
   <div class="relative z-20 border-y border-white/75 bg-white/55 backdrop-blur-md py-2.5 overflow-hidden">
-    <div class="marquee-track font-mono text-[11px] tracking-[0.25em] text-ink-600 uppercase">
-      <span class="mx-6">✦ KIM MIN-JEONG · 2001.01.01 · WINTER ARCHIVE · 35MM EDITION · AESPA ✦</span>
-      <span class="mx-6">✦ KIM MIN-JEONG · 2001.01.01 · WINTER ARCHIVE · 35MM EDITION · AESPA ✦</span>
-      <span class="mx-6">✦ KIM MIN-JEONG · 2001.01.01 · WINTER ARCHIVE · 35MM EDITION · AESPA ✦</span>
-      <span class="mx-6">✦ KIM MIN-JEONG · 2001.01.01 · WINTER ARCHIVE · 35MM EDITION · AESPA ✦</span>
+    <div id="marquee-velocity-wrap" class="marquee-velocity-wrap">
+      <div class="marquee-track font-mono text-[11px] tracking-[0.25em] text-ink-600 uppercase">
+        <span class="mx-6">✦ KIM MIN-JEONG · 2001.01.01 · WINTER ARCHIVE · 35MM EDITION · AESPA ✦</span>
+        <span class="mx-6">✦ KIM MIN-JEONG · 2001.01.01 · WINTER ARCHIVE · 35MM EDITION · AESPA ✦</span>
+        <span class="mx-6">✦ KIM MIN-JEONG · 2001.01.01 · WINTER ARCHIVE · 35MM EDITION · AESPA ✦</span>
+        <span class="mx-6">✦ KIM MIN-JEONG · 2001.01.01 · WINTER ARCHIVE · 35MM EDITION · AESPA ✦</span>
+      </div>
     </div>
   </div>
 
@@ -1444,7 +1463,7 @@
           </div>
 
           <div class="space-y-4 font-serif text-sm sm:text-[15px] text-[#475569] leading-[1.95]">
-            <p>
+            <p class="editorial-dropcap">
               金旼炡（Kim Min-jeong），艺名 <span class="font-display italic text-[#1E293B] font-semibold">Winter</span>，2001 年 1 月 1 日出生于韩国釜山，是女团 aespa 的核心主唱与领舞之一。正如她诞生在新年第一场冬雪里的名字，她的声线兼具水晶般的透明质感与极具锋芒的金属穿透力。
             </p>
             <p>
@@ -3908,6 +3927,39 @@
       document.addEventListener('mouseenter', () => {
         if (started) root.classList.add('is-visible');
       });
+    })();
+
+    // Cycle 7 (v4.7): Codrops 滚动速度动力学微斜阻尼（字幕条随滚动速度轻盈倾角并回正）
+    (function initScrollVelocitySkew() {
+      const wrap = document.getElementById('marquee-velocity-wrap');
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!wrap || reduceMotion) return;
+
+      let lastY = window.scrollY;
+      let targetSkew = 0;
+      let currentSkew = 0;
+      let rafId = null;
+
+      function loop() {
+        currentSkew += (targetSkew - currentSkew) * 0.12;
+        targetSkew *= 0.86;
+        if (Math.abs(currentSkew) < 0.04 && Math.abs(targetSkew) < 0.04) {
+          currentSkew = 0;
+          wrap.style.transform = '';
+          rafId = null;
+          return;
+        }
+        wrap.style.transform = `skewX(${currentSkew.toFixed(2)}deg)`;
+        rafId = requestAnimationFrame(loop);
+      }
+
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        const delta = y - lastY;
+        lastY = y;
+        targetSkew = Math.max(-5, Math.min(5, -delta * 0.14));
+        if (!rafId) rafId = requestAnimationFrame(loop);
+      }, { passive: true });
     })();
 
     // Cycle 3 (v4.3): Awwwards 克制磁吸微交互（核心交互按钮轻度跟随鼠标吸附并弹性回位）
