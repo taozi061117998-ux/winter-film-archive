@@ -3692,6 +3692,37 @@
           c.style.setProperty('--glare-op', '0');
         });
       });
+
+      // Cycle 35 (v4.35): 首屏三卡拍立得移动端左右滑动切卡 + 键盘方向键切换
+      function cycleHeroCard(dir) {
+        const order = ['sub1', 'main', 'sub2'];
+        const front = stackCards.find(c => c.dataset.slot === 'front');
+        const curIdx = front ? order.indexOf(front.dataset.cardId) : 1;
+        const nextId = order[(curIdx + dir + order.length) % order.length];
+        const nextCard = stackCards.find(c => c.dataset.cardId === nextId);
+        if (nextCard) promoteHeroCard(nextCard, true);
+      }
+
+      let heroTouchStartX = 0;
+      let heroTouchStartY = 0;
+      heroStage.addEventListener('touchstart', (e) => {
+        if (e.changedTouches && e.changedTouches[0]) {
+          heroTouchStartX = e.changedTouches[0].clientX;
+          heroTouchStartY = e.changedTouches[0].clientY;
+        }
+      }, { passive: true });
+      heroStage.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - heroTouchStartX;
+        const dy = e.changedTouches[0].clientY - heroTouchStartY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          cycleHeroCard(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+      heroStage.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); cycleHeroCard(1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); cycleHeroCard(-1); }
+      });
     }
 
     // 黑胶旋转、真实音频播放与切歌
