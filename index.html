@@ -503,6 +503,41 @@
       opacity: 1;
     }
 
+    /* Round 3 (vercel/geist + emilkowalski/skills): Scroll-aware darkroom header & active nav pill */
+    .glass-nav.is-darkroom {
+      background: rgba(11, 19, 43, 0.78);
+      border-bottom-color: rgba(125, 211, 252, 0.16);
+      box-shadow: inset 0 -1px 0 rgba(125, 211, 252, 0.14);
+    }
+    .glass-nav.is-darkroom .nav-brand-title {
+      color: #F8FAFC !important;
+    }
+    .glass-nav.is-darkroom .nav-brand-meta {
+      color: #94A3B8 !important;
+    }
+    .glass-nav.is-darkroom .nav-link {
+      color: #94A3B8;
+    }
+    .glass-nav.is-darkroom .nav-link:hover,
+    .glass-nav.is-darkroom .nav-link.is-active {
+      color: #F8FAFC;
+    }
+    .glass-nav.is-darkroom .nav-link.is-active {
+      background: rgba(125, 211, 252, 0.14);
+      box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.28);
+    }
+
+    .nav-link {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      transition: color 280ms var(--apple-ease), background-color 320ms var(--apple-ease), box-shadow 320ms var(--apple-ease);
+    }
+    .nav-link.is-active {
+      color: #0F172A;
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 2px 8px -2px rgba(15, 23, 42, 0.08);
+    }
+
     /* 细滚动条美化 */
     ::-webkit-scrollbar {
       width: 6px;
@@ -533,26 +568,26 @@
   </div>
 
   <!-- 吸顶磨砂玻璃导航栏 -->
-  <header class="sticky top-0 z-40 glass-nav border-b border-white/70">
+  <header id="site-header" class="sticky top-0 z-40 glass-nav border-b border-white/70">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
       <!-- 左侧杂志刊头 -->
-      <a href="#top" class="flex items-center gap-3 group">
-        <span class="font-display italic text-2xl font-semibold tracking-wide text-[#1E293B] group-hover:text-sky-600 transition-colors">
+      <a href="#hero" class="flex items-center gap-3 group">
+        <span class="nav-brand-title font-display italic text-2xl font-semibold tracking-wide text-[#1E293B] group-hover:text-sky-600 transition-colors">
           Winter.
         </span>
         <span class="hidden sm:inline-block h-3.5 w-[1px] bg-slate-400/50"></span>
-        <span class="hidden sm:inline-block font-mono text-[10px] tracking-[0.22em] text-slate-600 uppercase">
+        <span class="nav-brand-meta hidden sm:inline-block font-mono text-[10px] tracking-[0.22em] text-slate-600 uppercase">
           35MM FILM // 01.01
         </span>
       </a>
 
       <!-- 中间章节锚点 -->
-      <nav class="hidden md:flex items-center gap-8 text-xs font-mono tracking-[0.16em] uppercase text-[#475569]">
-        <a href="#hero" class="hover:text-sky-600 transition-colors">01. 封面</a>
-        <a href="#artist-profile" class="hover:text-sky-600 transition-colors">02. 人物志</a>
-        <a href="#era-archive" class="hover:text-sky-600 transition-colors">03. 编年史</a>
-        <a href="#darkroom-gallery" class="hover:text-sky-600 transition-colors">04. 暗房画廊</a>
-        <a href="#winter-studio" class="hover:text-sky-600 transition-colors">05. 纪念工坊</a>
+      <nav id="site-nav" class="hidden md:flex items-center gap-2 text-xs font-mono tracking-[0.14em] uppercase text-[#475569]">
+        <a href="#hero" data-section="hero" class="nav-link is-active hover:text-sky-600">01. 封面</a>
+        <a href="#artist-profile" data-section="artist-profile" class="nav-link hover:text-sky-600">02. 人物志</a>
+        <a href="#era-archive" data-section="era-archive" class="nav-link hover:text-sky-600">03. 编年史</a>
+        <a href="#darkroom-gallery" data-section="darkroom-gallery" class="nav-link hover:text-sky-600">04. 暗房画廊</a>
+        <a href="#winter-studio" data-section="winter-studio" class="nav-link hover:text-sky-600">05. 纪念工坊</a>
       </nav>
     </div>
   </header>
@@ -1774,12 +1809,38 @@
      * 4. 阅读进度条、镜头对焦渐显、Hero 叠层视差与黑胶交互
      * =========================================================================
      */
-    window.addEventListener('scroll', () => {
+    const siteHeaderEl = document.getElementById('site-header');
+    const darkroomSectionEl = document.getElementById('darkroom-gallery');
+    const navLinks = Array.from(document.querySelectorAll('#site-nav .nav-link'));
+    const trackedSectionIds = ['hero', 'artist-profile', 'era-archive', 'darkroom-gallery', 'winter-studio'];
+
+    function syncScrollChrome() {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
       document.getElementById('scroll-progress').style.width = `${Math.min(100, Math.max(0, pct))}%`;
-    });
+
+      if (siteHeaderEl && darkroomSectionEl) {
+        const drRect = darkroomSectionEl.getBoundingClientRect();
+        const inDarkroom = drRect.top <= 48 && drRect.bottom > 48;
+        siteHeaderEl.classList.toggle('is-darkroom', inDarkroom);
+      }
+
+      let activeId = 'hero';
+      for (const id of trackedSectionIds) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 160) {
+          activeId = id;
+        }
+      }
+      navLinks.forEach(link => {
+        link.classList.toggle('is-active', link.dataset.section === activeId);
+      });
+    }
+
+    window.addEventListener('scroll', syncScrollChrome, { passive: true });
+    window.addEventListener('resize', syncScrollChrome, { passive: true });
+    syncScrollChrome();
 
     // 镜头对焦 IntersectionObserver
     const focusObserver = new IntersectionObserver((entries) => {
