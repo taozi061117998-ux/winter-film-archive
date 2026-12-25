@@ -1582,6 +1582,68 @@
       z-index: 0;
     }
 
+    /* Cycle 22 (v4.22 — Awwwards Print-Editorial Floating Footnotes) */
+    .editorial-fn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Space Mono", monospace;
+      font-size: 9.5px;
+      line-height: 1;
+      color: #0284C7;
+      background: rgba(224, 242, 254, 0.85);
+      border: 1px solid rgba(125, 211, 252, 0.7);
+      border-radius: 999px;
+      width: 15px;
+      height: 15px;
+      margin: 0 2px;
+      vertical-align: super;
+      cursor: help;
+      transition: transform 280ms var(--apple-ease), background-color 240ms ease, color 240ms ease;
+    }
+    .editorial-fn:hover,
+    .editorial-fn:focus-visible {
+      transform: translateY(-2px);
+      background: #0F172A;
+      color: #E0F2FE;
+      border-color: #0F172A;
+      outline: none;
+    }
+    .editorial-fn::after {
+      content: attr(data-note);
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(6px) scale(0.96);
+      width: 228px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(12px);
+      color: #F8FAFC;
+      font-family: "Noto Sans SC", sans-serif;
+      font-size: 11.5px;
+      line-height: 1.55;
+      font-style: normal;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      text-align: left;
+      box-shadow: 0 16px 36px -12px rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(125, 211, 252, 0.25);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 280ms var(--apple-ease), visibility 280ms var(--apple-ease), transform 300ms var(--apple-ease);
+      z-index: 40;
+    }
+    .editorial-fn:hover::after,
+    .editorial-fn:focus-visible::after {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
     /* 细滚动条美化 */
     ::-webkit-scrollbar {
       width: 6px;
@@ -1882,10 +1944,10 @@
 
           <div class="space-y-4 font-serif text-sm sm:text-[15px] text-[#475569] leading-[1.95]">
             <p class="editorial-dropcap">
-              金旼炡（Kim Min-jeong），艺名 <span class="font-display italic text-[#1E293B] font-semibold">Winter</span>，2001 年 1 月 1 日出生于韩国釜山，是女团 aespa 的核心主唱与领舞之一。正如她诞生在新年第一场冬雪里的名字，她的声线兼具水晶般的透明质感与极具锋芒的金属穿透力。
+              金旼炡（Kim Min-jeong），艺名 <span class="font-display italic text-[#1E293B] font-semibold">Winter</span><sup class="editorial-fn" tabindex="0" data-note="因生于 2001 年 1 月 1 日新年初雪之日，且气质澄澈冷冽，故定艺名为 Winter（金冬天），象征徽章为 ★ 臂铠。">1</sup>，2001 年 1 月 1 日出生于韩国釜山，是女团 aespa 的核心主唱与领舞之一。正如她诞生在新年第一场冬雪里的名字，她的声线兼具水晶般的透明质感与极具锋芒的金属穿透力。
             </p>
             <p>
-              无论是《Savage》《Armageddon》里劈开重拍电子音墙的高音华彩，还是个人单曲《Spark》中轻柔贴耳的星河独白，她总能以极稳的呼吸与精准的情绪层次，把每一首歌唱成自带银白光晕的电影片段。
+              无论是《Savage》《Armageddon》里劈开重拍电子音墙的高音华彩，还是个人单曲《Spark》<sup class="editorial-fn" tabindex="0" data-note="2024 年第二次世界巡演《SYNK : PARALLEL LINE》公开并收录的 Winter 个人 Solo 曲，以清亮抒情高音描绘星火与冬夜。">2</sup>中轻柔贴耳的星河独白，她总能以极稳的呼吸与精准的情绪层次，把每一首歌唱成自带银白光晕的电影片段。
             </p>
           </div>
 
@@ -2416,9 +2478,19 @@
           <p id="modal-stage-highlight" class="font-serif text-sm text-ink-900 leading-relaxed"></p>
         </div>
 
-        <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
-          <span class="font-mono text-[10px] tracking-[0.18em] text-slate-500 uppercase shrink-0">KEY TRACKS</span>
-          <span id="modal-stage-tracks" class="font-serif text-xs sm:text-sm text-ink-900 text-right"></span>
+        <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="font-mono text-[10px] tracking-[0.18em] text-slate-500 uppercase shrink-0">KEY TRACKS</span>
+            <span id="modal-stage-tracks" class="font-serif text-xs sm:text-sm text-ink-900 truncate"></span>
+          </div>
+          <button
+            id="modal-stage-play-btn"
+            type="button"
+            onclick="playCurrentEraTrack()"
+            class="hidden shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0F172A] hover:bg-sky-700 text-white font-mono text-[10px] tracking-wider transition-colors cursor-pointer"
+          >
+            <span>▶ 试听代表曲</span>
+          </button>
         </div>
 
         <div id="modal-stage-tags" class="flex flex-wrap gap-2 pt-1">
@@ -3719,6 +3791,23 @@
 
     let currentStageEraIdx = 0;
 
+    const ERA_TRACK_MAP = {
+      spicy: 4,
+      drama: 2,
+      supernova: 1,
+      whiplash: 3
+    };
+
+    function playCurrentEraTrack() {
+      const item = ERA_DATA[currentStageEraIdx];
+      if (!item) return;
+      const trackIdx = ERA_TRACK_MAP[item.id];
+      if (trackIdx === undefined) return;
+      vinylIndex = trackIdx;
+      playCurrentTrack();
+      showToast(`正在播放 ${VINYL_TRACKS[trackIdx].title}`);
+    }
+
     function openStageModal(id) {
       const idx = ERA_DATA.findIndex(e => e.id === id);
       if (idx === -1) return;
@@ -3728,6 +3817,10 @@
       const counterEl = document.getElementById('modal-stage-counter');
       if (counterEl) {
         counterEl.textContent = `SPREAD ${String(idx + 1).padStart(2, '0')} / ${String(ERA_DATA.length).padStart(2, '0')}`;
+      }
+      const playBtn = document.getElementById('modal-stage-play-btn');
+      if (playBtn) {
+        playBtn.classList.toggle('hidden', ERA_TRACK_MAP[id] === undefined);
       }
       document.getElementById('modal-stage-year').textContent = `${item.frame} // ${item.year} · ${item.tone}`;
       document.getElementById('modal-stage-title').textContent = `${item.title} — ${item.subtitle}`;
