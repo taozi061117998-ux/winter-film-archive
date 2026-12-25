@@ -1239,6 +1239,25 @@
       }
     }
 
+    /* Cycle 9 (v4.9 — Guaranteed Responsive Era Cards + Lightbox Zoom Specificity + Editorial Colophon) */
+    .era-card-item {
+      width: 100%;
+    }
+    @media (min-width: 768px) {
+      .era-card-item {
+        width: calc((100% - 1.75rem) / 2);
+      }
+    }
+    @media (min-width: 1024px) {
+      .era-card-item {
+        width: calc((100% - 3.5rem) / 3);
+      }
+    }
+
+    #lightbox-modal #lightbox-media-frame.is-zoomed #lightbox-img {
+      transform: scale(1.85);
+    }
+
     /* 细滚动条美化 */
     ::-webkit-scrollbar {
       width: 6px;
@@ -1918,27 +1937,53 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 5. 极简冬日落款页脚 -->
+  <!-- 5. Awwwards 杂志落款与版权注脚页脚 (Editorial Colophon Footer) -->
   <!-- ===================================================================== -->
-  <footer class="relative z-20 border-t border-white/75 bg-white/55 backdrop-blur-md py-12 px-5 sm:px-8">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="font-display italic text-2xl text-[#1E293B]">
-        Winter.
+  <footer class="relative z-20 border-t border-white/80 bg-white/60 backdrop-blur-md pt-14 pb-24 md:pb-12 px-5 sm:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-200/75">
+        <div class="md:col-span-6 space-y-3">
+          <div class="font-display italic text-3xl font-semibold text-[#1E293B]">
+            Winter.
+          </div>
+          <p class="font-serif text-sm text-[#475569] leading-relaxed max-w-md">
+            以 35mm 胶片的显影节奏，收藏金旼炡从旷野初雪到极简先锋的每一次清澈高音与舞台定格。愿所有在冬日里相遇的星光，都有迹可循。
+          </p>
+        </div>
+
+        <div class="md:col-span-3 space-y-2.5">
+          <div class="font-mono text-[10px] tracking-[0.22em] text-sky-700 uppercase">INDEX // 章节索引</div>
+          <div class="flex flex-col gap-1.5 font-sans text-xs text-[#475569]">
+            <a href="#hero" class="hover:text-sky-700 transition-colors w-fit">01. 35mm 杂志封面</a>
+            <a href="#artist-profile" class="hover:text-sky-700 transition-colors w-fit">02. 冬日人物志</a>
+            <a href="#era-archive" class="hover:text-sky-700 transition-colors w-fit">03. 时代编年史</a>
+            <a href="#darkroom-gallery" class="hover:text-sky-700 transition-colors w-fit">04. 冬夜胶片暗房 (20 Frames)</a>
+            <a href="#winter-studio" class="hover:text-sky-700 transition-colors w-fit">05. 冬日纪念工坊</a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 space-y-2.5">
+          <div class="font-mono text-[10px] tracking-[0.22em] text-sky-700 uppercase">COLOPHON // 出版注脚</div>
+          <p class="font-mono text-[11px] text-slate-500 leading-relaxed">
+            EDITION: ISSUE NO. 01<br />
+            TYPE: CORMORANT · NOTO SERIF<br />
+            ROLL: 20 FRAMES · 18 CARDS<br />
+            DEDICATED TO KIM MIN-JEONG
+          </p>
+        </div>
       </div>
-      <div class="text-center">
-        <div class="font-mono text-[11px] tracking-[0.26em] text-slate-500 uppercase">
+
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="font-mono text-[11px] tracking-[0.24em] text-slate-500 uppercase">
           WINTER ARCHIVE · MADE FOR MYs · 01.01
         </div>
-        <div class="font-serif text-xs text-slate-500 mt-1">
-          献给所有在冬日里因舞台而闪耀的清澈瞬间
-        </div>
-        <div class="font-mono text-[10px] tracking-[0.12em] text-slate-400 mt-1.5">
+        <div class="font-mono text-[10px] tracking-[0.12em] text-slate-400 text-center">
           Photos via Wikimedia Commons (CC BY-SA 2.0 / CC BY 3.0)
         </div>
+        <a href="#hero" class="font-mono text-[11px] tracking-[0.18em] text-[#475569] hover:text-sky-700 transition-colors uppercase">
+          BACK TO TOP ↑
+        </a>
       </div>
-      <a href="#hero" class="font-mono text-[11px] tracking-[0.18em] text-[#475569] hover:text-sky-700 transition-colors uppercase">
-        BACK TO TOP ↑
-      </a>
     </div>
   </footer>
 
@@ -3015,7 +3060,7 @@
           <article
             onclick="openStageModal('${item.id}')"
             style="--stagger: ${idx * 65}ms;"
-            class="era-card-enter craft-spotlight w-full md:w-[calc((100%-1.75rem)/2)] lg:w-[calc((100%-3.5rem)/3)] group frosted-glass rounded-3xl overflow-hidden hover:shadow-xl hover:shadow-sky-900/10 hover:border-white hover:-translate-y-1.5 transition-all duration-500 cursor-pointer flex flex-col"
+            class="era-card-item era-card-enter craft-spotlight group frosted-glass rounded-3xl overflow-hidden hover:shadow-xl hover:shadow-sky-900/10 hover:border-white hover:-translate-y-1.5 transition-all duration-500 cursor-pointer flex flex-col"
           >
             <div class="relative aspect-[16/11] bg-sky-100/60 overflow-hidden">
               <img
