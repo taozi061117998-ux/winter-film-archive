@@ -66,7 +66,25 @@
       background-attachment: fixed;
       color: #1E293B;
       overflow-x: hidden;
-      font-feature-settings: "kern" 1, "liga" 1;
+      font-feature-settings: "kern" 1, "liga" 1, "cv02" 1;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Round 1 (jakubkrehel/skills): Optical typography balance & tabular numerals */
+    h1, h2, h3 {
+      text-wrap: balance;
+    }
+    p {
+      text-wrap: pretty;
+    }
+    .font-mono {
+      font-variant-numeric: tabular-nums;
+    }
+    ::selection {
+      background: rgba(56, 189, 248, 0.24);
+      color: #0F172A;
     }
 
     /* 1. 全屏极微弱 SVG 胶片颗粒噪点层 */
