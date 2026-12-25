@@ -970,6 +970,35 @@
       will-change: transform;
     }
 
+    /* Cycle 4 (v4.4 — Vinyl Turntable Tonearm & Clean Darkroom Viewfinder) */
+    .vinyl-turntable {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .vinyl-tonearm {
+      position: absolute;
+      top: -4px;
+      right: -5px;
+      width: 24px;
+      height: 46px;
+      pointer-events: none;
+      transform-origin: 18px 8px;
+      transform: rotate(-22deg);
+      transition: transform 620ms var(--apple-ease);
+      z-index: 4;
+      filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.25));
+    }
+    .vinyl-turntable.is-playing .vinyl-tonearm {
+      transform: rotate(6deg);
+    }
+
+    html.has-custom-cursor .darkroom-hover-pill {
+      display: none !important;
+    }
+
     /* 细滚动条美化 */
     ::-webkit-scrollbar {
       width: 6px;
@@ -1091,18 +1120,26 @@
           <!-- 交互式：冬日氛围黑胶碟片卡片 -->
           <div class="pt-2">
             <div class="inline-flex items-center gap-4 sm:gap-5 p-3.5 sm:p-4 rounded-2xl frosted-glass max-w-md w-full">
-              <!-- 可点击的黑胶唱片 -->
-              <button
-                id="vinyl-toggle-btn"
-                type="button"
-                class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full vinyl-grooves vinyl-paused shrink-0 shadow-md flex items-center justify-center group cursor-pointer focus:outline-none"
-                title="点击播放/暂停音乐"
-              >
-                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-tr from-sky-200 via-white to-sky-300 border-2 border-white flex items-center justify-center shadow-inner">
-                  <div class="w-1.5 h-1.5 rounded-full bg-[#1E293B]"></div>
-                </div>
-                <span class="sr-only">播放或暂停黑胶音乐</span>
-              </button>
+              <!-- 可点击的黑胶唱片 + 金属唱臂 -->
+              <div id="vinyl-turntable" class="vinyl-turntable">
+                <button
+                  id="vinyl-toggle-btn"
+                  type="button"
+                  class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full vinyl-grooves vinyl-paused shrink-0 shadow-md flex items-center justify-center group cursor-pointer focus:outline-none"
+                  title="点击播放/暂停音乐"
+                >
+                  <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-tr from-sky-200 via-white to-sky-300 border-2 border-white flex items-center justify-center shadow-inner">
+                    <div class="w-1.5 h-1.5 rounded-full bg-[#1E293B]"></div>
+                  </div>
+                  <span class="sr-only">播放或暂停黑胶音乐</span>
+                </button>
+                <svg class="vinyl-tonearm" viewBox="0 0 24 46" fill="none" aria-hidden="true">
+                  <circle cx="18" cy="8" r="4.5" fill="#E2E8F0" stroke="#64748B" stroke-width="1.2"/>
+                  <circle cx="18" cy="8" r="1.6" fill="#0F172A"/>
+                  <path d="M17.5 11.5L13 33L9.5 38.5" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect x="7" y="36.5" width="4.5" height="6.5" rx="1.2" transform="rotate(24 7 36.5)" fill="#0F172A"/>
+                </svg>
+              </div>
 
               <!-- 唱片氛围信息 -->
               <div class="flex-1 min-w-0">
@@ -1376,25 +1413,25 @@
         </div>
 
         <!-- 4 种暗房滤镜切换器 + 传送带控制 -->
-        <div class="flex flex-wrap items-center gap-3 self-start">
-          <div class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-midnight-800/90 border border-slate-700/70">
-            <button type="button" data-filter="natural" class="darkroom-filter-btn px-3.5 py-2 rounded-xl text-xs font-sans bg-ice-300 text-midnight-900 font-medium transition-all cursor-pointer">
+        <div class="flex flex-wrap xl:flex-nowrap items-center gap-2.5 self-start shrink-0">
+          <div class="inline-flex flex-wrap gap-1 p-1.5 rounded-2xl bg-midnight-800/90 border border-slate-700/70">
+            <button type="button" data-filter="natural" class="darkroom-filter-btn px-3 py-1.5 rounded-xl text-xs font-sans bg-ice-300 text-midnight-900 font-medium transition-all cursor-pointer">
               雪日原片
             </button>
-            <button type="button" data-filter="fuji" class="darkroom-filter-btn px-3.5 py-2 rounded-xl text-xs font-sans text-slate-300 hover:text-white transition-all cursor-pointer">
+            <button type="button" data-filter="fuji" class="darkroom-filter-btn px-3 py-1.5 rounded-xl text-xs font-sans text-slate-300 hover:text-white transition-all cursor-pointer">
               富士冷调
             </button>
-            <button type="button" data-filter="grain" class="darkroom-filter-btn px-3.5 py-2 rounded-xl text-xs font-sans text-slate-300 hover:text-white transition-all cursor-pointer">
+            <button type="button" data-filter="grain" class="darkroom-filter-btn px-3 py-1.5 rounded-xl text-xs font-sans text-slate-300 hover:text-white transition-all cursor-pointer">
               胶片颗粒
             </button>
-            <button type="button" data-filter="polaroid" class="darkroom-filter-btn px-3.5 py-2 rounded-xl text-xs font-sans text-slate-300 hover:text-white transition-all cursor-pointer">
+            <button type="button" data-filter="polaroid" class="darkroom-filter-btn px-3 py-1.5 rounded-xl text-xs font-sans text-slate-300 hover:text-white transition-all cursor-pointer">
               复古拍立得
             </button>
           </div>
           <button
             id="belt-speed-btn"
             type="button"
-            class="px-3.5 py-2.5 rounded-2xl bg-midnight-800/90 border border-slate-700/70 text-xs font-mono text-slate-300 hover:border-ice-300/70 hover:text-white transition-all cursor-pointer"
+            class="px-3 py-2 rounded-2xl bg-midnight-800/90 border border-slate-700/70 text-xs font-mono text-slate-300 hover:border-ice-300/70 hover:text-white transition-all cursor-pointer whitespace-nowrap"
             title="切换传送带巡航速度"
           >
             1.0× 巡航
@@ -1402,7 +1439,7 @@
           <button
             id="belt-toggle-btn"
             type="button"
-            class="px-3.5 py-2.5 rounded-2xl bg-midnight-800/90 border border-slate-700/70 text-xs font-mono text-ice-200 hover:border-ice-300/70 hover:text-white transition-all cursor-pointer"
+            class="px-3 py-2 rounded-2xl bg-midnight-800/90 border border-slate-700/70 text-xs font-mono text-ice-200 hover:border-ice-300/70 hover:text-white transition-all cursor-pointer whitespace-nowrap"
           >
             PAUSE BELT ❚❚
           </button>
@@ -2492,6 +2529,7 @@
       const track = VINYL_TRACKS[vinylIndex];
       document.getElementById('vinyl-track-title').textContent = track.title;
       document.getElementById('vinyl-track-mood').textContent = track.mood;
+      const turntable = document.getElementById('vinyl-turntable');
       const dot = document.getElementById('vinyl-status-dot');
       const eq = document.getElementById('vinyl-eq');
       const statusText = document.getElementById('vinyl-status-text');
@@ -2499,12 +2537,14 @@
       if (vinylPlaying) {
         vinylBtn.classList.remove('vinyl-paused');
         vinylBtn.classList.add('vinyl-spinning');
+        if (turntable) turntable.classList.add('is-playing');
         dot.classList.add('animate-ping');
         if (eq) eq.classList.add('is-playing');
         statusText.textContent = 'PLAYING // MOOD BGM';
       } else {
         vinylBtn.classList.remove('vinyl-spinning');
         vinylBtn.classList.add('vinyl-paused');
+        if (turntable) turntable.classList.remove('is-playing');
         dot.classList.remove('animate-ping');
         if (eq) eq.classList.remove('is-playing');
         statusText.textContent = loadedTrackIndex === -1 ? 'CLICK VINYL TO PLAY' : 'PAUSED // CLICK VINYL';
@@ -2734,7 +2774,7 @@
               style="${meta.pos ? `object-position: ${meta.pos};` : ''}"
               class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
             />
-            <div class="absolute inset-0 bg-midnight-900/0 group-hover:bg-midnight-900/25 transition-colors flex items-center justify-center">
+            <div class="darkroom-hover-pill absolute inset-0 bg-midnight-900/0 group-hover:bg-midnight-900/25 transition-colors flex items-center justify-center">
               <span class="opacity-0 group-hover:opacity-100 px-3.5 py-1.5 rounded-full bg-midnight-900/80 backdrop-blur-md border border-white/15 text-ice-200 font-mono text-[10px] tracking-[0.18em] transition-opacity">
                 OPEN FRAME ↗
               </span>
