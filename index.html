@@ -1431,6 +1431,41 @@
       transform-origin: left center;
     }
 
+    /* Cycle 16 (v4.16 — Awwwards Left-Margin Vertical Editorial Folio Rail) */
+    .editorial-folio-rail {
+      position: fixed;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%) rotate(180deg);
+      writing-mode: vertical-rl;
+      z-index: 42;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      font-family: "Space Mono", monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(30, 41, 59, 0.56);
+      pointer-events: none;
+      user-select: none;
+      transition: color 360ms var(--apple-ease);
+    }
+    @media (min-width: 1380px) {
+      .editorial-folio-rail {
+        display: flex;
+      }
+    }
+    .editorial-folio-rail__rule {
+      width: 1px;
+      height: 36px;
+      background: currentColor;
+      opacity: 0.35;
+    }
+    .editorial-folio-rail.is-darkroom {
+      color: rgba(186, 230, 253, 0.65);
+    }
+
     /* 细滚动条美化 */
     ::-webkit-scrollbar {
       width: 6px;
@@ -1791,6 +1826,17 @@
       </div>
     </div>
   </section>
+
+  <!-- Cycle 16: 杂志级极细章节分隔标尺 -->
+  <div class="relative z-20 max-w-7xl mx-auto px-5 sm:px-8 pt-6">
+    <div class="flex items-center gap-4 text-[10px] font-mono tracking-[0.24em] text-slate-400/90 uppercase select-none">
+      <span class="shrink-0">WINTER MONOGRAPH · VOL. 01</span>
+      <span class="h-px flex-1 bg-gradient-to-r from-sky-300/45 via-slate-300/50 to-transparent"></span>
+      <span class="font-display italic text-sm text-sky-600/75 normal-case tracking-normal">§</span>
+      <span class="h-px flex-1 bg-gradient-to-l from-sky-300/45 via-slate-300/50 to-transparent"></span>
+      <span class="shrink-0 hidden sm:inline">35MM · PORTRA 400</span>
+    </div>
+  </div>
 
   <!-- ===================================================================== -->
   <!-- 2. 模块 A：时代编年史 / ERA ARCHIVE（亮色杂志编辑风） -->
@@ -2431,6 +2477,13 @@
     </button>
   </div>
 
+  <!-- Cycle 16: Awwwards 左侧极简竖排杂志页码与 35mm 曝光卷计数（宽屏展示，暗房自动反色） -->
+  <aside id="editorial-folio-rail" class="editorial-folio-rail" aria-hidden="true">
+    <span id="folio-chapter-label">01 · COVER</span>
+    <span class="editorial-folio-rail__rule"></span>
+    <span id="folio-exp-counter">EXP 00 / 36</span>
+  </aside>
+
   <!-- Cycle 3: Awwwards 右侧悬浮章节导航轨道（宽屏展示，暗房自动反色） -->
   <nav id="chapter-rail" class="chapter-rail" aria-label="右侧章节快速导航">
     <a href="#hero" data-section="hero" class="chapter-rail__item is-active" aria-label="01. 封面">
@@ -2930,6 +2983,16 @@
      */
     const siteHeaderEl = document.getElementById('site-header');
     const chapterRailEl = document.getElementById('chapter-rail');
+    const folioRailEl = document.getElementById('editorial-folio-rail');
+    const folioChapterLabelEl = document.getElementById('folio-chapter-label');
+    const folioExpCounterEl = document.getElementById('folio-exp-counter');
+    const FOLIO_CHAPTER_NAMES = {
+      'hero': '01 · COVER',
+      'artist-profile': '02 · PROFILE',
+      'era-archive': '03 · ERA ARCHIVE',
+      'darkroom-gallery': '04 · DARKROOM',
+      'winter-studio': '05 · STUDIO'
+    };
     const mobileNavEl = document.getElementById('mobile-glass-nav');
     const floatingDockEl = document.getElementById('floating-audio-dock');
     const bttRingBtn = document.getElementById('btt-ring-btn');
@@ -2956,6 +3019,10 @@
       if (bttRingProgress) {
         bttRingProgress.style.strokeDashoffset = (BTT_CIRC - fraction * BTT_CIRC).toFixed(2);
       }
+      if (folioExpCounterEl) {
+        const expNum = String(Math.round(fraction * 36)).padStart(2, '0');
+        folioExpCounterEl.textContent = `EXP ${expNum} / 36`;
+      }
       if (bttRingBtn) {
         bttRingBtn.classList.toggle('is-visible', scrollTop > 420);
       }
@@ -2969,7 +3036,9 @@
         siteHeaderEl.classList.toggle('is-darkroom', inDarkroom);
         if (chapterRailEl) {
           const midY = window.innerHeight * 0.5;
-          chapterRailEl.classList.toggle('is-darkroom', drRect.top <= midY && drRect.bottom > midY);
+          const midInDark = drRect.top <= midY && drRect.bottom > midY;
+          chapterRailEl.classList.toggle('is-darkroom', midInDark);
+          if (folioRailEl) folioRailEl.classList.toggle('is-darkroom', midInDark);
         }
         const bottomY = window.innerHeight - 48;
         const bottomInDark = drRect.top <= bottomY && drRect.bottom > bottomY;
@@ -2994,6 +3063,9 @@
       mobileNavLinks.forEach(link => {
         link.classList.toggle('is-active', link.dataset.section === activeId);
       });
+      if (folioChapterLabelEl && FOLIO_CHAPTER_NAMES[activeId]) {
+        folioChapterLabelEl.textContent = FOLIO_CHAPTER_NAMES[activeId];
+      }
     }
 
     window.addEventListener('scroll', syncScrollChrome, { passive: true });
