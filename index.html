@@ -106,19 +106,29 @@
     .ambient-glow-night {
       background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.16) 0%, rgba(125, 211, 252, 0.05) 45%, rgba(11, 19, 43, 0) 75%);
     }
+    /* Round 2 (reh8n/liquid-glass-ui): Specular liquid-glass depth & rim refraction */
     .frosted-glass {
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.88);
-      box-shadow: 0 18px 40px -18px rgba(30, 58, 138, 0.14);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.82) 0%, rgba(248, 252, 255, 0.68) 100%);
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.96),
+        inset 0 -1px 0 rgba(148, 163, 184, 0.14),
+        0 1px 2px rgba(15, 23, 42, 0.04),
+        0 20px 44px -18px rgba(30, 58, 138, 0.15);
     }
 
-    /* 3. 磨砂玻璃吸顶导航 */
+    /* 3. 磨砂玻璃吸顶导航（支持暗房深色自适应过渡） */
     .glass-nav {
-      background: rgba(220, 234, 247, 0.74);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: rgba(220, 234, 247, 0.72);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.72);
+      transition: background-color 480ms cubic-bezier(0.32, 0.72, 0, 1),
+                  border-color 480ms cubic-bezier(0.32, 0.72, 0, 1),
+                  box-shadow 480ms cubic-bezier(0.32, 0.72, 0, 1),
+                  color 420ms cubic-bezier(0.32, 0.72, 0, 1);
     }
 
     /* 4. 镜头对焦滚动渐显 */
@@ -152,10 +162,10 @@
       left: 50%;
       width: 64%;
       aspect-ratio: 3 / 4;
-      border-radius: 1.15rem;
-      background: #FFFFFF;
-      padding: 0.72rem 0.72rem 2.35rem;
-      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 22px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+      padding: 10px 10px 38px;
+      border: 1px solid rgba(255, 255, 255, 0.96);
       cursor: pointer;
       transform-origin: center center;
       will-change: transform, box-shadow, filter, opacity;
