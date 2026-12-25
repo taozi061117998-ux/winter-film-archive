@@ -671,6 +671,174 @@
       }
     }
 
+    /* Cycle 1 (v4.1 — Awwwards 35mm Viewfinder Custom Cursor) */
+    @media (hover: hover) and (pointer: fine) {
+      html.has-custom-cursor,
+      html.has-custom-cursor body,
+      html.has-custom-cursor a,
+      html.has-custom-cursor button,
+      html.has-custom-cursor [role="button"],
+      html.has-custom-cursor .cursor-pointer {
+        cursor: none !important;
+      }
+      html.has-custom-cursor input,
+      html.has-custom-cursor select,
+      html.has-custom-cursor textarea {
+        cursor: text !important;
+      }
+    }
+
+    .winter-cursor-root {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0;
+      transition: opacity 280ms var(--apple-ease);
+    }
+    .winter-cursor-root.is-visible {
+      opacity: 1;
+    }
+
+    .winter-cursor-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #0F172A;
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85);
+      transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+      transition:
+        width 220ms var(--apple-ease),
+        height 220ms var(--apple-ease),
+        opacity 220ms var(--apple-ease),
+        background-color 260ms var(--apple-ease);
+      will-change: transform;
+    }
+
+    .winter-cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1.25px solid rgba(15, 23, 42, 0.34);
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition:
+        width 360ms var(--apple-ease),
+        height 360ms var(--apple-ease),
+        border-radius 360ms var(--apple-ease),
+        border-color 280ms var(--apple-ease),
+        background-color 280ms var(--apple-ease),
+        opacity 260ms var(--apple-ease);
+      will-change: transform;
+    }
+
+    /* 35mm 相机取景器四角微括号 */
+    .cursor-bracket {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-color: currentColor;
+      opacity: 0;
+      transition: opacity 280ms var(--apple-ease), transform 360ms var(--apple-ease);
+    }
+    .cursor-bracket.tl { top: 6px; left: 6px; border-top: 1.5px solid; border-left: 1.5px solid; border-top-left-radius: 2px; }
+    .cursor-bracket.tr { top: 6px; right: 6px; border-top: 1.5px solid; border-right: 1.5px solid; border-top-right-radius: 2px; }
+    .cursor-bracket.bl { bottom: 6px; left: 6px; border-bottom: 1.5px solid; border-left: 1.5px solid; border-bottom-left-radius: 2px; }
+    .cursor-bracket.br { bottom: 6px; right: 6px; border-bottom: 1.5px solid; border-right: 1.5px solid; border-bottom-right-radius: 2px; }
+
+    .winter-cursor-label {
+      font-family: "Space Mono", monospace;
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #0F172A;
+      opacity: 0;
+      transform: scale(0.84);
+      transition: opacity 240ms var(--apple-ease), transform 320ms var(--apple-ease), color 240ms var(--apple-ease);
+      white-space: nowrap;
+    }
+
+    /* 按钮/链接交互态 */
+    .winter-cursor-root.is-pointer .winter-cursor-ring {
+      width: 46px;
+      height: 46px;
+      border-color: rgba(2, 132, 199, 0.72);
+      background: rgba(125, 211, 252, 0.16);
+    }
+    .winter-cursor-root.is-pointer .winter-cursor-dot {
+      width: 5px;
+      height: 5px;
+      background: #0284C7;
+    }
+
+    /* 35mm 取景器形态（悬停卡片/照片/黑胶） */
+    .winter-cursor-root.is-viewfinder .winter-cursor-ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      border-color: rgba(2, 132, 199, 0.52);
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(10px) saturate(150%);
+      -webkit-backdrop-filter: blur(10px) saturate(150%);
+      color: #0284C7;
+      box-shadow: 0 10px 28px -8px rgba(15, 23, 42, 0.22);
+    }
+    .winter-cursor-root.is-viewfinder .winter-cursor-dot {
+      opacity: 0;
+    }
+    .winter-cursor-root.is-viewfinder .cursor-bracket {
+      opacity: 0.85;
+    }
+    .winter-cursor-root.is-viewfinder .winter-cursor-label {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* 按下快门回弹态 */
+    .winter-cursor-root.is-down .winter-cursor-ring {
+      transform: translate3d(var(--rx, -100px), var(--ry, -100px), 0) translate(-50%, -50%) scale(0.84) !important;
+    }
+
+    /* 输入框上淡出，保持文字编辑清晰 */
+    .winter-cursor-root.is-text {
+      opacity: 0.18;
+    }
+
+    /* 深色暗房 / 灯箱背景自适应 */
+    .winter-cursor-root.is-dark .winter-cursor-dot {
+      background: #F8FAFC;
+      box-shadow: 0 0 10px rgba(125, 211, 252, 0.75);
+    }
+    .winter-cursor-root.is-dark .winter-cursor-ring {
+      border-color: rgba(125, 211, 252, 0.55);
+      background: rgba(15, 23, 42, 0.24);
+      color: #7DD3FC;
+    }
+    .winter-cursor-root.is-dark.is-viewfinder .winter-cursor-ring {
+      background: rgba(11, 19, 43, 0.76);
+      border-color: rgba(125, 211, 252, 0.72);
+    }
+    .winter-cursor-root.is-dark .winter-cursor-label {
+      color: #E0F2FE;
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .winter-cursor-root {
+        display: none !important;
+      }
+    }
+
     /* 细滚动条美化 */
     ::-webkit-scrollbar {
       width: 6px;
@@ -1501,6 +1669,18 @@
       <span class="w-2 h-2 rounded-full bg-ice-300 shadow-[0_0_8px_rgba(125,211,252,0.8)]"></span>
       <span id="toast-text">已更新</span>
     </div>
+  </div>
+
+  <!-- Cycle 1: 35mm 相机取景器定制鼠标光标 -->
+  <div id="winter-cursor" class="winter-cursor-root" aria-hidden="true">
+    <div id="winter-cursor-ring" class="winter-cursor-ring">
+      <span class="cursor-bracket tl"></span>
+      <span class="cursor-bracket tr"></span>
+      <span class="cursor-bracket bl"></span>
+      <span class="cursor-bracket br"></span>
+      <span id="winter-cursor-label" class="winter-cursor-label">VIEW</span>
+    </div>
+    <div id="winter-cursor-dot" class="winter-cursor-dot"></div>
   </div>
 
   <!-- ===================================================================== -->
@@ -3111,6 +3291,110 @@
       renderPhotocard(currentCardIdx);
       drawTicketCanvas();
     }
+
+    // Cycle 1 (v4.1): 35mm 相机取景器定制光标引擎（零延迟核心点 + LERP 阻尼取景环 + 场景感知变形）
+    (function initWinterCursor() {
+      const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const root = document.getElementById('winter-cursor');
+      const dot = document.getElementById('winter-cursor-dot');
+      const ring = document.getElementById('winter-cursor-ring');
+      const label = document.getElementById('winter-cursor-label');
+      if (!finePointer || !root || !dot || !ring || !label) return;
+
+      document.documentElement.classList.add('has-custom-cursor');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const lerp = reduceMotion ? 1 : 0.18;
+
+      let mx = -120, my = -120;
+      let rx = -120, ry = -120;
+      let started = false;
+      let rafId = null;
+
+      function updateSurfaceTheme(target) {
+        if (!target || !target.closest) return;
+        const onDark = Boolean(
+          target.closest('#darkroom-gallery') ||
+          target.closest('#lightbox-modal') ||
+          target.closest('.glass-nav.is-darkroom')
+        );
+        root.classList.toggle('is-dark', onDark);
+      }
+
+      function updateCursorContext(target) {
+        root.classList.remove('is-pointer', 'is-viewfinder', 'is-text');
+        if (!target || !target.closest) return;
+
+        if (target.closest('input, textarea, select')) {
+          root.classList.add('is-text');
+          return;
+        }
+        if (target.closest('.gallery-dl-btn')) {
+          root.classList.add('is-pointer');
+          return;
+        }
+        if (target.closest('.belt-frame-card')) {
+          label.textContent = 'OPEN';
+          root.classList.add('is-viewfinder');
+          return;
+        }
+        if (target.closest('.hero-stack-card')) {
+          const card = target.closest('.hero-stack-card');
+          label.textContent = card.dataset.slot === 'front' ? '35MM' : 'FLIP';
+          root.classList.add('is-viewfinder');
+          return;
+        }
+        if (target.closest('#era-cards-grid article')) {
+          label.textContent = 'READ';
+          root.classList.add('is-viewfinder');
+          return;
+        }
+        if (target.closest('#vinyl-toggle-btn')) {
+          label.textContent = vinylPlaying ? 'PAUSE' : 'PLAY';
+          root.classList.add('is-viewfinder');
+          return;
+        }
+        if (target.closest('#holo-card')) {
+          label.textContent = 'HOLO';
+          root.classList.add('is-viewfinder');
+          return;
+        }
+        if (target.closest('a, button, [role="button"], .cursor-pointer')) {
+          root.classList.add('is-pointer');
+        }
+      }
+
+      function tick() {
+        rx += (mx - rx) * lerp;
+        ry += (my - ry) * lerp;
+        ring.style.setProperty('--rx', `${rx.toFixed(1)}px`);
+        ring.style.setProperty('--ry', `${ry.toFixed(1)}px`);
+        ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0) translate(-50%, -50%)`;
+        rafId = requestAnimationFrame(tick);
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+        mx = e.clientX;
+        my = e.clientY;
+        if (!started) {
+          rx = mx;
+          ry = my;
+          started = true;
+          root.classList.add('is-visible');
+          if (!rafId) rafId = requestAnimationFrame(tick);
+        }
+        dot.style.transform = `translate3d(${mx}px, ${my}px, 0) translate(-50%, -50%)`;
+        updateSurfaceTheme(e.target);
+        updateCursorContext(e.target);
+      }, { passive: true });
+
+      window.addEventListener('mousedown', () => root.classList.add('is-down'));
+      window.addEventListener('mouseup', () => root.classList.remove('is-down'));
+      document.addEventListener('mouseleave', () => root.classList.remove('is-visible'));
+      document.addEventListener('mouseenter', () => {
+        if (started) root.classList.add('is-visible');
+      });
+    })();
 
     // Round 5 (olzn/ui-craft): Pointer-tracking spotlight delegation
     document.addEventListener('pointermove', (e) => {
