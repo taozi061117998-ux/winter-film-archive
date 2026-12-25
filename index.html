@@ -1715,6 +1715,32 @@
     ::-webkit-scrollbar-thumb:hover {
       background: linear-gradient(180deg, #7DD3FC 0%, #0EA5E9 100%);
     }
+
+    /* Cycle 26 (v4.26 — Awwwards Print Monograph Stylesheet) */
+    @media print {
+      #editorial-curtain,
+      #snow-bokeh-canvas,
+      #winter-cursor,
+      #site-header,
+      #chapter-rail,
+      #editorial-folio-rail,
+      #floating-audio-dock,
+      #btt-ring-btn,
+      #mobile-glass-nav,
+      #toast-msg,
+      #era-hover-preview,
+      .film-grain-overlay {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+      }
+      section, article {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
   </style>
 </head>
 <body class="antialiased editorial-grid-bg text-[#1E293B] selection:bg-white selection:text-sky-700">
@@ -2233,6 +2259,14 @@
             title="在 35mm 胶片传送带与全览印样灯箱之间切换"
           >
             印样灯箱 ⊞
+          </button>
+          <button
+            id="shutter-sfx-btn"
+            type="button"
+            class="px-3 py-2 rounded-2xl bg-midnight-800/90 border border-slate-700/70 text-xs font-mono text-slate-400 hover:border-ice-300/70 hover:text-white transition-all cursor-pointer whitespace-nowrap"
+            title="开启或关闭 35mm 机械快门声效（默认静音）"
+          >
+            快门音 OFF
           </button>
         </div>
       </div>
@@ -4618,7 +4652,8 @@
       { group: '舞台档案', label: 'Drama (2023) — 红发张力与戏剧美学', hint: 'SPREAD 03', keywords: 'drama 2023 红发 戏剧', action: () => openStageModal('drama') },
       { group: '舞台档案', label: 'Supernova & Armageddon (2024)', hint: 'SPREAD 04', keywords: 'supernova armageddon 2024 金发 精灵', action: () => openStageModal('supernova') },
       { group: '舞台档案', label: 'Whiplash & Spark (2024–2025)', hint: 'SPREAD 05', keywords: 'whiplash spark 2024 solo 先锋', action: () => openStageModal('whiplash') },
-      { group: '快捷控制', label: '切换暗房 35mm 印样灯箱 / 传送带', hint: 'VIEW', keywords: 'contact sheet 印样 灯箱 传送带 切换', action: () => { const b = document.getElementById('darkroom-view-btn'); if (b) b.click(); document.getElementById('darkroom-gallery').scrollIntoView({ behavior: 'smooth' }); } },
+      { group: '快捷控制', label: '切换暗房 35mm 印样灯箱 / 传送带', hint: 'KEY G', keywords: 'contact sheet 印样 灯箱 传送带 切换', action: () => { const b = document.getElementById('darkroom-view-btn'); if (b) b.click(); document.getElementById('darkroom-gallery').scrollIntoView({ behavior: 'smooth' }); } },
+      { group: '快捷控制', label: '开启 / 关闭 35mm 机械快门声效', hint: 'SFX', keywords: 'shutter sfx sound 快门 声效 静音', action: () => { const b = document.getElementById('shutter-sfx-btn'); if (b) b.click(); } },
       { group: '快捷控制', label: '打开暗房全屏灯箱（第 01 帧）', hint: 'LIGHTBOX', keywords: 'lightbox 全屏 放大 幻灯片', action: () => openLightbox(0) },
       { group: '快捷控制', label: '播放 / 暂停黑胶氛围 BGM', hint: 'KEY M', keywords: 'music audio bgm 播放 暂停 黑胶 音乐', action: () => vinylBtn.click() },
       { group: '快捷控制', label: '切换下一首冬日单曲', hint: 'NEXT', keywords: 'next track 切歌 下一首 spark supernova', action: () => vinylNextBtn.click() }
@@ -5471,6 +5506,93 @@
         dr.style.setProperty('--dr-lamp-op', '0');
       });
     })();
+
+    // Cycle 26 (v4.26): Web Audio API 合成 35mm 机械快门声效（默认静音，开启后在切图与翻卡时触发）
+    let shutterSfxEnabled = false;
+    let shutterAudioCtx = null;
+
+    function playShutterClick() {
+      if (!shutterSfxEnabled) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!shutterAudioCtx) shutterAudioCtx = new Ctx();
+        if (shutterAudioCtx.state === 'suspended') shutterAudioCtx.resume();
+        const t = shutterAudioCtx.currentTime;
+
+        const master = shutterAudioCtx.createGain();
+        master.gain.setValueAtTime(0.18, t);
+        master.connect(shutterAudioCtx.destination);
+
+        // 第一幕帘金属脆响
+        const len = Math.floor(shutterAudioCtx.sampleRate * 0.035);
+        const buf = shutterAudioCtx.createBuffer(1, len, shutterAudioCtx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+        const noise = shutterAudioCtx.createBufferSource();
+        noise.buffer = buf;
+        const hp = shutterAudioCtx.createBiquadFilter();
+        hp.type = 'highpass';
+        hp.frequency.setValueAtTime(1400, t);
+        const ng = shutterAudioCtx.createGain();
+        ng.gain.setValueAtTime(0.28, t);
+        ng.gain.exponentialRampToValueAtTime(0.001, t + 0.028);
+        noise.connect(hp); hp.connect(ng); ng.connect(master);
+        noise.start(t); noise.stop(t + 0.035);
+
+        // 机身共鸣低频
+        const bodyOsc = shutterAudioCtx.createOscillator();
+        const bodyGain = shutterAudioCtx.createGain();
+        bodyOsc.type = 'triangle';
+        bodyOsc.frequency.setValueAtTime(175, t);
+        bodyOsc.frequency.exponentialRampToValueAtTime(48, t + 0.042);
+        bodyGain.gain.setValueAtTime(0.35, t);
+        bodyGain.gain.exponentialRampToValueAtTime(0.001, t + 0.046);
+        bodyOsc.connect(bodyGain); bodyGain.connect(master);
+        bodyOsc.start(t); bodyOsc.stop(t + 0.048);
+
+        // 第二幕帘尾音
+        const t2 = t + 0.042;
+        const cOsc = shutterAudioCtx.createOscillator();
+        const cGain = shutterAudioCtx.createGain();
+        cOsc.type = 'sine';
+        cOsc.frequency.setValueAtTime(860, t2);
+        cOsc.frequency.exponentialRampToValueAtTime(220, t2 + 0.024);
+        cGain.gain.setValueAtTime(0.22, t2);
+        cGain.gain.exponentialRampToValueAtTime(0.001, t2 + 0.028);
+        cOsc.connect(cGain); cGain.connect(master);
+        cOsc.start(t2); cOsc.stop(t2 + 0.03);
+      } catch (e) {}
+    }
+
+    const shutterSfxBtn = document.getElementById('shutter-sfx-btn');
+    if (shutterSfxBtn) {
+      shutterSfxBtn.addEventListener('click', () => {
+        shutterSfxEnabled = !shutterSfxEnabled;
+        shutterSfxBtn.textContent = shutterSfxEnabled ? '快门音 ON' : '快门音 OFF';
+        shutterSfxBtn.classList.toggle('text-ice-200', shutterSfxEnabled);
+        shutterSfxBtn.classList.toggle('border-ice-300/60', shutterSfxEnabled);
+        shutterSfxBtn.classList.toggle('text-slate-400', !shutterSfxEnabled);
+        if (shutterSfxEnabled) {
+          playShutterClick();
+          showToast('已开启 35mm 机械快门声效');
+        } else {
+          showToast('已关闭机械快门声效');
+        }
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!shutterSfxEnabled || !e.target || !e.target.closest) return;
+      if (
+        e.target.closest('.belt-frame-card') ||
+        e.target.closest('.contact-sheet-card') ||
+        e.target.closest('.lightbox-thumb') ||
+        e.target.closest('.hero-stack-card')
+      ) {
+        playShutterClick();
+      }
+    });
 
     window.addEventListener('DOMContentLoaded', () => {
       renderAll();
