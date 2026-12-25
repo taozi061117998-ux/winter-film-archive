@@ -2663,9 +2663,15 @@
             <kbd class="font-mono text-[10px]">⌘K</kbd>
             <span>快捷索引</span>
           </button>
-          <a href="#hero" class="font-mono text-[11px] tracking-[0.18em] text-[#475569] hover:text-sky-700 transition-colors uppercase">
-            BACK TO TOP ↑
-          </a>
+          <button
+            id="footer-btt-btn"
+            type="button"
+            onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+            class="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 hover:bg-white border border-slate-200/90 hover:border-sky-300 font-mono text-[11px] tracking-[0.18em] text-[#475569] hover:text-sky-700 transition-all uppercase cursor-pointer"
+          >
+            <span>BACK TO TOP</span>
+            <span class="inline-block transition-transform duration-300 group-hover:-translate-y-0.5">↑</span>
+          </button>
         </div>
       </div>
     </div>
@@ -5588,6 +5594,11 @@
           root.classList.add('is-viewfinder');
           return;
         }
+        if (target.closest('#btt-ring-btn') || target.closest('#footer-btt-btn')) {
+          label.textContent = 'TOP ↑';
+          root.classList.add('is-viewfinder');
+          return;
+        }
         if (target.closest('a, button, [role="button"], .cursor-pointer')) {
           root.classList.add('is-pointer');
         }
@@ -5693,7 +5704,7 @@
       const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!finePointer || reduceMotion) return;
 
-      const selectors = ['#vinyl-next-btn', '#belt-toggle-btn', '#belt-speed-btn', '#darkroom-view-btn', '#draw-photocard-btn', '#download-ticket-btn'];
+      const selectors = ['#vinyl-next-btn', '#belt-toggle-btn', '#belt-speed-btn', '#darkroom-view-btn', '#shutter-sfx-btn', '#footer-btt-btn', '#draw-photocard-btn', '#download-ticket-btn'];
       selectors.forEach(sel => {
         const el = document.querySelector(sel);
         if (!el) return;
