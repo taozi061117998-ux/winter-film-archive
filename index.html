@@ -4530,11 +4530,24 @@
       }, { passive: true });
     })();
 
+    function syncLightboxHash(idx) {
+      try {
+        if (idx === null) {
+          if (location.hash && /^#frame-\d+$/i.test(location.hash)) {
+            history.replaceState(null, '', location.pathname + location.search);
+          }
+        } else {
+          history.replaceState(null, '', `#frame-${padTwo(idx + 1)}`);
+        }
+      } catch (e) {}
+    }
+
     function openLightbox(idx) {
       resetLightboxZoom();
       currentLightboxIdx = idx;
       syncLightboxFilter();
       updateLightbox(0);
+      syncLightboxHash(idx);
       const lb = document.getElementById('lightbox-modal');
       lb.classList.add('is-open');
       document.body.style.overflow = 'hidden';
@@ -4543,8 +4556,9 @@
     function closeLightbox() {
       stopLightboxSlideshow();
       resetLightboxZoom();
+      syncLightboxHash(null);
       const lb = document.getElementById('lightbox-modal');
-      lb.classList.remove('is-open');
+      lb.classList.remove('is-open', 'is-lights-out');
       if (!document.getElementById('stage-modal').classList.contains('is-open')) {
         document.body.style.overflow = '';
       }
@@ -4555,6 +4569,7 @@
       const total = GALLERY_META.length;
       currentLightboxIdx = (currentLightboxIdx + step + total) % total;
       updateLightbox(step);
+      syncLightboxHash(currentLightboxIdx);
     }
 
     function jumpLightbox(targetIdx) {
@@ -4563,6 +4578,7 @@
       const dir = targetIdx > currentLightboxIdx ? 1 : -1;
       currentLightboxIdx = targetIdx;
       updateLightbox(dir);
+      syncLightboxHash(currentLightboxIdx);
     }
 
     function updateLightbox(direction) {
@@ -4802,6 +4818,8 @@
         const dy = e.changedTouches[0].clientY - startY;
         if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
           navigateLightbox(dx > 0 ? -1 : 1);
+        } else if (dy > 78 && Math.abs(dy) > Math.abs(dx) * 1.4 && !lightboxZoomed) {
+          closeLightbox();
         }
       }, { passive: true });
     })();
@@ -5624,6 +5642,14 @@
       renderAll();
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(drawTicketCanvas);
+      }
+      // Cycle 28: 支持直链 URL 哈希打开指定暗房底片（如 #frame-05）
+      const hashMatch = location.hash && location.hash.match(/^#frame-(\d{1,2})$/i);
+      if (hashMatch) {
+        const frameIdx = parseInt(hashMatch[1], 10) - 1;
+        if (frameIdx >= 0 && frameIdx < GALLERY_META.length) {
+          setTimeout(() => openLightbox(frameIdx), 260);
+        }
       }
     });
   </script>
