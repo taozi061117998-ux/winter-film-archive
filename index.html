@@ -1787,6 +1787,16 @@
       }
     }
 
+    /* Cycle 32 (v4.32 — Awwwards Smooth Async Image Decode Fade-In) */
+    img.img-fade-pending {
+      opacity: 0;
+      transition: opacity 520ms var(--apple-ease);
+    }
+    img.img-fade-ready {
+      opacity: 1;
+      transition: opacity 520ms var(--apple-ease);
+    }
+
     /* Cycle 26 (v4.26 — Awwwards Print Monograph Stylesheet) */
     @media print {
       #editorial-curtain,
@@ -5814,8 +5824,29 @@
       }
     });
 
+    // Cycle 32 (v4.32): 全站图片异步解码与丝滑显影淡入优化
+    function hydrateSmoothImages() {
+      document.querySelectorAll('img').forEach((img) => {
+        if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async');
+        if (img.complete && img.naturalWidth > 0) {
+          img.classList.remove('img-fade-pending');
+          img.classList.add('img-fade-ready');
+        } else if (!img.dataset.fadeBound) {
+          img.dataset.fadeBound = '1';
+          img.classList.add('img-fade-pending');
+          const reveal = () => {
+            img.classList.remove('img-fade-pending');
+            img.classList.add('img-fade-ready');
+          };
+          img.addEventListener('load', reveal, { once: true });
+          img.addEventListener('error', reveal, { once: true });
+        }
+      });
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       renderAll();
+      hydrateSmoothImages();
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(drawTicketCanvas);
       }
