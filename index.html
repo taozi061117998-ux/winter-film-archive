@@ -569,6 +569,30 @@
     .vinyl-eq.is-playing span:nth-child(3) { animation: eqDance 0.94s ease-in-out infinite 0.32s; }
     .vinyl-eq.is-playing span:nth-child(4) { animation: eqDance 0.78s ease-in-out infinite 0.12s; }
 
+    /* Round 5 (olzn/ui-craft): Pointer-tracking specular ice spotlight on editorial cards */
+    .craft-spotlight {
+      position: relative;
+      overflow: hidden;
+    }
+    .craft-spotlight::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 420ms var(--apple-ease);
+      background: radial-gradient(
+        340px circle at var(--sx, 50%) var(--sy, 50%),
+        rgba(125, 211, 252, 0.22) 0%,
+        rgba(255, 255, 255, 0.14) 38%,
+        transparent 72%
+      );
+    }
+    .craft-spotlight:hover::after {
+      opacity: 1;
+    }
+
     /* 细滚动条美化 */
     ::-webkit-scrollbar {
       width: 6px;
@@ -865,7 +889,7 @@
 
         <!-- 右侧：三则杂志声线与舞台注脚 -->
         <div class="lg:col-span-6 space-y-4">
-          <div class="rounded-2xl bg-white/75 border border-white/95 p-5 shadow-xs">
+          <div class="craft-spotlight rounded-2xl bg-white/75 border border-white/95 p-5 shadow-xs transition-transform duration-500 hover:-translate-y-0.5">
             <div class="flex items-center justify-between mb-1.5">
               <span class="font-mono text-[10px] tracking-[0.2em] text-sky-700 uppercase">NOTE 01 // VOCAL TIMBRE</span>
               <span class="font-mono text-[10px] text-slate-400">CRYSTAL HIGH</span>
@@ -876,7 +900,7 @@
             </p>
           </div>
 
-          <div class="rounded-2xl bg-white/75 border border-white/95 p-5 shadow-xs">
+          <div class="craft-spotlight rounded-2xl bg-white/75 border border-white/95 p-5 shadow-xs transition-transform duration-500 hover:-translate-y-0.5">
             <div class="flex items-center justify-between mb-1.5">
               <span class="font-mono text-[10px] tracking-[0.2em] text-sky-700 uppercase">NOTE 02 // STAGE DUALITY</span>
               <span class="font-mono text-[10px] text-slate-400">COOL &amp; WARM</span>
@@ -887,7 +911,7 @@
             </p>
           </div>
 
-          <div class="rounded-2xl bg-white/75 border border-white/95 p-5 shadow-xs">
+          <div class="craft-spotlight rounded-2xl bg-white/75 border border-white/95 p-5 shadow-xs transition-transform duration-500 hover:-translate-y-0.5">
             <div class="flex items-center justify-between mb-1.5">
               <span class="font-mono text-[10px] tracking-[0.2em] text-sky-700 uppercase">NOTE 03 // VISUAL ARCHIVE</span>
               <span class="font-mono text-[10px] text-slate-400">35MM CHAMELEON</span>
@@ -2139,7 +2163,7 @@
         return `
           <article
             onclick="openStageModal('${item.id}')"
-            class="w-full md:w-[calc((100%-1.75rem)/2)] lg:w-[calc((100%-3.5rem)/3)] group frosted-glass rounded-3xl overflow-hidden hover:shadow-xl hover:shadow-sky-900/10 hover:border-white hover:-translate-y-1.5 transition-all duration-400 cursor-pointer flex flex-col"
+            class="craft-spotlight w-full md:w-[calc((100%-1.75rem)/2)] lg:w-[calc((100%-3.5rem)/3)] group frosted-glass rounded-3xl overflow-hidden hover:shadow-xl hover:shadow-sky-900/10 hover:border-white hover:-translate-y-1.5 transition-all duration-400 cursor-pointer flex flex-col"
           >
             <div class="relative aspect-[16/11] bg-sky-100/60 overflow-hidden">
               <img
@@ -2950,6 +2974,15 @@
       renderPhotocard(currentCardIdx);
       drawTicketCanvas();
     }
+
+    // Round 5 (olzn/ui-craft): Pointer-tracking spotlight delegation
+    document.addEventListener('pointermove', (e) => {
+      const card = e.target && e.target.closest ? e.target.closest('.craft-spotlight') : null;
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--sx', `${(e.clientX - rect.left).toFixed(1)}px`);
+      card.style.setProperty('--sy', `${(e.clientY - rect.top).toFixed(1)}px`);
+    }, { passive: true });
 
     window.addEventListener('DOMContentLoaded', () => {
       renderAll();
