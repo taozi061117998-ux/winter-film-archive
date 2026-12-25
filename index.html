@@ -634,6 +634,20 @@
       filter: blur(0);
     }
 
+    /* Round 9 (raunofreiberg / Apple HIG): Keyboard focus halos & darkroom lightbox vignette */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid rgba(56, 189, 248, 0.85);
+      outline-offset: 3px;
+    }
+
+    #lightbox-modal {
+      background: radial-gradient(circle at 50% 44%, rgba(17, 28, 56, 0.92) 0%, rgba(7, 13, 25, 0.97) 72%);
+    }
+
     /* 细滚动条美化 */
     ::-webkit-scrollbar {
       width: 6px;
@@ -2576,6 +2590,28 @@
         if (e.key === 'ArrowRight') navigateLightbox(1);
       }
     });
+
+    // Round 9: Lightbox 移动端左右滑动切图支持
+    (function initLightboxSwipe() {
+      const lb = document.getElementById('lightbox-modal');
+      if (!lb) return;
+      let startX = 0;
+      let startY = 0;
+      lb.addEventListener('touchstart', (e) => {
+        if (e.changedTouches && e.changedTouches[0]) {
+          startX = e.changedTouches[0].clientX;
+          startY = e.changedTouches[0].clientY;
+        }
+      }, { passive: true });
+      lb.addEventListener('touchend', (e) => {
+        if (!lb.classList.contains('is-open') || !e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          navigateLightbox(dx > 0 ? -1 : 1);
+        }
+      }, { passive: true });
+    })();
 
     /**
      * =========================================================================
