@@ -648,6 +648,29 @@
       background: radial-gradient(circle at 50% 44%, rgba(17, 28, 56, 0.92) 0%, rgba(7, 13, 25, 0.97) 72%);
     }
 
+    /* Round 10: Optical anchor scroll offset & prefers-reduced-motion accessibility */
+    section[id] {
+      scroll-margin-top: 72px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto !important;
+      }
+      .marquee-track,
+      .darkroom-belt-track,
+      .vinyl-spinning,
+      .vinyl-eq.is-playing span {
+        animation: none !important;
+      }
+      .focus-reveal {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
     /* 细滚动条美化 */
     ::-webkit-scrollbar {
       width: 6px;
@@ -1879,6 +1902,9 @@
         targetY = (e.clientY / window.innerHeight - 0.5) * 20;
       });
 
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let snowRafId = null;
+
       function animate() {
         ctx.clearRect(0, 0, w, h);
         time += 0.012;
@@ -1915,12 +1941,22 @@
             ctx.fill();
           }
         }
-        requestAnimationFrame(animate);
+        snowRafId = requestAnimationFrame(animate);
       }
+
+      document.addEventListener('visibilitychange', () => {
+        if (reduceMotion) return;
+        if (document.hidden) {
+          if (snowRafId) cancelAnimationFrame(snowRafId);
+          snowRafId = null;
+        } else if (!snowRafId) {
+          snowRafId = requestAnimationFrame(animate);
+        }
+      });
 
       resize();
       createParticles();
-      animate();
+      if (!reduceMotion) animate();
     })();
 
     /**
