@@ -2850,7 +2850,7 @@
       <div id="dock-track-title" class="dock-title font-display italic font-semibold text-sm text-[#1E293B] truncate leading-tight">
         Spark (Winter Solo)
       </div>
-      <div class="mt-1 h-[3px] w-full rounded-full bg-slate-300/60 overflow-hidden">
+      <div id="dock-progress-wrap" class="mt-1 h-[3px] hover:h-[6px] w-full rounded-full bg-slate-300/60 overflow-hidden cursor-pointer transition-all duration-200" title="点击跳转播放进度">
         <div id="dock-progress-bar" class="h-full w-0 bg-gradient-to-r from-sky-400 to-blue-600 rounded-full transition-all duration-150"></div>
       </div>
     </div>
@@ -3800,9 +3800,21 @@
 
     const dockToggleEl = document.getElementById('dock-toggle-btn');
     const dockNextEl = document.getElementById('dock-next-btn');
+    const dockProgressWrap = document.getElementById('dock-progress-wrap');
     const dockProgressBar = document.getElementById('dock-progress-bar');
     if (dockToggleEl) dockToggleEl.addEventListener('click', () => vinylBtn.click());
     if (dockNextEl) dockNextEl.addEventListener('click', () => vinylNextBtn.click());
+    if (dockProgressWrap) {
+      dockProgressWrap.addEventListener('click', (e) => {
+        if (!vinylAudio.duration || !isFinite(vinylAudio.duration)) {
+          playCurrentTrack();
+          return;
+        }
+        const rect = dockProgressWrap.getBoundingClientRect();
+        const ratio = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1);
+        vinylAudio.currentTime = ratio * vinylAudio.duration;
+      });
+    }
 
     vinylAudio.addEventListener('timeupdate', () => {
       const track = VINYL_TRACKS[vinylIndex];
@@ -4631,6 +4643,20 @@
         else if (e.key === 'ArrowRight') navigateStageModal(1);
       } else if (!isTyping && (e.key === 'm' || e.key === 'M')) {
         vinylBtn.click();
+      } else if (!isTyping && e.key === ']') {
+        vinylIndex = (vinylIndex + 1) % VINYL_TRACKS.length;
+        playCurrentTrack();
+        showToast(`切歌：${VINYL_TRACKS[vinylIndex].title}`);
+      } else if (!isTyping && e.key === '[') {
+        vinylIndex = (vinylIndex - 1 + VINYL_TRACKS.length) % VINYL_TRACKS.length;
+        playCurrentTrack();
+        showToast(`切歌：${VINYL_TRACKS[vinylIndex].title}`);
+      } else if (!isTyping && (e.key === '=' || e.key === '+')) {
+        vinylAudio.volume = Math.min(1, +(vinylAudio.volume + 0.15).toFixed(2));
+        showToast(`黑胶音量 ${Math.round(vinylAudio.volume * 100)}%`);
+      } else if (!isTyping && (e.key === '-' || e.key === '_')) {
+        vinylAudio.volume = Math.max(0, +(vinylAudio.volume - 0.15).toFixed(2));
+        showToast(`黑胶音量 ${Math.round(vinylAudio.volume * 100)}%`);
       } else if (!isTyping && (e.key === 'g' || e.key === 'G')) {
         const viewBtn = document.getElementById('darkroom-view-btn');
         if (viewBtn) viewBtn.click();
