@@ -839,6 +839,55 @@
       }
     }
 
+    /* Cycle 2 (v4.2 — Awwwards Editorial 35mm Split-Curtain Intro) */
+    .editorial-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+      transition: visibility 0ms linear 920ms;
+    }
+    .editorial-curtain.is-done {
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .curtain-half {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.2%;
+      background: radial-gradient(circle at 50% 42%, #12203E 0%, #070E1F 100%);
+      will-change: transform;
+      transition: transform 880ms cubic-bezier(0.76, 0, 0.24, 1);
+    }
+    .curtain-half.left {
+      left: 0;
+      border-right: 1px solid rgba(125, 211, 252, 0.14);
+    }
+    .curtain-half.right {
+      right: 0;
+    }
+    .editorial-curtain.is-opening .curtain-half.left {
+      transform: translate3d(-101%, 0, 0);
+    }
+    .editorial-curtain.is-opening .curtain-half.right {
+      transform: translate3d(101%, 0, 0);
+    }
+    .curtain-center {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: #F8FAFC;
+      transition: opacity 420ms var(--apple-ease), transform 480ms var(--apple-ease);
+    }
+    .editorial-curtain.is-opening .curtain-center {
+      opacity: 0;
+      transform: translate3d(0, -16px, 0) scale(0.96);
+    }
+
     /* 细滚动条美化 */
     ::-webkit-scrollbar {
       width: 6px;
@@ -856,6 +905,24 @@
   </style>
 </head>
 <body class="antialiased editorial-grid-bg text-[#1E293B] selection:bg-white selection:text-sky-700">
+
+  <!-- Cycle 2: Awwwards 35mm 胶片分幕开场幕布（每会话播放一次，点击可立即跳过） -->
+  <div id="editorial-curtain" class="editorial-curtain" aria-hidden="true">
+    <div class="curtain-half left"></div>
+    <div class="curtain-half right"></div>
+    <div class="curtain-center px-6">
+      <div class="font-mono text-[10px] tracking-[0.32em] text-ice-300/80 uppercase mb-3">
+        ISSUE NO. 01 // KIM MIN-JEONG
+      </div>
+      <div class="font-display italic text-5xl sm:text-6xl font-medium tracking-wide text-white">
+        Winter.
+      </div>
+      <div class="mt-4 flex items-center justify-center gap-3 font-mono text-[11px] tracking-[0.22em] text-slate-300">
+        <span>LOADING 35MM ROLL</span>
+        <span class="text-ice-300"><span id="curtain-counter">00</span> / 36 EXP</span>
+      </div>
+    </div>
+  </div>
 
   <!-- 全屏极微弱 SVG 胶片颗粒噪点 -->
   <div class="film-grain-overlay" aria-hidden="true"></div>
@@ -3292,7 +3359,51 @@
       drawTicketCanvas();
     }
 
-    // Cycle 1 (v4.1): 35mm 相机取景器定制光标引擎（零延迟核心点 + LERP 阻尼取景环 + 场景感知变形）
+    // Cycle 2 (v4.2): Awwwards 35mm 分幕开场仪式（单会话触发，减弱动效自动跳过）
+    (function initEditorialCurtain() {
+      const curtain = document.getElementById('editorial-curtain');
+      const counter = document.getElementById('curtain-counter');
+      if (!curtain) return;
+
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let alreadySeen = false;
+      try {
+        alreadySeen = sessionStorage.getItem('winter_editorial_intro_v4') === '1';
+      } catch (e) {}
+
+      if (reduceMotion || alreadySeen) {
+        curtain.classList.add('is-opening', 'is-done');
+        return;
+      }
+
+      let closed = false;
+      function openCurtain() {
+        if (closed) return;
+        closed = true;
+        try { sessionStorage.setItem('winter_editorial_intro_v4', '1'); } catch (e) {}
+        curtain.classList.add('is-opening');
+        setTimeout(() => curtain.classList.add('is-done'), 940);
+      }
+
+      curtain.addEventListener('click', openCurtain);
+
+      const start = performance.now();
+      const dur = 820;
+      function step(now) {
+        if (closed) return;
+        const t = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - t, 3);
+        if (counter) counter.textContent = String(Math.round(eased * 36)).padStart(2, '0');
+        if (t < 1) {
+          requestAnimationFrame(step);
+        } else {
+          setTimeout(openCurtain, 140);
+        }
+      }
+      requestAnimationFrame(step);
+    })();
+
+    // Cycle 1 (v4.1): 35mm 相机取景器定制光标引擎（零延迟核心点 + LERP 阻尼环 + 场景感知变形）
     (function initWinterCursor() {
       const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       const root = document.getElementById('winter-cursor');
