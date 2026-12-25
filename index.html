@@ -1768,9 +1768,9 @@
             生于新岁第一日的釜山女孩，在赛博冷光与柔软冬雪之间自由游走——一开口是极具穿透力的冷冽主唱，一转身又带着令人心动的清澈笑意。
           </p>
 
-          <!-- 交互式：冬日氛围黑胶碟片卡片 -->
-          <div class="pt-2">
-            <div class="inline-flex items-center gap-4 sm:gap-5 p-3.5 sm:p-4 rounded-2xl frosted-glass max-w-md w-full">
+          <!-- 交互式：冬日氛围黑胶碟片卡片 + Cycle 23 液态玻璃曲目选择浮层 -->
+          <div class="pt-2 relative max-w-md w-full" id="vinyl-player-wrap">
+            <div class="inline-flex items-center gap-4 sm:gap-5 p-3.5 sm:p-4 rounded-2xl frosted-glass w-full">
               <!-- 可点击的黑胶唱片 + 金属唱臂 -->
               <div id="vinyl-turntable" class="vinyl-turntable">
                 <button
@@ -1800,13 +1800,25 @@
                     <span id="vinyl-eq" class="vinyl-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
                     <span id="vinyl-status-text">CLICK VINYL TO PLAY</span>
                   </span>
-                  <button
-                    id="vinyl-next-btn"
-                    type="button"
-                    class="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-white/80 hover:bg-white text-[#475569] hover:text-sky-700 border border-white transition-colors cursor-pointer"
-                  >
-                    切歌 ↻
-                  </button>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button
+                      id="vinyl-list-btn"
+                      type="button"
+                      aria-expanded="false"
+                      aria-controls="vinyl-playlist-popover"
+                      class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-white/80 hover:bg-white text-[#475569] hover:text-sky-700 border border-white transition-colors cursor-pointer"
+                      title="展开黑胶曲目列表"
+                    >
+                      曲目 ▾
+                    </button>
+                    <button
+                      id="vinyl-next-btn"
+                      type="button"
+                      class="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-white/80 hover:bg-white text-[#475569] hover:text-sky-700 border border-white transition-colors cursor-pointer"
+                    >
+                      切歌 ↻
+                    </button>
+                  </div>
                 </div>
                 <div id="vinyl-track-title" class="font-display italic font-semibold text-lg sm:text-xl text-[#1E293B] truncate mt-0.5">
                   Spark (Winter Solo)
@@ -1822,6 +1834,14 @@
                   <div id="vinyl-progress-bar" class="h-full w-0 bg-gradient-to-r from-sky-400 to-blue-600 rounded-full transition-all duration-150"></div>
                 </div>
               </div>
+            </div>
+
+            <!-- Cycle 23: Awwwards 磨砂玻璃黑胶曲目选择浮层 -->
+            <div
+              id="vinyl-playlist-popover"
+              class="hidden absolute left-0 right-0 top-[calc(100%+8px)] z-30 rounded-2xl bg-white/92 backdrop-blur-2xl border border-white shadow-xl shadow-sky-900/10 p-2 space-y-1"
+            >
+              <!-- JS 动态渲染 5 首精选曲目 -->
             </div>
           </div>
         </div>
@@ -3562,6 +3582,60 @@
         if (eq) eq.classList.remove('is-playing');
         statusText.textContent = loadedTrackIndex === -1 ? 'CLICK VINYL TO PLAY' : 'PAUSED // CLICK VINYL';
       }
+      if (typeof renderVinylPlaylist === 'function') renderVinylPlaylist();
+    }
+
+    // Cycle 23 (v4.23): 黑胶磨砂玻璃曲目选择浮层逻辑
+    const vinylListBtn = document.getElementById('vinyl-list-btn');
+    const vinylPlaylistPopover = document.getElementById('vinyl-playlist-popover');
+
+    function renderVinylPlaylist() {
+      if (!vinylPlaylistPopover) return;
+      vinylPlaylistPopover.innerHTML = VINYL_TRACKS.map((t, idx) => {
+        const isCurrent = idx === vinylIndex;
+        return `
+          <button
+            type="button"
+            onclick="selectVinylTrack(${idx})"
+            class="w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-left transition-colors cursor-pointer ${
+              isCurrent ? 'bg-sky-50 text-sky-900' : 'hover:bg-slate-100/80 text-[#1E293B]'
+            }"
+          >
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="font-mono text-[10px] ${isCurrent ? 'text-sky-600 font-semibold' : 'text-slate-400'}">${String(idx + 1).padStart(2, '0')}</span>
+              <div class="min-w-0">
+                <div class="font-display italic text-sm font-semibold truncate">${t.title}</div>
+                <div class="font-sans text-[10.5px] text-slate-500 truncate">${t.mood}</div>
+              </div>
+            </div>
+            <span class="font-mono text-[10px] shrink-0 ${isCurrent ? 'text-sky-600' : 'text-slate-400'}">
+              ${isCurrent && vinylPlaying ? '♪' : t.duration}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectVinylTrack(idx) {
+      vinylIndex = idx;
+      playCurrentTrack();
+      if (vinylPlaylistPopover) vinylPlaylistPopover.classList.add('hidden');
+      if (vinylListBtn) vinylListBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    if (vinylListBtn && vinylPlaylistPopover) {
+      vinylListBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        renderVinylPlaylist();
+        const isOpen = !vinylPlaylistPopover.classList.toggle('hidden');
+        vinylListBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+      document.addEventListener('click', (e) => {
+        if (!vinylPlaylistPopover.classList.contains('hidden') && !e.target.closest('#vinyl-player-wrap')) {
+          vinylPlaylistPopover.classList.add('hidden');
+          vinylListBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
     }
 
     function playCurrentTrack() {
