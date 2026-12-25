@@ -1540,13 +1540,46 @@
     }
     #lightbox-modal.is-lights-out #lightbox-caption-bar,
     #lightbox-modal.is-lights-out #lightbox-thumbs {
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(10px);
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      transform: translateY(10px) !important;
     }
     #lightbox-caption-bar,
     #lightbox-thumbs {
-      transition: opacity 320ms var(--apple-ease), transform 320ms var(--apple-ease);
+      transition: opacity 280ms var(--apple-ease), visibility 280ms var(--apple-ease), transform 280ms var(--apple-ease);
+    }
+
+    /* Cycle 21 (v4.21 — Cinema Darkroom Safelight Atmosphere, Radial Vignette & Layer Containment) */
+    #artist-profile,
+    #era-archive,
+    #darkroom-gallery {
+      contain: layout style;
+    }
+    #darkroom-gallery {
+      --safelight-color: rgba(56, 189, 248, 0.16);
+      transition: background-color 520ms var(--apple-ease);
+    }
+    #darkroom-gallery[data-safelight="fuji"] {
+      --safelight-color: rgba(45, 212, 191, 0.17);
+    }
+    #darkroom-gallery[data-safelight="grain"] {
+      --safelight-color: rgba(251, 191, 36, 0.15);
+    }
+    #darkroom-gallery[data-safelight="polaroid"] {
+      --safelight-color: rgba(165, 180, 252, 0.17);
+    }
+    #darkroom-gallery .ambient-glow-night {
+      background: radial-gradient(circle, var(--safelight-color) 0%, transparent 70%);
+      transition: background 600ms var(--apple-ease);
+    }
+    #darkroom-gallery::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 58%, rgba(4, 8, 20, 0.46) 100%);
+      z-index: 0;
     }
 
     /* 细滚动条美化 */
@@ -4005,6 +4038,8 @@
           sheetEl.classList.remove('darkroom-natural', 'darkroom-fuji', 'darkroom-grain', 'darkroom-polaroid');
           sheetEl.classList.add(`darkroom-${activeDarkroomFilter}`);
         }
+        const drSection = document.getElementById('darkroom-gallery');
+        if (drSection) drSection.dataset.safelight = activeDarkroomFilter;
 
         syncLightboxFilter();
       });
