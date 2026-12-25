@@ -1170,6 +1170,75 @@
       transform-origin: center center;
     }
 
+    /* Cycle 8 (v4.8 — Lightbox Loupe Zoom & Awwwards Mobile Glass Bottom Pill) */
+    #lightbox-img {
+      transition: transform 420ms var(--apple-ease);
+      transform-origin: 50% 50%;
+    }
+    #lightbox-media-frame.is-zoomed #lightbox-img {
+      transform: scale(1.85);
+    }
+
+    .mobile-glass-nav {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 43;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 5px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.96),
+        0 14px 32px -10px rgba(15, 23, 42, 0.24);
+      transition: background-color 360ms var(--apple-ease), border-color 360ms var(--apple-ease);
+    }
+    @media (min-width: 768px) {
+      .mobile-glass-nav {
+        display: none;
+      }
+    }
+    .mobile-glass-nav__link {
+      font-family: "Noto Sans SC", sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 999px;
+      color: #475569;
+      white-space: nowrap;
+      transition: background-color 280ms var(--apple-ease), color 280ms var(--apple-ease);
+    }
+    .mobile-glass-nav__link.is-active {
+      background: #0F172A;
+      color: #FFFFFF;
+    }
+    .mobile-glass-nav.is-darkroom {
+      background: rgba(11, 19, 43, 0.86);
+      border-color: rgba(125, 211, 252, 0.25);
+    }
+    .mobile-glass-nav.is-darkroom .mobile-glass-nav__link {
+      color: #94A3B8;
+    }
+    .mobile-glass-nav.is-darkroom .mobile-glass-nav__link.is-active {
+      background: #7DD3FC;
+      color: #0B132B;
+    }
+    @media (max-width: 767px) {
+      .floating-audio-dock {
+        bottom: 68px;
+      }
+      .btt-ring-btn {
+        bottom: 68px;
+        right: 14px;
+      }
+    }
+
     /* 细滚动条美化 */
     ::-webkit-scrollbar {
       width: 6px;
@@ -1924,6 +1993,15 @@
         </div>
         <div class="flex items-center gap-2">
           <button
+            id="lightbox-zoom-btn"
+            type="button"
+            onclick="toggleLightboxZoom()"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-mono text-slate-200 cursor-pointer transition-colors"
+            title="点击放大或还原底片细节"
+          >
+            <span>2× 检视</span>
+          </button>
+          <button
             type="button"
             onclick="downloadDarkroomPhoto(currentLightboxIdx)"
             class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-ice-300/20 hover:bg-ice-300/35 border border-ice-300/40 text-xs font-sans text-ice-100 cursor-pointer transition-colors"
@@ -1943,7 +2021,7 @@
         <button type="button" onclick="navigateLightbox(-1)" class="absolute left-2 sm:-left-14 z-10 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 backdrop-blur-md border border-white/15 flex items-center justify-center text-2xl cursor-pointer transition-all">
           ‹
         </button>
-        <div id="lightbox-media-frame" class="lightbox-stage-media rounded-2xl overflow-hidden shadow-2xl border border-white/15 bg-midnight-800/60">
+        <div id="lightbox-media-frame" onclick="toggleLightboxZoom()" class="lightbox-stage-media rounded-2xl overflow-hidden shadow-2xl border border-white/15 bg-midnight-800/60 cursor-pointer">
           <img id="lightbox-img" src="" alt="" loading="lazy" class="max-h-[64vh] w-auto object-contain" />
         </div>
         <button type="button" onclick="navigateLightbox(1)" class="absolute right-2 sm:-right-14 z-10 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 backdrop-blur-md border border-white/15 flex items-center justify-center text-2xl cursor-pointer transition-all">
@@ -2029,6 +2107,15 @@
       <span id="toast-text">已更新</span>
     </div>
   </div>
+
+  <!-- Cycle 8: 移动端悬浮毛玻璃底部章节胶囊 -->
+  <nav id="mobile-glass-nav" class="mobile-glass-nav" aria-label="移动端底部导航">
+    <a href="#hero" data-section="hero" class="mobile-glass-nav__link is-active">封面</a>
+    <a href="#artist-profile" data-section="artist-profile" class="mobile-glass-nav__link">人物志</a>
+    <a href="#era-archive" data-section="era-archive" class="mobile-glass-nav__link">编年史</a>
+    <a href="#darkroom-gallery" data-section="darkroom-gallery" class="mobile-glass-nav__link">暗房</a>
+    <a href="#winter-studio" data-section="winter-studio" class="mobile-glass-nav__link">工坊</a>
+  </nav>
 
   <!-- Cycle 6: Awwwards 环形 SVG 滚动进度回到顶部按钮 -->
   <button id="btt-ring-btn" type="button" class="btt-ring-btn cursor-pointer" aria-label="回到页面顶部" title="回到顶部">
@@ -2570,6 +2657,7 @@
      */
     const siteHeaderEl = document.getElementById('site-header');
     const chapterRailEl = document.getElementById('chapter-rail');
+    const mobileNavEl = document.getElementById('mobile-glass-nav');
     const floatingDockEl = document.getElementById('floating-audio-dock');
     const bttRingBtn = document.getElementById('btt-ring-btn');
     const bttRingProgress = document.getElementById('btt-ring-progress');
@@ -2577,6 +2665,7 @@
     const darkroomSectionEl = document.getElementById('darkroom-gallery');
     const navLinks = Array.from(document.querySelectorAll('#site-nav .nav-link'));
     const railItems = Array.from(document.querySelectorAll('#chapter-rail .chapter-rail__item'));
+    const mobileNavLinks = Array.from(document.querySelectorAll('#mobile-glass-nav .mobile-glass-nav__link'));
     const trackedSectionIds = ['hero', 'artist-profile', 'era-archive', 'darkroom-gallery', 'winter-studio'];
 
     if (bttRingBtn) {
@@ -2613,6 +2702,7 @@
         const bottomInDark = drRect.top <= bottomY && drRect.bottom > bottomY;
         if (floatingDockEl) floatingDockEl.classList.toggle('is-darkroom', bottomInDark);
         if (bttRingBtn) bttRingBtn.classList.toggle('is-darkroom', bottomInDark);
+        if (mobileNavEl) mobileNavEl.classList.toggle('is-darkroom', bottomInDark);
       }
 
       let activeId = 'hero';
@@ -2627,6 +2717,9 @@
       });
       railItems.forEach(item => {
         item.classList.toggle('is-active', item.dataset.section === activeId);
+      });
+      mobileNavLinks.forEach(link => {
+        link.classList.toggle('is-active', link.dataset.section === activeId);
       });
     }
 
@@ -3204,7 +3297,46 @@
       }
     }
 
+    let lightboxZoomed = false;
+
+    function resetLightboxZoom() {
+      lightboxZoomed = false;
+      const frame = document.getElementById('lightbox-media-frame');
+      const img = document.getElementById('lightbox-img');
+      const btn = document.getElementById('lightbox-zoom-btn');
+      if (frame) frame.classList.remove('is-zoomed');
+      if (img) img.style.transformOrigin = '50% 50%';
+      if (btn) btn.textContent = '2× 检视';
+    }
+
+    function toggleLightboxZoom() {
+      const frame = document.getElementById('lightbox-media-frame');
+      const btn = document.getElementById('lightbox-zoom-btn');
+      if (!frame) return;
+      lightboxZoomed = !lightboxZoomed;
+      frame.classList.toggle('is-zoomed', lightboxZoomed);
+      if (btn) btn.textContent = lightboxZoomed ? '1× 还原' : '2× 检视';
+      if (!lightboxZoomed) {
+        const img = document.getElementById('lightbox-img');
+        if (img) img.style.transformOrigin = '50% 50%';
+      }
+    }
+
+    (function initLightboxLoupePan() {
+      const frame = document.getElementById('lightbox-media-frame');
+      const img = document.getElementById('lightbox-img');
+      if (!frame || !img) return;
+      frame.addEventListener('pointermove', (e) => {
+        if (!lightboxZoomed) return;
+        const rect = frame.getBoundingClientRect();
+        const px = Math.min(Math.max(((e.clientX - rect.left) / rect.width) * 100, 0), 100);
+        const py = Math.min(Math.max(((e.clientY - rect.top) / rect.height) * 100, 0), 100);
+        img.style.transformOrigin = `${px.toFixed(1)}% ${py.toFixed(1)}%`;
+      }, { passive: true });
+    })();
+
     function openLightbox(idx) {
+      resetLightboxZoom();
       currentLightboxIdx = idx;
       syncLightboxFilter();
       updateLightbox(0);
@@ -3214,6 +3346,7 @@
     }
 
     function closeLightbox() {
+      resetLightboxZoom();
       const lb = document.getElementById('lightbox-modal');
       lb.classList.remove('is-open');
       if (!document.getElementById('stage-modal').classList.contains('is-open')) {
@@ -3222,6 +3355,7 @@
     }
 
     function navigateLightbox(step) {
+      resetLightboxZoom();
       const total = GALLERY_META.length;
       currentLightboxIdx = (currentLightboxIdx + step + total) % total;
       updateLightbox(step);
@@ -3229,6 +3363,7 @@
 
     function jumpLightbox(targetIdx) {
       if (targetIdx === currentLightboxIdx) return;
+      resetLightboxZoom();
       const dir = targetIdx > currentLightboxIdx ? 1 : -1;
       currentLightboxIdx = targetIdx;
       updateLightbox(dir);
@@ -3853,6 +3988,11 @@
         }
         if (target.closest('.gallery-dl-btn')) {
           root.classList.add('is-pointer');
+          return;
+        }
+        if (target.closest('#lightbox-media-frame')) {
+          label.textContent = lightboxZoomed ? '1:1' : 'ZOOM';
+          root.classList.add('is-viewfinder');
           return;
         }
         if (target.closest('.belt-frame-card')) {
