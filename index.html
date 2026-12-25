@@ -1644,7 +1644,23 @@
       transform: translateX(-50%) translateY(0) scale(1);
     }
 
-    /* 细滚动条美化 */
+    /* Cycle 24 (v4.24 — Darkroom Pointer-Tracking Ambient Enlarger Lamp & Crystal Scrollbar) */
+    #darkroom-gallery::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: var(--dr-lamp-op, 0);
+      background: radial-gradient(
+        620px circle at var(--dr-mx, 50%) var(--dr-my, 50%),
+        var(--safelight-color, rgba(56, 189, 248, 0.16)),
+        transparent 62%
+      );
+      transition: opacity 480ms var(--apple-ease);
+      z-index: 0;
+    }
+
+    /* 细滚动条美化（冰晶渐变质感） */
     ::-webkit-scrollbar {
       width: 6px;
     }
@@ -1652,11 +1668,11 @@
       background: #DCEAF7;
     }
     ::-webkit-scrollbar-thumb {
-      background: #93C5FD;
+      background: linear-gradient(180deg, #93C5FD 0%, #38BDF8 55%, #0284C7 100%);
       border-radius: 999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #38BDF8;
+      background: linear-gradient(180deg, #7DD3FC 0%, #0EA5E9 100%);
     }
   </style>
 </head>
@@ -5266,6 +5282,22 @@
       card.style.setProperty('--sx', `${(e.clientX - rect.left).toFixed(1)}px`);
       card.style.setProperty('--sy', `${(e.clientY - rect.top).toFixed(1)}px`);
     }, { passive: true });
+
+    // Cycle 24 (v4.24): 暗房指针追踪放大灯柔和光池（仅桌面端精细指针生效）
+    (function initDarkroomEnlargerLamp() {
+      const dr = document.getElementById('darkroom-gallery');
+      const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (!dr || !finePointer) return;
+      dr.addEventListener('pointermove', (e) => {
+        const rect = dr.getBoundingClientRect();
+        dr.style.setProperty('--dr-mx', `${(e.clientX - rect.left).toFixed(0)}px`);
+        dr.style.setProperty('--dr-my', `${(e.clientY - rect.top).toFixed(0)}px`);
+        dr.style.setProperty('--dr-lamp-op', '1');
+      }, { passive: true });
+      dr.addEventListener('pointerleave', () => {
+        dr.style.setProperty('--dr-lamp-op', '0');
+      });
+    })();
 
     window.addEventListener('DOMContentLoaded', () => {
       renderAll();
