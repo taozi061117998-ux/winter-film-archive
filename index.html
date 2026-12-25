@@ -1759,6 +1759,34 @@
       }
     }
 
+    /* Cycle 31 (v4.31 — Liquid-Glass Overhead Specular Refraction Ridge & Mobile Safe-Area Polish) */
+    .frosted-glass {
+      position: relative;
+      backdrop-filter: blur(22px) saturate(175%);
+      -webkit-backdrop-filter: blur(22px) saturate(175%);
+    }
+    .frosted-glass::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.92) 50%, transparent 100%);
+      pointer-events: none;
+    }
+    @media (max-width: 767px) {
+      .mobile-glass-nav {
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      }
+      .floating-audio-dock {
+        bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+      }
+      .btt-ring-btn {
+        bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
     /* Cycle 26 (v4.26 — Awwwards Print Monograph Stylesheet) */
     @media print {
       #editorial-curtain,
@@ -5770,6 +5798,19 @@
         e.target.closest('.hero-stack-card')
       ) {
         playShutterClick();
+      }
+    });
+
+    // Cycle 31 (v4.31): 移动端触控微震动反馈（仅支持 Vibration API 的设备生效，静默降级）
+    document.addEventListener('click', (e) => {
+      if (!navigator.vibrate || !e.target || !e.target.closest) return;
+      if (
+        e.target.closest('.mobile-glass-nav__link') ||
+        e.target.closest('.darkroom-filter-btn') ||
+        e.target.closest('#vinyl-toggle-btn') ||
+        e.target.closest('#draw-photocard-btn')
+      ) {
+        try { navigator.vibrate(8); } catch (err) {}
       }
     });
 
