@@ -1660,6 +1660,47 @@
       z-index: 0;
     }
 
+    /* Cycle 25 (v4.25 — Awwwards Print-Editorial Index Table & Floating Hover Preview) */
+    .era-index-row {
+      transition: background-color 280ms var(--apple-ease), padding-left 360ms var(--apple-ease), opacity 300ms var(--apple-ease);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      #era-index-rows:has(.era-index-row:hover) .era-index-row:not(:hover) {
+        opacity: 0.45;
+      }
+      .era-index-row:hover {
+        padding-left: 14px;
+      }
+    }
+    .era-hover-preview {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 210px;
+      height: 270px;
+      padding: 8px 8px 24px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      box-shadow: 0 28px 54px -18px rgba(15, 23, 42, 0.34);
+      pointer-events: none;
+      z-index: 48;
+      opacity: 0;
+      visibility: hidden;
+      transform: translate3d(-200px, -200px, 0) scale(0.92);
+      transition: opacity 280ms var(--apple-ease), visibility 280ms var(--apple-ease);
+      will-change: transform, opacity;
+    }
+    .era-hover-preview.is-active {
+      opacity: 1;
+      visibility: visible;
+    }
+    @media (hover: none), (pointer: coarse) {
+      .era-hover-preview {
+        display: none;
+      }
+    }
+
     /* 细滚动条美化（冰晶渐变质感） */
     ::-webkit-scrollbar {
       width: 6px;
@@ -2084,15 +2125,48 @@
         </p>
       </div>
 
-      <!-- 时代筛选标签 -->
-      <div id="era-filter-bar" class="flex flex-wrap gap-2">
-        <!-- JS 动态生成 -->
+      <!-- 时代筛选标签 + Cycle 25 视图切换 -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div id="era-filter-bar" class="flex flex-wrap gap-2">
+          <!-- JS 动态生成 -->
+        </div>
+        <button
+          id="era-view-toggle"
+          type="button"
+          class="px-3.5 py-1.5 rounded-full text-xs font-mono bg-white/85 backdrop-blur-md border border-sky-200/90 text-sky-700 hover:bg-white hover:border-sky-400 transition-all cursor-pointer whitespace-nowrap"
+          title="在杂志画册卡片与纸媒目录索引表之间切换"
+        >
+          目录索引 ☰
+        </button>
       </div>
     </div>
 
     <!-- 杂志分栏卡片网格（末行不足 3 张时自动居中） -->
     <div id="era-cards-grid" class="flex flex-wrap justify-center gap-7">
       <!-- JS 动态生成 -->
+    </div>
+
+    <!-- Cycle 25: Awwwards 纸媒编年史目录索引表（支持光标悬浮预览） -->
+    <div id="era-index-table" class="hidden frosted-glass rounded-3xl overflow-hidden px-5 sm:px-8 py-4">
+      <div class="grid grid-cols-12 gap-4 py-3 border-b-2 border-[#1E293B]/15 font-mono text-[10px] tracking-[0.2em] text-slate-400 uppercase">
+        <div class="col-span-3 sm:col-span-2">YEAR / FRAME</div>
+        <div class="col-span-9 sm:col-span-5">ERA &amp; CONCEPT</div>
+        <div class="hidden sm:block sm:col-span-3">KEY TRACKS</div>
+        <div class="hidden sm:block sm:col-span-2 text-right">TONE</div>
+      </div>
+      <div id="era-index-rows" class="divide-y divide-slate-200/70">
+        <!-- JS 动态生成 -->
+      </div>
+    </div>
+
+    <!-- Cycle 25: 光标跟随 35mm 悬浮预览相框 -->
+    <div id="era-hover-preview" class="era-hover-preview" aria-hidden="true">
+      <div class="w-full h-full rounded-lg overflow-hidden bg-sky-100">
+        <img id="era-hover-preview-img" src="" alt="" class="w-full h-full object-cover object-top" />
+      </div>
+      <div id="era-hover-preview-cap" class="mt-1.5 font-mono text-[9px] tracking-[0.18em] text-slate-500 text-center uppercase truncate">
+        35MM ARCHIVE
+      </div>
     </div>
   </section>
 
@@ -3822,7 +3896,106 @@
         `;
       }).join('');
       if (typeof observeEraParallax === 'function') observeEraParallax();
+      if (typeof renderEraIndexTable === 'function') renderEraIndexTable(items);
     }
+
+    // Cycle 25 (v4.25): Awwwards 纸媒编年史目录索引表 + LERP 光标跟随预览
+    let eraViewMode = 'cards';
+    const eraViewToggleBtn = document.getElementById('era-view-toggle');
+    if (eraViewToggleBtn) {
+      eraViewToggleBtn.addEventListener('click', () => {
+        eraViewMode = eraViewMode === 'cards' ? 'index' : 'cards';
+        const isIndex = eraViewMode === 'index';
+        const cardsEl = document.getElementById('era-cards-grid');
+        const tableEl = document.getElementById('era-index-table');
+        if (cardsEl) cardsEl.classList.toggle('hidden', isIndex);
+        if (tableEl) tableEl.classList.toggle('hidden', !isIndex);
+        eraViewToggleBtn.textContent = isIndex ? '画册卡片 ⊞' : '目录索引 ☰';
+        if (!isIndex) {
+          const prev = document.getElementById('era-hover-preview');
+          if (prev) prev.classList.remove('is-active');
+        }
+      });
+    }
+
+    function renderEraIndexTable(items) {
+      const rowsEl = document.getElementById('era-index-rows');
+      if (!rowsEl) return;
+      rowsEl.innerHTML = items.map(item => {
+        const imgUrl = IMAGE_CONFIG.eras[item.id] || FALLBACK_SVG;
+        return `
+          <button
+            type="button"
+            onclick="openStageModal('${item.id}')"
+            data-preview-img="${imgUrl}"
+            data-preview-cap="${item.frame} · ${item.year} · ${item.tone}"
+            class="era-index-row w-full grid grid-cols-12 gap-4 py-5 items-center text-left cursor-pointer hover:bg-white/55 rounded-xl px-2"
+          >
+            <div class="col-span-3 sm:col-span-2 font-mono text-[11px] text-slate-500">
+              <div class="text-[#1E293B] font-medium">${item.year}</div>
+              <div class="text-[9.5px] text-sky-700/80">${item.frame}</div>
+            </div>
+            <div class="col-span-9 sm:col-span-5">
+              <div class="font-display italic text-2xl sm:text-3xl font-semibold text-[#1E293B] leading-tight">${item.title}</div>
+              <div class="font-serif text-xs sm:text-sm text-[#475569] mt-0.5">${item.subtitle}</div>
+            </div>
+            <div class="hidden sm:block sm:col-span-3 font-serif text-xs text-slate-500 truncate">${item.tracks}</div>
+            <div class="hidden sm:flex sm:col-span-2 items-center justify-end gap-2 font-mono text-[10px] tracking-[0.16em] text-sky-700">
+              <span>${item.tone}</span>
+              <span>→</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    (function initEraHoverPreview() {
+      const previewEl = document.getElementById('era-hover-preview');
+      const imgEl = document.getElementById('era-hover-preview-img');
+      const capEl = document.getElementById('era-hover-preview-cap');
+      const rowsWrap = document.getElementById('era-index-rows');
+      const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!previewEl || !imgEl || !rowsWrap || !finePointer) return;
+
+      let tx = -300, ty = -300, cx = -300, cy = -300;
+      let active = false;
+      let raf = null;
+
+      function step() {
+        const k = reduceMotion ? 1 : 0.16;
+        cx += (tx - cx) * k;
+        cy += (ty - cy) * k;
+        const tilt = reduceMotion ? 0 : Math.max(-4, Math.min(4, (tx - cx) * 0.08));
+        previewEl.style.transform = `translate3d(${(cx + 26).toFixed(1)}px, ${(cy - 135).toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
+        if (active || Math.abs(tx - cx) > 0.4 || Math.abs(ty - cy) > 0.4) {
+          raf = requestAnimationFrame(step);
+        } else {
+          raf = null;
+        }
+      }
+
+      rowsWrap.addEventListener('pointerover', (e) => {
+        const row = e.target.closest('.era-index-row');
+        if (!row) return;
+        imgEl.src = row.dataset.previewImg || FALLBACK_SVG;
+        if (capEl) capEl.textContent = row.dataset.previewCap || '35MM ARCHIVE';
+        active = true;
+        previewEl.classList.add('is-active');
+        if (!raf) raf = requestAnimationFrame(step);
+      });
+
+      rowsWrap.addEventListener('pointermove', (e) => {
+        tx = Math.min(window.innerWidth - 245, e.clientX);
+        ty = Math.max(150, Math.min(window.innerHeight - 150, e.clientY));
+        if (!raf) raf = requestAnimationFrame(step);
+      }, { passive: true });
+
+      rowsWrap.addEventListener('pointerleave', () => {
+        active = false;
+        previewEl.classList.remove('is-active');
+      });
+    })();
 
     // Cycle 13 (v4.13): Codrops 杂志 clip-path 显影揭幕与轻盈内层视差引擎
     let eraUnmaskObserver = null;
@@ -5137,7 +5310,7 @@
           root.classList.add('is-viewfinder');
           return;
         }
-        if (target.closest('#era-cards-grid article')) {
+        if (target.closest('#era-cards-grid article') || target.closest('.era-index-row')) {
           label.textContent = 'READ';
           root.classList.add('is-viewfinder');
           return;
