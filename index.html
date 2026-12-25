@@ -1258,6 +1258,65 @@
       transform: scale(1.85);
     }
 
+    /* Cycle 11 (v4.11 — Awwwards 35mm Darkroom Contact Sheet / Light Table Mode) */
+    .contact-sheet-card {
+      position: relative;
+      background: rgba(17, 28, 56, 0.84);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 14px;
+      padding: 10px 10px 12px;
+      transition:
+        transform 460ms var(--apple-ease),
+        border-color 360ms var(--apple-ease),
+        box-shadow 460ms var(--apple-ease),
+        background-color 360ms var(--apple-ease);
+      animation: contactSheetReveal 520ms var(--apple-ease) both;
+      animation-delay: var(--sheet-delay, 0ms);
+    }
+    .contact-sheet-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(125, 211, 252, 0.55);
+      background: rgba(20, 34, 68, 0.96);
+      box-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(125, 211, 252, 0.22);
+    }
+    .contact-sheet-card .sheet-photo {
+      transition: transform 620ms var(--apple-ease), filter 380ms var(--apple-ease);
+    }
+    .contact-sheet-card:hover .sheet-photo {
+      transform: scale(1.045);
+    }
+    #darkroom-contact-sheet.darkroom-fuji .sheet-photo {
+      filter: contrast(1.06) saturate(0.88) hue-rotate(-8deg) brightness(1.02);
+    }
+    #darkroom-contact-sheet.darkroom-grain .sheet-photo {
+      filter: contrast(1.14) saturate(0.76) sepia(0.14);
+    }
+    #darkroom-contact-sheet.darkroom-polaroid .contact-sheet-card {
+      background: #F8FAFC;
+      border-color: rgba(255, 255, 255, 0.92);
+      color: #0F172A;
+    }
+    #darkroom-contact-sheet.darkroom-polaroid .sheet-meta-code {
+      color: #0284C7;
+    }
+    #darkroom-contact-sheet.darkroom-polaroid .sheet-title {
+      color: #0F172A;
+    }
+    #darkroom-contact-sheet.darkroom-polaroid .sheet-dl-btn {
+      color: #475569;
+      border-color: rgba(148, 163, 184, 0.45);
+    }
+    @keyframes contactSheetReveal {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
     /* 细滚动条美化 */
     ::-webkit-scrollbar {
       width: 6px;
@@ -1704,20 +1763,35 @@
           >
             PAUSE BELT ❚❚
           </button>
+          <button
+            id="darkroom-view-btn"
+            type="button"
+            class="px-3 py-2 rounded-2xl bg-midnight-800/90 border border-slate-700/70 text-xs font-mono text-amber-200/90 hover:border-amber-300/70 hover:text-white transition-all cursor-pointer whitespace-nowrap"
+            title="在 35mm 胶片传送带与全览印样灯箱之间切换"
+          >
+            印样灯箱 ⊞
+          </button>
         </div>
       </div>
 
       <!-- 暗房显影手记细栏 -->
       <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-800/90 font-mono text-[10px] tracking-[0.2em] text-slate-400 uppercase">
-        <span>CONTACT ROLL 01 // CONCERT &amp; BACKSTAGE ARCHIVE</span>
-        <span>HOVER TO PAUSE · CLICK FRAME TO OPEN WINDOW</span>
+        <span id="darkroom-mode-label">CONTACT ROLL 01 // CONCERT &amp; BACKSTAGE ARCHIVE</span>
+        <span id="darkroom-mode-hint">HOVER TO PAUSE · CLICK FRAME TO OPEN WINDOW</span>
       </div>
     </div>
 
     <!-- 全幅 35mm 胶片传送带 -->
     <div id="gallery-grid" class="darkroom-belt-viewport darkroom-natural mt-4">
       <div id="darkroom-belt-track" class="darkroom-belt-track">
-        <!-- JS 动态渲染 8 张胶片（无缝双轨循环） -->
+        <!-- JS 动态渲染 20 张胶片（无缝双轨循环） -->
+      </div>
+    </div>
+
+    <!-- Cycle 11: 35mm 印样灯箱网格视图（全览 20 帧底片） -->
+    <div id="darkroom-contact-sheet" class="hidden darkroom-natural max-w-7xl mx-auto px-5 sm:px-8 mt-6">
+      <div id="darkroom-contact-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-5">
+        <!-- JS 动态渲染 20 张印样灯箱底片 -->
       </div>
     </div>
 
@@ -3278,11 +3352,59 @@
 
     function renderGallery() {
       const track = document.getElementById('darkroom-belt-track');
-      if (!track) return;
-      const oneLoop = GALLERY_META.map((meta, idx) => buildBeltCardHTML(meta, idx)).join('');
-      // 双份无缝拼接实现连续胶片传送带
-      track.innerHTML = oneLoop + oneLoop;
+      if (track) {
+        const oneLoop = GALLERY_META.map((meta, idx) => buildBeltCardHTML(meta, idx)).join('');
+        // 双份无缝拼接实现连续胶片传送带
+        track.innerHTML = oneLoop + oneLoop;
+      }
+      renderContactSheet();
       renderLightboxThumbs();
+    }
+
+    function renderContactSheet() {
+      const sheetGrid = document.getElementById('darkroom-contact-grid');
+      if (!sheetGrid) return;
+      sheetGrid.innerHTML = GALLERY_META.map((meta, idx) => {
+        const imgUrl = IMAGE_CONFIG.gallery[idx] || FALLBACK_SVG;
+        const frameNum = String(idx + 1).padStart(2, '0') + 'A';
+        return `
+          <article
+            onclick="openLightbox(${idx})"
+            style="--sheet-delay: ${Math.min(idx * 24, 360)}ms;"
+            class="contact-sheet-card group cursor-pointer flex flex-col"
+          >
+            <div class="flex items-center justify-between font-mono text-[9px] tracking-[0.18em] mb-2">
+              <span class="sheet-meta-code text-amber-300/90">NO. ${frameNum}</span>
+              <span class="text-slate-400 truncate max-w-[125px]">${meta.spec || '35MM FILM'}</span>
+            </div>
+            <div class="relative aspect-[4/5] rounded-lg overflow-hidden bg-midnight-900/90">
+              <img
+                src="${imgUrl}"
+                alt="${meta.cn || meta.title}"
+                loading="lazy"
+                onerror="this.src='${FALLBACK_SVG}'"
+                style="${meta.pos ? `object-position: ${meta.pos};` : ''}"
+                class="sheet-photo w-full h-full object-cover object-top"
+              />
+            </div>
+            <div class="mt-2.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="sheet-title font-serif text-xs sm:text-[13px] font-medium text-white truncate">${meta.cn || meta.title}</div>
+                <div class="font-display italic text-[11px] text-ice-300/80 truncate">${meta.en}</div>
+              </div>
+              <button
+                type="button"
+                onclick="downloadDarkroomPhoto(event, ${idx})"
+                aria-label="下载 ${meta.cn || meta.title} 原图"
+                title="下载原图"
+                class="sheet-dl-btn shrink-0 w-7 h-7 rounded-full border border-slate-700/80 flex items-center justify-center text-slate-300 hover:border-ice-300 hover:text-ice-200 transition-colors cursor-pointer"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
     function renderLightboxThumbs() {
@@ -3328,7 +3450,42 @@
       });
     }
 
-    // 暗房滤镜按钮切换（同步到传送带与灯箱窗口）
+    // Cycle 11: 传送带 / 印样灯箱视图切换
+    let darkroomViewMode = 'belt';
+    const darkroomViewBtn = document.getElementById('darkroom-view-btn');
+    if (darkroomViewBtn) {
+      darkroomViewBtn.addEventListener('click', () => {
+        darkroomViewMode = darkroomViewMode === 'belt' ? 'sheet' : 'belt';
+        const beltEl = document.getElementById('gallery-grid');
+        const sheetEl = document.getElementById('darkroom-contact-sheet');
+        const modeLabel = document.getElementById('darkroom-mode-label');
+        const modeHint = document.getElementById('darkroom-mode-hint');
+        const isSheet = darkroomViewMode === 'sheet';
+
+        if (beltEl) beltEl.classList.toggle('hidden', isSheet);
+        if (sheetEl) sheetEl.classList.toggle('hidden', !isSheet);
+        if (beltSpeedBtn) beltSpeedBtn.classList.toggle('hidden', isSheet);
+        if (beltToggleBtn) beltToggleBtn.classList.toggle('hidden', isSheet);
+
+        darkroomViewBtn.textContent = isSheet ? '传送带 ⇄' : '印样灯箱 ⊞';
+        darkroomViewBtn.classList.toggle('bg-amber-300/20', isSheet);
+        darkroomViewBtn.classList.toggle('border-amber-300/60', isSheet);
+
+        if (modeLabel) {
+          modeLabel.textContent = isSheet
+            ? 'LIGHT TABLE PROOF SHEET // 20 FRAMES OVERVIEW'
+            : 'CONTACT ROLL 01 // CONCERT & BACKSTAGE ARCHIVE';
+        }
+        if (modeHint) {
+          modeHint.textContent = isSheet
+            ? '35MM PROOF GRID · CLICK ANY FRAME TO INSPECT OR DOWNLOAD'
+            : 'HOVER TO PAUSE · CLICK FRAME TO OPEN WINDOW';
+        }
+        showToast(isSheet ? '已切换至 35mm 印样灯箱全览' : '已切换至 35mm 胶片传送带');
+      });
+    }
+
+    // 暗房滤镜按钮切换（同步到传送带、印样灯箱与全屏灯箱）
     document.querySelectorAll('.darkroom-filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.darkroom-filter-btn').forEach(b => {
@@ -3342,6 +3499,12 @@
         const grid = document.getElementById('gallery-grid');
         grid.classList.remove('darkroom-natural', 'darkroom-fuji', 'darkroom-grain', 'darkroom-polaroid');
         grid.classList.add(`darkroom-${activeDarkroomFilter}`);
+
+        const sheetEl = document.getElementById('darkroom-contact-sheet');
+        if (sheetEl) {
+          sheetEl.classList.remove('darkroom-natural', 'darkroom-fuji', 'darkroom-grain', 'darkroom-polaroid');
+          sheetEl.classList.add(`darkroom-${activeDarkroomFilter}`);
+        }
 
         syncLightboxFilter();
       });
@@ -4098,7 +4261,7 @@
           root.classList.add('is-viewfinder');
           return;
         }
-        if (target.closest('.belt-frame-card')) {
+        if (target.closest('.belt-frame-card') || target.closest('.contact-sheet-card')) {
           label.textContent = 'OPEN';
           root.classList.add('is-viewfinder');
           return;
