@@ -1013,6 +1013,44 @@
       transform: rotate(6deg);
     }
 
+    /* Cycle 14 (v4.14 — Awwwards Reactive Vinyl Ambient Aura & Track-Change Fade-Morph) */
+    .vinyl-turntable::before {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border-radius: 999px;
+      background: radial-gradient(circle, var(--vinyl-aura, rgba(125, 211, 252, 0.55)) 0%, transparent 70%);
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 520ms var(--apple-ease), transform 240ms ease-out, background 600ms var(--apple-ease);
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(8px);
+    }
+    .vinyl-turntable.is-playing::before {
+      opacity: 0.92;
+      transform: scale(var(--vinyl-pulse, 1.05));
+    }
+    .vinyl-turntable > button {
+      position: relative;
+      z-index: 1;
+    }
+    @keyframes trackMorphIn {
+      from {
+        opacity: 0;
+        transform: translateY(5px);
+        filter: blur(3px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+    .track-morph-in {
+      animation: trackMorphIn 420ms var(--apple-ease) both;
+    }
+
     html.has-custom-cursor .darkroom-hover-pill {
       display: none !important;
     }
@@ -2464,11 +2502,11 @@
      * =========================================================================
      */
     const VINYL_TRACKS = [
-      { title: 'Spark (Winter Solo)', mood: '2024 · 清澈星河抒情氛围', duration: '03:28', src: './audio/aespa - Spark (WINTER Solo).mp3' },
-      { title: 'Supernova', mood: '2024 · 末世星尘与灵动咬字', duration: '02:58', src: './audio/aespa - Supernova.mp3' },
-      { title: 'Drama', mood: '2023 · 炽烈红发与戏剧张力', duration: '03:34', src: './audio/aespa - Drama.mp3' },
-      { title: 'Whiplash', mood: '2024 · 极简先锋冷冽节拍', duration: '03:03', src: './audio/aespa - Whiplash.mp3' },
-      { title: 'Spicy', mood: '2023 · 初夏栗棕甜辣节拍', duration: '03:17', src: './audio/aespa - Spicy.mp3' }
+      { title: 'Spark (Winter Solo)', mood: '2024 · 清澈星河抒情氛围', duration: '03:28', aura: 'rgba(125, 211, 252, 0.58)', src: './audio/aespa - Spark (WINTER Solo).mp3' },
+      { title: 'Supernova', mood: '2024 · 末世星尘与灵动咬字', duration: '02:58', aura: 'rgba(56, 189, 248, 0.54)', src: './audio/aespa - Supernova.mp3' },
+      { title: 'Drama', mood: '2023 · 炽烈红发与戏剧张力', duration: '03:34', aura: 'rgba(244, 63, 94, 0.36)', src: './audio/aespa - Drama.mp3' },
+      { title: 'Whiplash', mood: '2024 · 极简先锋冷冽节拍', duration: '03:03', aura: 'rgba(148, 163, 184, 0.50)', src: './audio/aespa - Whiplash.mp3' },
+      { title: 'Spicy', mood: '2023 · 初夏栗棕甜辣节拍', duration: '03:17', aura: 'rgba(251, 146, 60, 0.36)', src: './audio/aespa - Spicy.mp3' }
     ];
 
     const ERA_DATA = [
@@ -3047,11 +3085,74 @@
       }
     }
 
+    let lastRenderedVinylIdx = -1;
+    let vinylAudioCtx = null;
+    let vinylAnalyser = null;
+    let vinylFreqData = null;
+    let vinylPulseRaf = null;
+
+    function ensureVinylAnalyser() {
+      if (vinylAnalyser || !window.AudioContext && !window.webkitAudioContext) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        vinylAudioCtx = new Ctx();
+        const src = vinylAudioCtx.createMediaElementSource(vinylAudio);
+        vinylAnalyser = vinylAudioCtx.createAnalyser();
+        vinylAnalyser.fftSize = 64;
+        vinylAnalyser.smoothingTimeConstant = 0.82;
+        src.connect(vinylAnalyser);
+        vinylAnalyser.connect(vinylAudioCtx.destination);
+        vinylFreqData = new Uint8Array(vinylAnalyser.frequencyBinCount);
+      } catch (e) {
+        vinylAnalyser = null;
+      }
+    }
+
+    function startVinylAuraPulse() {
+      const turntable = document.getElementById('vinyl-turntable');
+      if (!turntable || vinylPulseRaf) return;
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion) return;
+
+      function pulseStep() {
+        if (!vinylPlaying) {
+          turntable.style.setProperty('--vinyl-pulse', '1');
+          vinylPulseRaf = null;
+          return;
+        }
+        let scale = 1.04 + Math.sin(performance.now() * 0.004) * 0.04;
+        if (vinylAnalyser && vinylFreqData) {
+          vinylAnalyser.getByteFrequencyData(vinylFreqData);
+          const bass = (vinylFreqData[0] + vinylFreqData[1] + vinylFreqData[2] + vinylFreqData[3]) / (4 * 255);
+          scale = 1.0 + bass * 0.22;
+        }
+        turntable.style.setProperty('--vinyl-pulse', scale.toFixed(3));
+        vinylPulseRaf = requestAnimationFrame(pulseStep);
+      }
+      vinylPulseRaf = requestAnimationFrame(pulseStep);
+    }
+
     function updateVinylUI() {
       const track = VINYL_TRACKS[vinylIndex];
-      document.getElementById('vinyl-track-title').textContent = track.title;
-      document.getElementById('vinyl-track-mood').textContent = track.mood;
+      const titleEl = document.getElementById('vinyl-track-title');
+      const moodEl = document.getElementById('vinyl-track-mood');
+      const trackChanged = lastRenderedVinylIdx !== -1 && lastRenderedVinylIdx !== vinylIndex;
+      lastRenderedVinylIdx = vinylIndex;
+
+      titleEl.textContent = track.title;
+      moodEl.textContent = track.mood;
+      if (trackChanged) {
+        titleEl.classList.remove('track-morph-in');
+        moodEl.classList.remove('track-morph-in');
+        void titleEl.offsetWidth;
+        titleEl.classList.add('track-morph-in');
+        moodEl.classList.add('track-morph-in');
+      }
+
       const turntable = document.getElementById('vinyl-turntable');
+      if (turntable && track.aura) {
+        turntable.style.setProperty('--vinyl-aura', track.aura);
+      }
       const dockToggleBtn = document.getElementById('dock-toggle-btn');
       const dockTitleEl = document.getElementById('dock-track-title');
       if (dockTitleEl) dockTitleEl.textContent = track.title;
@@ -3071,6 +3172,7 @@
         dot.classList.add('animate-ping');
         if (eq) eq.classList.add('is-playing');
         statusText.textContent = 'PLAYING // MOOD BGM';
+        startVinylAuraPulse();
       } else {
         vinylBtn.classList.remove('vinyl-spinning');
         vinylBtn.classList.add('vinyl-paused');
@@ -3087,6 +3189,10 @@
 
     function playCurrentTrack() {
       loadTrack(vinylIndex);
+      ensureVinylAnalyser();
+      if (vinylAudioCtx && vinylAudioCtx.state === 'suspended') {
+        vinylAudioCtx.resume().catch(() => {});
+      }
       const playPromise = vinylAudio.play();
       if (playPromise !== undefined) {
         playPromise
