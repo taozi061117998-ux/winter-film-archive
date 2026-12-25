@@ -1499,6 +1499,26 @@
       }
     }
 
+    /* Cycle 19 (v4.19 — Awwwards Sibling-Dimming Spotlight Focus) */
+    @media (hover: hover) and (pointer: fine) {
+      #darkroom-contact-grid .contact-sheet-card {
+        transition:
+          transform 460ms var(--apple-ease),
+          border-color 360ms var(--apple-ease),
+          box-shadow 460ms var(--apple-ease),
+          background-color 360ms var(--apple-ease),
+          opacity 360ms var(--apple-ease),
+          filter 360ms var(--apple-ease);
+      }
+      #darkroom-contact-grid:has(.contact-sheet-card:hover) .contact-sheet-card:not(:hover) {
+        opacity: 0.54;
+        filter: brightness(0.88);
+      }
+      #era-cards-grid:has(.era-card-item:hover) .era-card-item:not(:hover) {
+        opacity: 0.78;
+      }
+    }
+
     /* 细滚动条美化 */
     ::-webkit-scrollbar {
       width: 6px;
@@ -2990,10 +3010,18 @@
         createParticles();
       });
 
+      let lastClientX = null;
+      let windGust = 0;
+
       window.addEventListener('mousemove', (e) => {
         targetX = (e.clientX / window.innerWidth - 0.5) * 32;
         targetY = (e.clientY / window.innerHeight - 0.5) * 20;
-      });
+        if (lastClientX !== null) {
+          const dx = e.clientX - lastClientX;
+          windGust = Math.max(-4.5, Math.min(4.5, windGust + dx * 0.045));
+        }
+        lastClientX = e.clientX;
+      }, { passive: true });
 
       const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let snowRafId = null;
@@ -3003,10 +3031,11 @@
         time += 0.012;
         mouseX += (targetX - mouseX) * 0.04;
         mouseY += (targetY - mouseY) * 0.04;
+        windGust *= 0.94;
 
         for (const p of particles) {
           p.y += p.vy;
-          p.x += p.vx + Math.sin(time + p.phase) * p.sway * 0.35 + (mouseX * 0.012 * p.depth);
+          p.x += p.vx + Math.sin(time + p.phase) * p.sway * 0.35 + (mouseX * 0.012 + windGust * 0.32) * p.depth;
 
           if (p.y > h + p.r * 2) {
             p.y = -p.r * 2;
@@ -4960,7 +4989,7 @@
       const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!finePointer || reduceMotion) return;
 
-      const selectors = ['#vinyl-next-btn', '#belt-toggle-btn', '#belt-speed-btn', '#draw-photocard-btn', '#download-ticket-btn'];
+      const selectors = ['#vinyl-next-btn', '#belt-toggle-btn', '#belt-speed-btn', '#darkroom-view-btn', '#draw-photocard-btn', '#download-ticket-btn'];
       selectors.forEach(sel => {
         const el = document.querySelector(sel);
         if (!el) return;
