@@ -1335,6 +1335,32 @@
       }
     }
 
+    /* Cycle 13 (v4.13 — Codrops Editorial clip-path Image Unmask & Inner Scroll Parallax) */
+    .era-parallax-frame {
+      clip-path: inset(8% 5% 8% 5% round 16px);
+      transition: clip-path 980ms var(--apple-ease);
+      will-change: clip-path;
+    }
+    .era-parallax-frame.is-unmasked {
+      clip-path: inset(0% 0% 0% 0% round 0px);
+    }
+    .era-parallax-img {
+      transform: translate3d(0, var(--era-py, 0px), 0) scale(1.1);
+      transition: transform 680ms var(--apple-ease);
+      will-change: transform;
+    }
+    .group:hover .era-parallax-img {
+      transform: translate3d(0, var(--era-py, 0px), 0) scale(1.16);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .era-parallax-frame {
+        clip-path: none !important;
+      }
+      .era-parallax-img {
+        transform: none !important;
+      }
+    }
+
     /* 细滚动条美化 */
     ::-webkit-scrollbar {
       width: 6px;
@@ -3182,13 +3208,13 @@
             style="--stagger: ${idx * 65}ms;"
             class="era-card-item era-card-enter craft-spotlight group frosted-glass rounded-3xl overflow-hidden hover:shadow-xl hover:shadow-sky-900/10 hover:border-white hover:-translate-y-1.5 transition-all duration-500 cursor-pointer flex flex-col"
           >
-            <div class="relative aspect-[16/11] bg-sky-100/60 overflow-hidden">
+            <div class="era-parallax-frame relative aspect-[16/11] bg-sky-100/60 overflow-hidden">
               <img
                 src="${imgUrl}"
                 alt="${item.title}"
                 loading="lazy"
                 onerror="this.src='${FALLBACK_SVG}'"
-                class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                class="era-parallax-img w-full h-full object-cover object-top"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-midnight-900/40 via-transparent to-transparent opacity-80"></div>
               <div class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full bg-white/85 backdrop-blur-xs font-mono text-[10px] tracking-wider text-[#1E293B]">
@@ -3222,7 +3248,63 @@
           </article>
         `;
       }).join('');
+      if (typeof observeEraParallax === 'function') observeEraParallax();
     }
+
+    // Cycle 13 (v4.13): Codrops 杂志 clip-path 显影揭幕与轻盈内层视差引擎
+    let eraUnmaskObserver = null;
+    function observeEraParallax() {
+      const frames = Array.from(document.querySelectorAll('.era-parallax-frame'));
+      if (!frames.length) return;
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        frames.forEach(f => f.classList.add('is-unmasked'));
+        return;
+      }
+      if (!eraUnmaskObserver) {
+        eraUnmaskObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-unmasked');
+              eraUnmaskObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.14, rootMargin: '0px 0px -30px 0px' });
+      }
+      frames.forEach(f => {
+        const rect = f.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.96 && rect.bottom > 0) {
+          f.classList.add('is-unmasked');
+        } else {
+          eraUnmaskObserver.observe(f);
+        }
+      });
+    }
+
+    (function initEraInnerParallax() {
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion) return;
+      let ticking = false;
+      function updateEraParallax() {
+        ticking = false;
+        const vh = window.innerHeight || 900;
+        document.querySelectorAll('.era-parallax-frame').forEach(frame => {
+          const rect = frame.getBoundingClientRect();
+          if (rect.bottom < 0 || rect.top > vh) return;
+          const progress = (vh - rect.top) / (vh + rect.height);
+          const py = ((progress - 0.5) * 24).toFixed(1);
+          const img = frame.querySelector('.era-parallax-img');
+          if (img) img.style.setProperty('--era-py', `${py}px`);
+        });
+      }
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateEraParallax);
+        }
+      }, { passive: true });
+      requestAnimationFrame(updateEraParallax);
+    })();
 
     function openStageModal(id) {
       const item = ERA_DATA.find(e => e.id === id);
