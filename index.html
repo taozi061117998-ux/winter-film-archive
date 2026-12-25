@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WINTER // 金旼炡 — 35mm Editorial Archive</title>
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B132B'/%3E%3Cpath d='M16 5.5l2.5 7.5 7.5 2.5-7.5 2.5-2.5 7.5-2.5-7.5-7.5-2.5 7.5-2.5z' fill='%23E0F2FE'/%3E%3C/svg%3E" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Cormorant Garamond, Noto Serif SC, Space Mono, Noto Sans SC -->
@@ -1714,6 +1715,14 @@
     }
     ::-webkit-scrollbar-thumb:hover {
       background: linear-gradient(180deg, #7DD3FC 0%, #0EA5E9 100%);
+    }
+
+    /* Cycle 29 (v4.29 — Editorial Micro-Typography Balance & Hanging Punctuation) */
+    h1, h2, h3 {
+      text-wrap: balance;
+    }
+    blockquote {
+      hanging-punctuation: first;
     }
 
     /* Cycle 26 (v4.26 — Awwwards Print Monograph Stylesheet) */
@@ -3707,6 +3716,47 @@
         statusText.textContent = loadedTrackIndex === -1 ? 'CLICK VINYL TO PLAY' : 'PAUSED // CLICK VINYL';
       }
       if (typeof renderVinylPlaylist === 'function') renderVinylPlaylist();
+      if (typeof syncBrowserMediaChrome === 'function') syncBrowserMediaChrome(track, vinylPlaying);
+    }
+
+    // Cycle 29 (v4.29): 动态 SVG 网页图标、标签页实时歌名与系统级 Media Session API 联动
+    const BASE_DOC_TITLE = 'WINTER // 金旼炡 — 35mm Editorial Archive';
+    const FAVICON_IDLE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B132B'/%3E%3Cpath d='M16 5.5l2.5 7.5 7.5 2.5-7.5 2.5-2.5 7.5-2.5-7.5-7.5-2.5 7.5-2.5z' fill='%23E0F2FE'/%3E%3C/svg%3E";
+    const FAVICON_PLAY = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B132B'/%3E%3Cpath d='M16 5.5l2.5 7.5 7.5 2.5-7.5 2.5-2.5 7.5-2.5-7.5-7.5-2.5 7.5-2.5z' fill='%237DD3FC'/%3E%3Ccircle cx='25' cy='7' r='4.2' fill='%2338BDF8' stroke='%230B132B' stroke-width='1.8'/%3E%3C/svg%3E";
+
+    function syncBrowserMediaChrome(track, isPlaying) {
+      document.title = isPlaying && track ? `♪ ${track.title} · WINTER` : BASE_DOC_TITLE;
+      const fav = document.getElementById('dynamic-favicon');
+      if (fav) fav.href = isPlaying ? FAVICON_PLAY : FAVICON_IDLE;
+      if ('mediaSession' in navigator && track) {
+        try {
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: track.title,
+            artist: 'aespa · Winter (金旼炡)',
+            album: 'WINTER 35MM EDITORIAL ARCHIVE'
+          });
+          navigator.mediaSession.playbackState = isPlaying ? 'playing' : 'paused';
+        } catch (e) {}
+      }
+    }
+
+    if ('mediaSession' in navigator) {
+      try {
+        navigator.mediaSession.setActionHandler('play', () => playCurrentTrack());
+        navigator.mediaSession.setActionHandler('pause', () => {
+          vinylAudio.pause();
+          vinylPlaying = false;
+          updateVinylUI();
+        });
+        navigator.mediaSession.setActionHandler('previoustrack', () => {
+          vinylIndex = (vinylIndex - 1 + VINYL_TRACKS.length) % VINYL_TRACKS.length;
+          playCurrentTrack();
+        });
+        navigator.mediaSession.setActionHandler('nexttrack', () => {
+          vinylIndex = (vinylIndex + 1) % VINYL_TRACKS.length;
+          playCurrentTrack();
+        });
+      } catch (e) {}
     }
 
     // Cycle 23 (v4.23): 黑胶磨砂玻璃曲目选择浮层逻辑
