@@ -1797,6 +1797,15 @@
       transition: opacity 520ms var(--apple-ease);
     }
 
+    /* Cycle 33 (v4.33 — Awwwards Marquee Edge-Fade Mask & Hover-to-Pause) */
+    #marquee-velocity-wrap {
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    }
+    #marquee-velocity-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
     /* Cycle 26 (v4.26 — Awwwards Print Monograph Stylesheet) */
     @media print {
       #editorial-curtain,
@@ -4769,12 +4778,14 @@
         if (descEl) descEl.textContent = meta.desc || '';
         document.getElementById('lightbox-meta').textContent = meta.meta;
 
+        const thumbsTray = document.getElementById('lightbox-thumbs');
         const thumbBtns = document.querySelectorAll('#lightbox-thumbs .lightbox-thumb');
         thumbBtns.forEach((btn, i) => {
           const active = i === currentLightboxIdx;
           btn.classList.toggle('is-active', active);
-          if (active && btn.scrollIntoView) {
-            btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          if (active && thumbsTray) {
+            const targetLeft = btn.offsetLeft - (thumbsTray.clientWidth / 2) + (btn.clientWidth / 2);
+            thumbsTray.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
           }
         });
       };
