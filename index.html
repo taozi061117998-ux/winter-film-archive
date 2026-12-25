@@ -618,6 +618,22 @@
       opacity: 1;
     }
 
+    /* Round 8 (emilkowalski/sonner): Sonner-inspired floating glass toast */
+    .sonner-toast {
+      transform: translate3d(0, 18px, 0) scale(0.94);
+      opacity: 0;
+      filter: blur(4px);
+      transition:
+        transform 460ms var(--apple-ease),
+        opacity 360ms var(--apple-ease),
+        filter 360ms var(--apple-ease);
+    }
+    .sonner-toast.is-shown {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 1;
+      filter: blur(0);
+    }
+
     /* 细滚动条美化 */
     ::-webkit-scrollbar {
       width: 6px;
@@ -1442,10 +1458,10 @@
     </div>
   </div>
 
-  <!-- 轻提示 Toast -->
-  <div id="toast-msg" class="fixed bottom-6 right-6 z-50 translate-y-16 opacity-0 transition-all duration-300 pointer-events-none">
-    <div class="px-4 py-2.5 rounded-full bg-midnight-900 text-white text-xs font-sans shadow-xl border border-white/10 flex items-center gap-2">
-      <span class="w-1.5 h-1.5 rounded-full bg-ice-300"></span>
+  <!-- Sonner 风格磨砂玻璃轻提示 Toast -->
+  <div id="toast-msg" class="sonner-toast fixed bottom-6 right-6 z-50 pointer-events-none" role="status" aria-live="polite">
+    <div class="px-4 py-2.5 rounded-2xl bg-midnight-900/90 backdrop-blur-xl text-white text-xs font-sans shadow-2xl border border-ice-300/25 flex items-center gap-2.5" style="box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 18px 40px -12px rgba(2,6,23,0.55);">
+      <span class="w-2 h-2 rounded-full bg-ice-300 shadow-[0_0_8px_rgba(125,211,252,0.8)]"></span>
       <span id="toast-text">已更新</span>
     </div>
   </div>
@@ -2992,13 +3008,15 @@
       showToast('图片配置 JSON 已复制到剪贴板');
     }
 
+    let toastDismissTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast-msg');
       document.getElementById('toast-text').textContent = msg;
-      el.classList.remove('translate-y-16', 'opacity-0');
-      setTimeout(() => {
-        el.classList.add('translate-y-16', 'opacity-0');
-      }, 2500);
+      el.classList.add('is-shown');
+      clearTimeout(toastDismissTimer);
+      toastDismissTimer = setTimeout(() => {
+        el.classList.remove('is-shown');
+      }, 2600);
     }
 
     function renderHeroImages() {
