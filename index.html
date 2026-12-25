@@ -277,6 +277,10 @@
       will-change: transform;
     }
 
+    .darkroom-belt-track.is-slow {
+      animation-duration: 216s;
+    }
+
     .darkroom-belt-viewport:hover .darkroom-belt-track,
     .darkroom-belt-track.is-paused {
       animation-play-state: paused;
@@ -301,7 +305,10 @@
 
     .belt-frame-card:hover {
       transform: translate3d(0, -12px, 0) scale(1.03);
-      box-shadow: 0 28px 56px -18px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(125, 211, 252, 0.45);
+      box-shadow:
+        0 28px 56px -18px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(125, 211, 252, 0.45),
+        inset 0 1px 0 rgba(251, 191, 36, 0.18);
     }
 
     /* Apple 系统级窗口缩放切换过渡（灯箱 & 舞台档案共用） */
@@ -1014,6 +1021,14 @@
               复古拍立得
             </button>
           </div>
+          <button
+            id="belt-speed-btn"
+            type="button"
+            class="px-3.5 py-2.5 rounded-2xl bg-midnight-800/90 border border-slate-700/70 text-xs font-mono text-slate-300 hover:border-ice-300/70 hover:text-white transition-all cursor-pointer"
+            title="切换传送带巡航速度"
+          >
+            1.0× 巡航
+          </button>
           <button
             id="belt-toggle-btn"
             type="button"
@@ -2407,7 +2422,7 @@
       }).join('');
     }
 
-    // 传送带暂停/继续控制
+    // 传送带暂停/继续与慢赏速度控制
     const beltToggleBtn = document.getElementById('belt-toggle-btn');
     if (beltToggleBtn) {
       beltToggleBtn.addEventListener('click', () => {
@@ -2415,6 +2430,19 @@
         const track = document.getElementById('darkroom-belt-track');
         if (track) track.classList.toggle('is-paused', beltPaused);
         beltToggleBtn.textContent = beltPaused ? 'RESUME BELT ▶' : 'PAUSE BELT ❚❚';
+      });
+    }
+
+    let beltSlow = false;
+    const beltSpeedBtn = document.getElementById('belt-speed-btn');
+    if (beltSpeedBtn) {
+      beltSpeedBtn.addEventListener('click', () => {
+        beltSlow = !beltSlow;
+        const track = document.getElementById('darkroom-belt-track');
+        if (track) track.classList.toggle('is-slow', beltSlow);
+        beltSpeedBtn.textContent = beltSlow ? '0.5× 慢赏' : '1.0× 巡航';
+        beltSpeedBtn.classList.toggle('text-ice-200', beltSlow);
+        beltSpeedBtn.classList.toggle('border-ice-300/60', beltSlow);
       });
     }
 
