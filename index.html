@@ -242,6 +242,24 @@
       opacity: 1;
       transform: translateY(0);
     }
+    /* Cycle 12 (v4.12 — Hero Polaroid Specular Glare Reflection) */
+    .hero-stack-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: var(--glare-op, 0);
+      background: radial-gradient(
+        circle 220px at var(--glare-x, 50%) var(--glare-y, 30%),
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(186, 230, 253, 0.12) 38%,
+        transparent 72%
+      );
+      mix-blend-mode: soft-light;
+      transition: opacity 360ms var(--apple-ease);
+      z-index: 4;
+    }
 
     .hero-stack-dot {
       width: 22px;
@@ -2949,15 +2967,24 @@
           e.clientY < rect.top || e.clientY > rect.bottom
         ) {
           frontCard.style.transform = '';
+          frontCard.style.setProperty('--glare-op', '0');
           return;
         }
         const nx = (e.clientX - rect.left) / rect.width - 0.5;
         const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        const gx = ((e.clientX - rect.left) / rect.width) * 100;
+        const gy = ((e.clientY - rect.top) / rect.height) * 100;
+        frontCard.style.setProperty('--glare-x', `${gx.toFixed(1)}%`);
+        frontCard.style.setProperty('--glare-y', `${gy.toFixed(1)}%`);
+        frontCard.style.setProperty('--glare-op', '1');
         frontCard.style.transform = `perspective(1200px) translate3d(-50%, -50%, 0) scale(1.015) rotateY(${(nx * 7).toFixed(2)}deg) rotateX(${(-ny * 7).toFixed(2)}deg)`;
       });
 
       heroStage.addEventListener('mouseleave', () => {
-        stackCards.forEach(c => { c.style.transform = ''; });
+        stackCards.forEach(c => {
+          c.style.transform = '';
+          c.style.setProperty('--glare-op', '0');
+        });
       });
     }
 
@@ -4231,6 +4258,8 @@
 
       let mx = -120, my = -120;
       let rx = -120, ry = -120;
+      let vel = 0;
+      let moveAngle = 0;
       let started = false;
       let rafId = null;
 
@@ -4293,11 +4322,29 @@
       }
 
       function tick() {
-        rx += (mx - rx) * lerp;
-        ry += (my - ry) * lerp;
+        const dx = mx - rx;
+        const dy = my - ry;
+        rx += dx * lerp;
+        ry += dy * lerp;
+
+        const speed = Math.hypot(dx, dy);
+        vel += (speed - vel) * 0.22;
+        if (speed > 0.6) {
+          moveAngle = Math.atan2(dy, dx);
+        }
+
+        const lockShape = reduceMotion || root.classList.contains('is-viewfinder') || root.classList.contains('is-pointer');
+        const stretch = lockShape ? 0 : Math.min(vel * 0.012, 0.34);
+        const sx = 1 + stretch;
+        const sy = 1 - stretch * 0.46;
+
         ring.style.setProperty('--rx', `${rx.toFixed(1)}px`);
         ring.style.setProperty('--ry', `${ry.toFixed(1)}px`);
-        ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0) translate(-50%, -50%)`;
+        if (stretch > 0.004) {
+          ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${moveAngle.toFixed(3)}rad) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+        } else {
+          ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0) translate(-50%, -50%)`;
+        }
         rafId = requestAnimationFrame(tick);
       }
 
