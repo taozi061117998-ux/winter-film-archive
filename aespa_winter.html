@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WINTER // 金旼炡 — 35mm Editorial Archive</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond, Noto Serif SC, Space Mono, Noto Sans SC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cormorant Garamond"', '"Noto Serif SC"', 'serif'],
+            serif: ['"Noto Serif SC"', '"Cormorant Garamond"', 'serif'],
+            sans: ['"Noto Sans SC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"Space Mono"', 'monospace'],
+          },
+          colors: {
+            snow: '#F7FAFC',
+            ice: {
+              50: '#F0F9FF',
+              100: '#E0F2FE',
+              200: '#CFE8FA',
+              300: '#7DD3FC',
+              400: '#38BDF8',
+              600: '#0284C7',
+            },
+            silver: '#94A3B8',
+            midnight: {
+              900: '#0B132B',
+              800: '#111C38',
+              700: '#1C2541',
+            },
+            ink: {
+              900: '#0F172A',
+              600: '#475569',
+              400: '#94A3B8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --snow: #EDF4FA;
+      --ice-mist: #DCEAF7;
+      --ice-glow: #7DD3FC;
+      --midnight: #0B132B;
+    }
+
+    body {
+      background-color: #DCEAF7;
+      background-image:
+        linear-gradient(rgba(30, 58, 138, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 58, 138, 0.04) 1px, transparent 1px),
+        linear-gradient(180deg, #DCEAF7 0%, #E5F0FA 48%, #EDF4FA 100%);
+      background-size: 48px 48px, 48px 48px, 100% 100%;
+      background-attachment: fixed;
+      color: #1E293B;
+      overflow-x: hidden;
+      font-feature-settings: "kern" 1, "liga" 1;
+    }
+
+    /* 1. 全屏极微弱 SVG 胶片颗粒噪点层 */
+    .film-grain-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* 2. 冰雾极光径向光晕与磨砂白玻璃卡片 */
+    .ambient-glow-ice {
+      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.55) 0%, rgba(186, 230, 253, 0.22) 45%, rgba(220, 234, 247, 0) 75%);
+    }
+    .ambient-glow-night {
+      background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.16) 0%, rgba(125, 211, 252, 0.05) 45%, rgba(11, 19, 43, 0) 75%);
+    }
+    .frosted-glass {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 18px 40px -18px rgba(30, 58, 138, 0.14);
+    }
+
+    /* 3. 磨砂玻璃吸顶导航 */
+    .glass-nav {
+      background: rgba(220, 234, 247, 0.74);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    /* 4. 镜头对焦滚动渐显 */
+    .focus-reveal {
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateY(24px);
+      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                  filter 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .focus-reveal.is-visible {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+    }
+
+    /* 5. 滚动字幕条 Marquee */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* 6. 黑胶唱片旋转动画 */
+    @keyframes vinylSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spinning {
+      animation: vinylSpin 7s linear infinite;
+    }
+    .vinyl-paused {
+      animation: vinylSpin 7s linear infinite;
+      animation-play-state: paused;
+    }
+    .vinyl-grooves {
+      background:
+        radial-gradient(circle at center, #0F172A 0%, #0F172A 26%, transparent 26.5%),
+        repeating-radial-gradient(circle at center, #111827 0px, #111827 2px, #1E293B 3px, #0F172A 4px);
+    }
+
+    /* 7. 暗房画廊 4 种滤镜状态 */
+    .darkroom-natural img {
+      filter: contrast(1.03) brightness(0.98);
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .darkroom-fuji img {
+      filter: contrast(1.12) brightness(1.02) saturate(0.84) hue-rotate(10deg) sepia(0.08);
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .darkroom-grain img {
+      filter: grayscale(0.28) contrast(1.22) brightness(0.94);
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .darkroom-grain .gallery-img-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.25;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .darkroom-polaroid .gallery-card {
+      background: #F8FAFC !important;
+      padding: 12px 12px 34px 12px !important;
+      border-color: rgba(255, 255, 255, 0.9) !important;
+      box-shadow: 0 22px 45px -15px rgba(0, 0, 0, 0.65);
+    }
+    .darkroom-polaroid .gallery-card-title {
+      color: #0F172A !important;
+    }
+    .darkroom-polaroid .gallery-card-meta {
+      color: #64748B !important;
+    }
+
+    /* 胶片齿孔装饰条 */
+    .film-sprockets {
+      background-image: repeating-linear-gradient(
+        to right,
+        transparent 0px,
+        transparent 10px,
+        rgba(207, 232, 250, 0.14) 10px,
+        rgba(207, 232, 250, 0.14) 22px
+      );
+    }
+
+    /* 8. 3D 镭射全息小卡样式 */
+    .holo-perspective {
+      perspective: 1100px;
+    }
+    .holo-card {
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, box-shadow 0.3s ease;
+      position: relative;
+    }
+    .holo-card.is-flipping {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotateY(180deg) scale(0.95);
+    }
+    .holo-foil {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      mix-blend-mode: color-dodge;
+      transition: opacity 0.3s ease;
+      background: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(125, 211, 252, 0.55) 38%,
+        rgba(244, 114, 182, 0.45) 50%,
+        rgba(167, 243, 208, 0.55) 62%,
+        transparent 80%
+      );
+      background-size: 250% 250%;
+    }
+    .holo-card:hover .holo-foil {
+      opacity: 0.85;
+    }
+    .holo-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.55) 0%, transparent 60%);
+    }
+    .holo-card:hover .holo-glare {
+      opacity: 1;
+    }
+
+    /* 细滚动条美化 */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #DCEAF7;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #93C5FD;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38BDF8;
+    }
+  </style>
+</head>
+<body class="antialiased editorial-grid-bg text-[#1E293B] selection:bg-white selection:text-sky-700">
+
+  <!-- 全屏极微弱 SVG 胶片颗粒噪点 -->
+  <div class="film-grain-overlay" aria-hidden="true"></div>
+
+  <!-- 背景 Canvas：三层景深纯白飘雪与前景柔焦白雪光斑 -->
+  <canvas id="snow-bokeh-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-10"></canvas>
+
+  <!-- 顶部极细冰蓝阅读进度条 -->
+  <div class="fixed top-0 left-0 right-0 h-[2px] z-50 bg-white/40">
+    <div id="scroll-progress" class="h-full bg-gradient-to-r from-white via-sky-400 to-blue-600 w-0 transition-all duration-75"></div>
+  </div>
+
+  <!-- 吸顶磨砂玻璃导航栏 -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-white/70">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <!-- 左侧杂志刊头 -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <span class="font-display italic text-2xl font-semibold tracking-wide text-[#1E293B] group-hover:text-sky-600 transition-colors">
+          Winter.
+        </span>
+        <span class="hidden sm:inline-block h-3.5 w-[1px] bg-slate-400/50"></span>
+        <span class="hidden sm:inline-block font-mono text-[10px] tracking-[0.22em] text-slate-600 uppercase">
+          35MM FILM // 01.01
+        </span>
+      </a>
+
+      <!-- 中间章节锚点 -->
+      <nav class="hidden md:flex items-center gap-9 text-xs font-mono tracking-[0.16em] uppercase text-[#475569]">
+        <a href="#hero" class="hover:text-sky-600 transition-colors">01. 封面</a>
+        <a href="#era-archive" class="hover:text-sky-600 transition-colors">02. 编年史</a>
+        <a href="#darkroom-gallery" class="hover:text-sky-600 transition-colors">03. 暗房画廊</a>
+        <a href="#winter-studio" class="hover:text-sky-600 transition-colors">04. 纪念工坊</a>
+      </nav>
+
+      <!-- 右侧低调优雅的「换图」相机按钮 -->
+      <button
+        id="open-config-btn"
+        type="button"
+        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/75 backdrop-blur-md border border-white/90 text-xs font-sans text-[#1E293B] hover:text-sky-700 hover:bg-white transition-all shadow-xs cursor-pointer"
+        title="一键替换页面图片素材"
+      >
+        <svg class="w-3.5 h-3.5 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span>换图</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 1. 首屏 HERO：35mm 艺术杂志封面 + 叠层拍立得 + 冬日黑胶碟片 -->
+  <!-- ===================================================================== -->
+  <section id="hero" class="relative z-20 pt-10 pb-16 md:pt-16 md:pb-24 overflow-hidden">
+    <!-- 柔和冰雾光晕 -->
+    <div class="pointer-events-none absolute -top-24 -right-24 w-[520px] h-[520px] rounded-full ambient-glow-ice"></div>
+    <div class="pointer-events-none absolute bottom-0 -left-24 w-[420px] h-[420px] rounded-full ambient-glow-ice opacity-85"></div>
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <!-- 顶部杂志元数据细线栏 -->
+      <div class="flex items-center justify-between border-b border-white/70 pb-3 mb-10 md:mb-14 font-mono text-[10px] sm:text-[11px] tracking-[0.2em] text-slate-600 uppercase">
+        <span>ISSUE NO. 01 // KIM MIN-JEONG</span>
+        <span class="hidden sm:inline">ISO 400 · f/1.4 · 35MM EDITION</span>
+        <span>WINTER ARCHIVE ★</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <!-- 左侧：杂志封面超大排印与诗意副标 -->
+        <div class="lg:col-span-6 space-y-7 relative">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full bg-white/75 backdrop-blur-md border border-white/90 text-sky-700 font-mono text-[11px] tracking-[0.18em] shadow-xs">
+            <span class="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse"></span>
+            <span>AESPA · MAIN VOCALIST · 2001.01.01</span>
+          </div>
+
+          <div class="relative">
+            <h1 class="font-display italic font-semibold text-6xl sm:text-7xl xl:text-[5.5rem] leading-[0.95] tracking-tight text-[#1E293B]">
+              Winter
+            </h1>
+            <div class="flex items-baseline gap-4 mt-2">
+              <span class="font-serif text-2xl sm:text-3xl font-medium tracking-[0.22em] text-[#1E293B]">
+                金冬天
+              </span>
+              <span class="font-display italic text-xl sm:text-2xl text-sky-700">
+                Kim Min-jeong
+              </span>
+            </div>
+          </div>
+
+          <p class="font-serif text-base sm:text-lg text-[#475569] leading-[1.9] max-w-lg">
+            清透如初雪降临的瞬间，炽热如星河爆发的清亮高音。<br />
+            用 35mm 胶片的细腻颗粒，定格属于冬日少女的光影、舞台与心动瞬间。
+          </p>
+
+          <!-- 交互式：冬日氛围黑胶碟片卡片 -->
+          <div class="pt-2">
+            <div class="inline-flex items-center gap-4 sm:gap-5 p-3.5 sm:p-4 rounded-2xl frosted-glass max-w-md w-full">
+              <!-- 可点击的黑胶唱片 -->
+              <button
+                id="vinyl-toggle-btn"
+                type="button"
+                class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full vinyl-grooves vinyl-spinning shrink-0 shadow-md flex items-center justify-center group cursor-pointer focus:outline-none"
+                title="点击暂停/旋转黑胶"
+              >
+                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-tr from-sky-200 via-white to-sky-300 border-2 border-white flex items-center justify-center shadow-inner">
+                  <div class="w-1.5 h-1.5 rounded-full bg-[#1E293B]"></div>
+                </div>
+                <span class="sr-only">切换黑胶旋转</span>
+              </button>
+
+              <!-- 唱片氛围信息 -->
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-[10px] tracking-[0.18em] text-sky-700 uppercase flex items-center gap-1.5">
+                    <span id="vinyl-status-dot" class="w-1.5 h-1.5 rounded-full bg-sky-500 animate-ping"></span>
+                    <span id="vinyl-status-text">SPINNING // MOOD BGM</span>
+                  </span>
+                  <button
+                    id="vinyl-next-btn"
+                    type="button"
+                    class="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-white/80 hover:bg-white text-[#475569] hover:text-sky-700 border border-white transition-colors cursor-pointer"
+                  >
+                    切歌 ↻
+                  </button>
+                </div>
+                <div id="vinyl-track-title" class="font-display italic font-semibold text-lg sm:text-xl text-[#1E293B] truncate mt-0.5">
+                  Spark (Winter Solo)
+                </div>
+                <div id="vinyl-track-mood" class="font-sans text-xs text-[#475569] truncate">
+                  2024 · 清澈星河抒情氛围 · 03:28
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧：随鼠标微微倾斜的叠层胶片/拍立得视觉主图组 -->
+        <div class="lg:col-span-6 flex justify-center lg:justify-end">
+          <div id="hero-photo-stage" class="relative w-full max-w-[460px] h-[440px] sm:h-[520px] select-none">
+            <!-- 后层副图（左上微倾） -->
+            <div
+              data-depth="0.4"
+              class="hero-parallax-layer absolute top-4 left-0 sm:-left-6 w-[56%] aspect-[3/4] rounded-xl bg-white p-2.5 pb-8 shadow-xl shadow-slate-300/40 border border-slate-200/80 -rotate-6 transition-transform duration-300 ease-out"
+            >
+              <div class="w-full h-full rounded-lg overflow-hidden bg-ice-50">
+                <img id="hero-img-sub1" src="" alt="Winter Film Frame 02" class="w-full h-full object-cover" />
+              </div>
+              <div class="mt-2 flex items-center justify-between font-mono text-[9px] text-silver">
+                <span>FRAME 02</span>
+                <span>SNOW // 01</span>
+              </div>
+            </div>
+
+            <!-- 后层副图（右下微倾） -->
+            <div
+              data-depth="0.6"
+              class="hero-parallax-layer absolute bottom-2 right-0 sm:-right-4 w-[48%] aspect-square rounded-xl bg-white p-2 pb-7 shadow-xl shadow-slate-300/40 border border-slate-200/80 rotate-6 transition-transform duration-300 ease-out z-10"
+            >
+              <div class="w-full h-full rounded-lg overflow-hidden bg-ice-50">
+                <img id="hero-img-sub2" src="" alt="Winter Film Frame 03" class="w-full h-full object-cover" />
+              </div>
+              <div class="mt-2 font-mono text-[9px] text-silver text-right">
+                ISO 400 · 35MM
+              </div>
+            </div>
+
+            <!-- 前景主封面图（居中偏右，杂志感最强） -->
+            <div
+              data-depth="1"
+              class="hero-parallax-layer absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[68%] aspect-[3/4] rounded-2xl bg-white p-3 pb-10 shadow-2xl shadow-slate-400/35 border border-white z-20 transition-transform duration-300 ease-out"
+            >
+              <div class="relative w-full h-full rounded-xl overflow-hidden bg-ice-50 group">
+                <img id="hero-img-main" src="" alt="Winter Cover Portrait" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <div class="absolute inset-0 bg-gradient-to-t from-midnight-900/50 via-transparent to-transparent"></div>
+                <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+                  <div class="font-mono text-[9px] tracking-[0.22em] text-ice-200 uppercase">COVER STORY</div>
+                  <div class="font-display italic text-xl leading-tight">Crystal Snowfall</div>
+                </div>
+              </div>
+              <div class="mt-2.5 px-1 flex items-center justify-between font-mono text-[10px] text-ink-400">
+                <span>FRAME 01 // COVER</span>
+                <span class="text-ice-600">★ 01.01</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 极细滚动字幕条 Marquee -->
+  <div class="relative z-20 border-y border-white/75 bg-white/55 backdrop-blur-md py-2.5 overflow-hidden">
+    <div class="marquee-track font-mono text-[11px] tracking-[0.25em] text-ink-600 uppercase">
+      <span class="mx-6">✦ KIM MIN-JEONG · 2001.01.01 · WINTER ARCHIVE · 35MM EDITION · AESPA ✦</span>
+      <span class="mx-6">✦ KIM MIN-JEONG · 2001.01.01 · WINTER ARCHIVE · 35MM EDITION · AESPA ✦</span>
+      <span class="mx-6">✦ KIM MIN-JEONG · 2001.01.01 · WINTER ARCHIVE · 35MM EDITION · AESPA ✦</span>
+      <span class="mx-6">✦ KIM MIN-JEONG · 2001.01.01 · WINTER ARCHIVE · 35MM EDITION · AESPA ✦</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. 模块 A：时代编年史 / ERA ARCHIVE（亮色杂志编辑风） -->
+  <!-- ===================================================================== -->
+  <section id="era-archive" class="relative z-20 py-20 md:py-28 px-5 sm:px-8 max-w-7xl mx-auto">
+    <div class="focus-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
+      <div>
+        <div class="font-mono text-[11px] tracking-[0.24em] text-sky-700 uppercase mb-3">
+          CHAPTER 02 // ERA ARCHIVE
+        </div>
+        <h2 class="font-display italic text-4xl sm:text-5xl font-semibold text-[#1E293B]">
+          Era Archive <span class="font-serif not-italic text-2xl sm:text-3xl font-normal text-[#475569] ml-2">时代编年史</span>
+        </h2>
+        <p class="font-sans text-sm sm:text-base text-[#475569] mt-3 max-w-xl leading-relaxed">
+          从赛博旷野到极简先锋，以唱片封套与胶片档案的形式，重温每一次惊艳的舞台概念与声乐高光。
+        </p>
+      </div>
+
+      <!-- 时代筛选标签 -->
+      <div id="era-filter-bar" class="flex flex-wrap gap-2">
+        <!-- JS 动态生成 -->
+      </div>
+    </div>
+
+    <!-- 杂志分栏卡片网格 -->
+    <div id="era-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      <!-- JS 动态生成 -->
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. 模块 D：冬夜胶片暗房 / 35MM GALLERY（深邃午夜蓝暗色高对比区块） -->
+  <!-- ===================================================================== -->
+  <section id="darkroom-gallery" class="relative z-20 bg-midnight-900 text-snow py-24 md:py-32 overflow-hidden">
+    <!-- 暗房顶部与底部极细胶片齿孔装饰 -->
+    <div class="absolute top-3 left-0 right-0 h-3 film-sprockets opacity-80 pointer-events-none"></div>
+    <div class="absolute bottom-3 left-0 right-0 h-3 film-sprockets opacity-80 pointer-events-none"></div>
+    <!-- 暗房冰蓝微光 -->
+    <div class="pointer-events-none absolute top-1/4 -left-32 w-[500px] h-[500px] rounded-full ambient-glow-night"></div>
+    <div class="pointer-events-none absolute bottom-10 -right-32 w-[540px] h-[540px] rounded-full ambient-glow-night"></div>
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 relative">
+      <div class="focus-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
+        <div>
+          <div class="font-mono text-[11px] tracking-[0.24em] text-ice-300 uppercase mb-3">
+            CHAPTER 03 // 35MM DARKROOM GALLERY
+          </div>
+          <h2 class="font-display italic text-4xl sm:text-5xl font-semibold text-white">
+            Midnight Darkroom <span class="font-serif not-italic text-2xl sm:text-3xl font-normal text-ice-200/80 ml-2">冬夜胶片暗房</span>
+          </h2>
+          <p class="font-sans text-sm sm:text-base text-slate-400 mt-3 max-w-xl leading-relaxed">
+            在静谧的冬夜暗房显影每一帧画面。切换胶片滤镜或复古拍立得相框，点击照片进入全屏灯箱细赏。
+          </p>
+        </div>
+
+        <!-- 4 种暗房滤镜切换器 -->
+        <div class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-midnight-800/90 border border-slate-700/70 self-start">
+          <button type="button" data-filter="natural" class="darkroom-filter-btn px-3.5 py-2 rounded-xl text-xs font-sans bg-ice-300 text-midnight-900 font-medium transition-all cursor-pointer">
+            雪日原片
+          </button>
+          <button type="button" data-filter="fuji" class="darkroom-filter-btn px-3.5 py-2 rounded-xl text-xs font-sans text-slate-300 hover:text-white transition-all cursor-pointer">
+            富士冷调
+          </button>
+          <button type="button" data-filter="grain" class="darkroom-filter-btn px-3.5 py-2 rounded-xl text-xs font-sans text-slate-300 hover:text-white transition-all cursor-pointer">
+            胶片颗粒
+          </button>
+          <button type="button" data-filter="polaroid" class="darkroom-filter-btn px-3.5 py-2 rounded-xl text-xs font-sans text-slate-300 hover:text-white transition-all cursor-pointer">
+            复古拍立得
+          </button>
+        </div>
+      </div>
+
+      <!-- 错落有致的杂志画廊网格 -->
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 darkroom-natural">
+        <!-- JS 动态渲染 6 张胶片 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. 模块 C：冬日纪念工坊 / PHOTOCARD & TICKET STUDIO（双栏互动核心） -->
+  <!-- ===================================================================== -->
+  <section id="winter-studio" class="relative z-20 py-24 md:py-32 px-5 sm:px-8 max-w-7xl mx-auto">
+    <div class="pointer-events-none absolute top-16 right-0 w-[460px] h-[460px] rounded-full ambient-glow-ice opacity-90"></div>
+
+    <div class="focus-reveal mb-14">
+      <div class="font-mono text-[11px] tracking-[0.24em] text-sky-700 uppercase mb-3">
+        CHAPTER 04 // PHOTOCARD &amp; TICKET STUDIO
+      </div>
+      <h2 class="font-display italic text-4xl sm:text-5xl font-semibold text-[#1E293B]">
+        Winter Studio <span class="font-serif not-italic text-2xl sm:text-3xl font-normal text-[#475569] ml-2">冬日纪念工坊</span>
+      </h2>
+      <p class="font-sans text-sm sm:text-base text-[#475569] mt-3 max-w-2xl leading-relaxed">
+        在左侧抽取一张带有全息镭射反光的冬日限定小卡，或在右侧定制并保存你的专属 35mm 电子纪念票根。
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+      <!-- 左侧：镭射小卡抽卡机 (5 columns) -->
+      <div class="focus-reveal lg:col-span-5 frosted-glass rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <div class="font-mono text-[10px] tracking-[0.2em] text-sky-700 uppercase">HOLOGRAPHIC GACHA</div>
+              <h3 class="font-serif text-xl font-semibold text-[#1E293B] mt-0.5">镭射限定小卡抽卡机</h3>
+            </div>
+            <span id="gacha-rarity-badge" class="px-2.5 py-1 rounded-full bg-white/80 border border-white font-mono text-[10px] text-sky-700">
+              SSR · 01/06
+            </span>
+          </div>
+
+          <!-- 3D 镭射小卡容器 -->
+          <div class="holo-perspective flex justify-center py-3">
+            <div
+              id="holo-card"
+              class="holo-card w-[260px] sm:w-[280px] aspect-[5/7.6] rounded-[22px] p-3.5 shadow-2xl shadow-slate-400/40 border border-white/80 cursor-pointer select-none overflow-hidden"
+              style="background: linear-gradient(145deg, #E0F2FE 0%, #F8FAFC 50%, #CFE8FA 100%);"
+            >
+              <!-- 镭射全息层与高光层 -->
+              <div id="holo-foil" class="holo-foil"></div>
+              <div id="holo-glare" class="holo-glare"></div>
+
+              <!-- 小卡内部内容 -->
+              <div class="relative z-10 h-full flex flex-col justify-between rounded-[14px] border border-white/70 bg-white/40 backdrop-blur-xs p-3.5">
+                <div class="flex items-center justify-between font-mono text-[9px] tracking-[0.18em] text-ink-600">
+                  <span id="gacha-serial">NO. 0101-A01</span>
+                  <span>WINTER ★</span>
+                </div>
+
+                <!-- 小卡配图 -->
+                <div class="relative my-2.5 flex-1 rounded-xl overflow-hidden bg-ice-50 shadow-inner">
+                  <img id="gacha-card-img" src="" alt="Winter Photocard" class="w-full h-full object-cover" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-midnight-900/40 via-transparent to-transparent"></div>
+                  <div id="gacha-era-tag" class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-white/85 backdrop-blur-xs font-mono text-[9px] text-ink-900">
+                    SNOWFALL ED.
+                  </div>
+                </div>
+
+                <!-- 浪漫语录 -->
+                <div class="text-center pt-1">
+                  <p id="gacha-quote" class="font-serif text-xs sm:text-[13px] text-ink-900 leading-relaxed font-medium">
+                    “ 在下雪的日子里，愿你也被温柔的星光照亮。”
+                  </p>
+                  <div class="font-display italic text-[11px] text-ice-600 mt-1">
+                    — Kim Min-jeong
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="text-center font-mono text-[10px] text-silver mt-2">
+            移动鼠标感受 3D 倾斜与全息镭射反光
+          </p>
+        </div>
+
+        <button
+          id="draw-photocard-btn"
+          type="button"
+          class="mt-6 w-full py-3.5 rounded-2xl bg-midnight-900 text-white text-sm font-sans font-medium hover:bg-ice-600 transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span>✦</span>
+          <span>抽取冬日限定小卡</span>
+        </button>
+      </div>
+
+      <!-- 右侧：专属电子应援票根生成器 (7 columns) -->
+      <div class="focus-reveal lg:col-span-7 frosted-glass rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <div class="font-mono text-[10px] tracking-[0.2em] text-sky-700 uppercase">COMMEMORATIVE E-TICKET</div>
+              <h3 class="font-serif text-xl font-semibold text-[#1E293B] mt-0.5">专属电子应援票根生成器</h3>
+            </div>
+            <span class="font-mono text-[10px] text-slate-500">1200 × 560 PX</span>
+          </div>
+
+          <!-- 实时 Canvas 预览 -->
+          <div class="rounded-2xl bg-white/50 p-3 sm:p-4 border border-dashed border-white mb-6">
+            <canvas id="ticket-canvas" class="w-full h-auto rounded-xl shadow-md bg-white"></canvas>
+          </div>
+
+          <!-- 票根定制表单 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="fan-nickname" class="block font-mono text-[10px] tracking-[0.16em] text-ink-600 uppercase mb-1.5">
+                粉丝昵称 / FAN NAME
+              </label>
+              <input
+                id="fan-nickname"
+                type="text"
+                maxlength="18"
+                value="冬日来信"
+                placeholder="输入你的昵称（支持中英文）..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-snow border border-slate-200 text-sm text-ink-900 focus:outline-none focus:border-ice-400 focus:bg-white transition-all"
+              />
+            </div>
+
+            <div>
+              <label for="fan-quote-select" class="block font-mono text-[10px] tracking-[0.16em] text-ink-600 uppercase mb-1.5">
+                应援寄语 / MESSAGE
+              </label>
+              <select
+                id="fan-quote-select"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-snow border border-slate-200 text-sm text-ink-900 focus:outline-none focus:border-ice-400 focus:bg-white transition-all"
+              >
+                <option value="愿我们在每一个闪耀的舞台再次相遇 ★">愿我们在每一个闪耀的舞台再次相遇 ★</option>
+                <option value="像初雪一样清透，像星辰一样永远闪耀">像初雪一样清透，像星辰一样永远闪耀</option>
+                <option value="Winter is always the warmest season.">Winter is always the warmest season.</option>
+                <option value="从旷野到星海，永远为你应援 01.01">从旷野到星海，永远为你应援 01.01</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 4 种主题配色选择 -->
+          <div class="mt-4">
+            <label class="block font-mono text-[10px] tracking-[0.16em] text-ink-600 uppercase mb-2">
+              票面主题配色 / THEME
+            </label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <button type="button" data-theme="ice" class="ticket-theme-btn px-3 py-2 rounded-xl border-2 border-ice-400 bg-ice-50 text-left transition-all cursor-pointer">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-gradient-to-tr from-sky-300 to-blue-500"></span>
+                  <span class="text-xs font-medium text-ink-900">初雪冰蓝</span>
+                </div>
+              </button>
+              <button type="button" data-theme="silver" class="ticket-theme-btn px-3 py-2 rounded-xl border border-slate-200 bg-white hover:border-slate-300 text-left transition-all cursor-pointer">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-gradient-to-tr from-slate-300 to-slate-500"></span>
+                  <span class="text-xs font-medium text-ink-900">旷野冷银</span>
+                </div>
+              </button>
+              <button type="button" data-theme="aurora" class="ticket-theme-btn px-3 py-2 rounded-xl border border-slate-200 bg-white hover:border-slate-300 text-left transition-all cursor-pointer">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-gradient-to-tr from-indigo-900 to-sky-400"></span>
+                  <span class="text-xs font-medium text-ink-900">午夜极光</span>
+                </div>
+              </button>
+              <button type="button" data-theme="rose" class="ticket-theme-btn px-3 py-2 rounded-xl border border-slate-200 bg-white hover:border-slate-300 text-left transition-all cursor-pointer">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-gradient-to-tr from-rose-200 to-rose-400"></span>
+                  <span class="text-xs font-medium text-ink-900">玫瑰冬日</span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button
+          id="download-ticket-btn"
+          type="button"
+          class="mt-6 w-full py-3.5 rounded-2xl bg-gradient-to-r from-midnight-900 via-midnight-800 to-ice-600 text-white text-sm font-sans font-medium hover:opacity-95 transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>保存高清 PNG 票根</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. 极简冬日落款页脚 -->
+  <!-- ===================================================================== -->
+  <footer class="relative z-20 border-t border-white/75 bg-white/55 backdrop-blur-md py-12 px-5 sm:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="font-display italic text-2xl text-[#1E293B]">
+        Winter.
+      </div>
+      <div class="font-mono text-[11px] tracking-[0.26em] text-slate-500 uppercase text-center">
+        WINTER ARCHIVE · MADE FOR MYs · 01.01
+      </div>
+      <a href="#hero" class="font-mono text-[11px] tracking-[0.18em] text-[#475569] hover:text-sky-700 transition-colors uppercase">
+        BACK TO TOP ↑
+      </a>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 弹窗 1：舞台档案详情弹窗 (Era Detail Modal) -->
+  <!-- ===================================================================== -->
+  <div id="stage-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-midnight-900/65 backdrop-blur-md">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200/80">
+      <div class="relative h-64 sm:h-72 bg-ice-50">
+        <img id="modal-stage-img" src="" alt="" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-midnight-900/70 via-transparent to-transparent"></div>
+        <button type="button" onclick="closeStageModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/90 text-ink-900 flex items-center justify-center shadow-md hover:bg-white cursor-pointer">
+          ✕
+        </button>
+        <div class="absolute bottom-5 left-6 right-6 text-white">
+          <div id="modal-stage-year" class="font-mono text-[11px] tracking-[0.2em] text-ice-200 uppercase"></div>
+          <h3 id="modal-stage-title" class="font-display italic text-3xl sm:text-4xl font-semibold mt-1"></h3>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-5">
+        <p id="modal-stage-desc" class="font-sans text-sm sm:text-base text-ink-600 leading-relaxed"></p>
+
+        <div class="p-4 rounded-2xl bg-ice-50/70 border border-ice-200/70">
+          <div class="font-mono text-[10px] tracking-[0.18em] text-ice-600 uppercase mb-1.5">
+            VOCAL &amp; STAGE HIGHLIGHT // 声乐与舞台亮点
+          </div>
+          <p id="modal-stage-highlight" class="font-serif text-sm text-ink-900 leading-relaxed"></p>
+        </div>
+
+        <div id="modal-stage-tags" class="flex flex-wrap gap-2 pt-1">
+          <!-- 经典造型标签 -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 弹窗 2：全屏暗房灯箱 (Darkroom Lightbox) -->
+  <!-- ===================================================================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden flex-col items-center justify-center p-4 sm:p-8 bg-midnight-900/95 backdrop-blur-lg text-white">
+    <div class="w-full max-w-5xl flex items-center justify-between mb-4">
+      <div id="lightbox-counter" class="font-mono text-xs tracking-[0.2em] text-ice-200">FRAME 01 / 06</div>
+      <button type="button" onclick="closeLightbox()" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-mono tracking-wider cursor-pointer">
+        ESC 关闭 ✕
+      </button>
+    </div>
+
+    <div class="relative w-full max-w-4xl flex items-center justify-center">
+      <button type="button" onclick="navigateLightbox(-1)" class="absolute left-2 sm:-left-12 z-10 w-10 h-10 rounded-full bg-white/10 hover:bg-white/25 flex items-center justify-center text-xl cursor-pointer transition-colors">
+        ‹
+      </button>
+      <img id="lightbox-img" src="" alt="" class="max-h-[72vh] w-auto rounded-xl shadow-2xl object-contain border border-white/10" />
+      <button type="button" onclick="navigateLightbox(1)" class="absolute right-2 sm:-right-12 z-10 w-10 h-10 rounded-full bg-white/10 hover:bg-white/25 flex items-center justify-center text-xl cursor-pointer transition-colors">
+        ›
+      </button>
+    </div>
+
+    <div class="mt-5 text-center max-w-xl">
+      <div id="lightbox-title" class="font-serif text-lg font-medium text-white"></div>
+      <div id="lightbox-meta" class="font-mono text-[11px] tracking-[0.18em] text-ice-300 mt-1"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 抽屉 3：一键换图素材替换抽屉 (Asset Manager Drawer) -->
+  <!-- ===================================================================== -->
+  <div id="config-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeConfigDrawer()" class="absolute inset-0 bg-midnight-900/45 backdrop-blur-xs"></div>
+    <div class="absolute top-0 right-0 bottom-0 w-full max-w-md bg-white shadow-2xl border-l border-slate-200 flex flex-col">
+      <div class="p-6 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <div class="font-mono text-[10px] tracking-[0.2em] text-ice-600 uppercase">ASSET MANAGER</div>
+          <h3 class="font-serif text-lg font-semibold text-ink-900 mt-0.5">素材替换抽屉</h3>
+        </div>
+        <button type="button" onclick="closeConfigDrawer()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-ink-900 flex items-center justify-center cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-6 space-y-6 text-sm">
+        <p class="text-xs text-ink-600 leading-relaxed bg-ice-50/80 border border-ice-200/80 rounded-xl p-3.5">
+          粘贴你收集的金冬天高清图片链接（或本地相对路径如 <code class="font-mono bg-white px-1 rounded">./img/winter1.jpg</code>），点击「应用更新」即可实时替换画面。
+        </p>
+
+        <!-- Hero 主图组 -->
+        <div class="space-y-2.5">
+          <div class="font-mono text-[11px] tracking-wider text-ink-900 font-bold uppercase">01. 首屏封面主图组</div>
+          <input id="cfg-hero-main" type="text" placeholder="主封面图 URL..." class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-mono focus:outline-none focus:border-ice-400" />
+          <input id="cfg-hero-sub1" type="text" placeholder="副图 01 (左上拍立得) URL..." class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-mono focus:outline-none focus:border-ice-400" />
+          <input id="cfg-hero-sub2" type="text" placeholder="副图 02 (右下拍立得) URL..." class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-mono focus:outline-none focus:border-ice-400" />
+        </div>
+
+        <!-- 时代编年史配图 -->
+        <div class="space-y-2.5">
+          <div class="font-mono text-[11px] tracking-wider text-ink-900 font-bold uppercase">02. 时代编年史配图</div>
+          <div id="cfg-eras-inputs" class="space-y-2"></div>
+        </div>
+
+        <!-- 暗房画廊配图 -->
+        <div class="space-y-2.5">
+          <div class="font-mono text-[11px] tracking-wider text-ink-900 font-bold uppercase">03. 冬夜暗房画廊配图</div>
+          <div id="cfg-gallery-inputs" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+        <button type="button" onclick="resetImagesToDefault()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs text-ink-600 hover:text-ink-900 cursor-pointer">
+          重置默认
+        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="exportImageConfig()" class="px-3 py-2 rounded-xl border border-ice-300 bg-ice-50 text-xs text-ice-600 hover:bg-ice-100 cursor-pointer">
+            导出 JSON
+          </button>
+          <button type="button" onclick="applyCustomImages()" class="px-4 py-2 rounded-xl bg-midnight-900 text-white text-xs hover:bg-ice-600 cursor-pointer">
+            应用更新
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 轻提示 Toast -->
+  <div id="toast-msg" class="fixed bottom-6 right-6 z-50 translate-y-16 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="px-4 py-2.5 rounded-full bg-midnight-900 text-white text-xs font-sans shadow-xl border border-white/10 flex items-center gap-2">
+      <span class="w-1.5 h-1.5 rounded-full bg-ice-300"></span>
+      <span id="toast-text">已更新</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 核心脚本 -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. 集中式高清占位图配置 (IMAGE_CONFIG)
+     * 风格统一的清冷冬日 / 雪景 / 银蓝光影 / 35mm 胶片氛围图
+     * =========================================================================
+     */
+    const DEFAULT_IMAGE_CONFIG = {
+      hero: {
+        main: 'https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=900&q=85',
+        sub1: 'https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?auto=format&fit=crop&w=700&q=80',
+        sub2: 'https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?auto=format&fit=crop&w=700&q=80'
+      },
+      eras: {
+        savage: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80',
+        spicy: 'https://images.unsplash.com/photo-1491002052546-bf38f186af56?auto=format&fit=crop&w=900&q=80',
+        drama: 'https://images.unsplash.com/photo-1516912481808-3406841bd33c?auto=format&fit=crop&w=900&q=80',
+        supernova: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80',
+        whiplash: 'https://images.unsplash.com/photo-1457269449834-928af64c684d?auto=format&fit=crop&w=900&q=80'
+      },
+      gallery: [
+        'https://images.unsplash.com/photo-1478265409131-1f65c88f965c?auto=format&fit=crop&w=900&q=85',
+        'https://images.unsplash.com/photo-1548777123-e216912df7d8?auto=format&fit=crop&w=900&q=85',
+        'https://images.unsplash.com/photo-1516466723877-e4ec1d736c8a?auto=format&fit=crop&w=900&q=85',
+        'https://images.unsplash.com/photo-1483664852095-d6cc6870702d?auto=format&fit=crop&w=900&q=85',
+        'https://images.unsplash.com/photo-1455156218388-5e61b526818b?auto=format&fit=crop&w=900&q=85',
+        'https://images.unsplash.com/photo-1511131341194-24e2eeeebb09?auto=format&fit=crop&w=900&q=85'
+      ]
+    };
+
+    // 兜底优雅降级 SVG（防止离线或链接失效时裂图）
+    const FALLBACK_SVG = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E0F2FE"/><stop offset="100%" stop-color="#CFE8FA"/></linearGradient></defs><rect width="800" height="1000" fill="url(#g)"/><text x="400" y="500" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="42" fill="#0F172A">Winter Archive</text></svg>`
+    )}`;
+
+    let IMAGE_CONFIG = loadImageConfig();
+
+    function loadImageConfig() {
+      try {
+        const saved = localStorage.getItem('winter_35mm_images_v2');
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_IMAGE_CONFIG));
+    }
+
+    /**
+     * =========================================================================
+     * 2. 内容档案数据（黑胶曲目、时代编年史、暗房画廊、镭射小卡池）
+     * =========================================================================
+     */
+    const VINYL_TRACKS = [
+      { title: 'Spark (Winter Solo)', mood: '2024 · 清澈星河抒情氛围 · 03:28' },
+      { title: 'Supernova', mood: '2024 · 末世星尘与灵动咬字 · 02:58' },
+      { title: 'Drama', mood: '2023 · 炽烈红发与戏剧张力 · 03:34' },
+      { title: 'Whiplash', mood: '2024 · 极简先锋冷冽节拍 · 03:03' },
+      { title: 'Spicy', mood: '2023 · 炽热夏日金发少女 · 03:17' }
+    ];
+
+    const ERA_DATA = [
+      {
+        id: 'savage',
+        filterKey: 'Savage (2021)',
+        frame: 'FRAME 01',
+        year: '2021.10',
+        title: 'Savage',
+        subtitle: '赛博利刃与清冷短发',
+        tone: 'CYBER ICE',
+        summary: '标志性一刀切黑短发造型惊艳出圈，副歌与桥梁段极具穿透力的金属质感高音，定义四代清冷美学的起点。',
+        highlight: 'Bridge 段落层层递进的清亮高音与极具力道的精准卡点，展现令人过目难忘的冷冽气场。',
+        tags: ['一刀切黑短发', '金属感高音', '旷野赛博']
+      },
+      {
+        id: 'spicy',
+        filterKey: 'Spicy (2023)',
+        frame: 'FRAME 02',
+        year: '2023.05',
+        title: 'Spicy',
+        subtitle: '明媚金发与自由浪潮',
+        tone: 'SOLAR BLONDE',
+        summary: '告别暗黑赛博，换上耀眼金发与美式校园甜辣风格，轻盈灵动的舞台表情管理释放截然不同的反差魅力。',
+        highlight: '副歌极具感染力的清爽声线与灵动挑眉瞬间，成为初夏舞台最耀眼的记忆点。',
+        tags: ['漫画金发', '甜辣校园风', '清爽声线']
+      },
+      {
+        id: 'drama',
+        filterKey: 'Drama (2023)',
+        frame: 'FRAME 03',
+        year: '2023.11',
+        title: 'Drama',
+        subtitle: '红发张力与戏剧美学',
+        tone: 'CRIMSON NOIR',
+        summary: '极具视觉冲击力的红发造型与电影感眼神掌控，在强节奏力量感编舞中保持令人惊叹的声乐稳定度。',
+        highlight: '年末舞台独舞 Intro 与高难度转音处理，将戏剧张力与舞台统治力推向新高度。',
+        tags: ['炽烈红发', '电影感眼神', '力量感舞台']
+      },
+      {
+        id: 'supernova',
+        filterKey: 'Supernova / Armageddon (2024)',
+        frame: 'FRAME 04',
+        year: '2024.05',
+        title: 'Supernova & Armageddon',
+        subtitle: '末世星尘与精灵金发',
+        tone: 'STARLIGHT',
+        summary: '超现实星际概念与精灵感金发完美契合，在俏皮灵动与厚重末世感之间自由切换的巅峰美学时期。',
+        highlight: '《Supernova》清脆独特的咬字节奏与《Armageddon》极具史诗感的副歌和声。',
+        tags: ['精灵金发', '星际美学', '年度大赏']
+      },
+      {
+        id: 'whiplash',
+        filterKey: 'Whiplash (2024-2025)',
+        frame: 'FRAME 05',
+        year: '2024.10',
+        title: 'Whiplash & Spark',
+        subtitle: '极简先锋与星河独白',
+        tone: 'METALLIC SILVER',
+        summary: '冷冽银灰与极简剪裁的先锋时尚，搭配个人 Solo 曲《Spark》细腻温柔的星河氛围，刚柔并济。',
+        highlight: '个人舞台《Spark》如雪夜星辰般澄澈的嗓音，温柔而坚定地照亮整座场馆。',
+        tags: ['极简先锋', 'Solo Spark', '冷冽银灰']
+      }
+    ];
+
+    const GALLERY_META = [
+      { title: 'Snowfall Silence // 初雪静谧', meta: 'FRAME 01 · 35MM · f/1.4 · 1/250s' },
+      { title: 'Frost Light // 冰雾晨光', meta: 'FRAME 02 · ISO 400 · f/2.0 · 1/500s' },
+      { title: 'Midnight Starlight // 冬夜星芒', meta: 'FRAME 03 · 50MM · f/1.2 · 1/125s' },
+      { title: 'Crystal Resonance // 澄澈回响', meta: 'FRAME 04 · ISO 200 · f/1.8 · 1/320s' },
+      { title: 'Silver Horizon // 银色地平线', meta: 'FRAME 05 · 35MM · f/2.8 · 1/400s' },
+      { title: 'Winter Epilogue // 冬日终章', meta: 'FRAME 06 · ISO 800 · f/1.4 · 1/160s' }
+    ];
+
+    const PHOTOCARD_POOL = [
+      {
+        serial: 'NO. 0101-S01',
+        rarity: 'SSR · 01/06',
+        eraTag: 'SNOWFALL ED.',
+        quote: '“ 在下雪的日子里，愿你也被温柔的星光照亮。”',
+        bg: 'linear-gradient(145deg, #E0F2FE 0%, #F8FAFC 50%, #CFE8FA 100%)'
+      },
+      {
+        serial: 'NO. 0101-S02',
+        rarity: 'SSR · 02/06',
+        eraTag: 'SPARK SOLO',
+        quote: '“ 即使在最安静的冬夜，小小的火花也能点亮整片宇宙。”',
+        bg: 'linear-gradient(145deg, #DBEAFE 0%, #F0F9FF 50%, #BAE6FD 100%)'
+      },
+      {
+        serial: 'NO. 0101-S03',
+        rarity: 'SP · 03/06',
+        eraTag: 'SUPERNOVA',
+        quote: '“ 我们相遇的每一秒，都是不可复制的奇迹瞬间。”',
+        bg: 'linear-gradient(145deg, #E2E8F0 0%, #F8FAFC 50%, #CBD5E1 100%)'
+      },
+      {
+        serial: 'NO. 0101-S04',
+        rarity: 'SSR · 04/06',
+        eraTag: 'DRAMA NOIR',
+        quote: '“ 不必害怕寒冷，因为冬天总是伴随着最清澈的星空。”',
+        bg: 'linear-gradient(145deg, #FCE7F3 0%, #F8FAFC 50%, #E0F2FE 100%)'
+      },
+      {
+        serial: 'NO. 0101-S05',
+        rarity: 'UR · 05/06',
+        eraTag: 'WHIPLASH',
+        quote: '“ 保持属于自己的节奏，在舞台中央闪闪发光吧。”',
+        bg: 'linear-gradient(145deg, #F1F5F9 0%, #E0F2FE 50%, #94A3B8 100%)'
+      },
+      {
+        serial: 'NO. 0101-S06',
+        rarity: 'UR · 06/06',
+        eraTag: '01.01 BIRTHDAY',
+        quote: '“ 新年的第一天，把所有的温柔与好运都送给你。”',
+        bg: 'linear-gradient(145deg, #CFFAFE 0%, #F8FAFC 50%, #BAE6FD 100%)'
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 3. 背景 Canvas：三层景深纯白飘雪（远景细雪 / 中景飘雪 / 近景失焦大雪片）+ 鼠标微风视差
+     * =========================================================================
+     */
+    (function initSnowBokeh() {
+      const canvas = document.getElementById('snow-bokeh-canvas');
+      const ctx = canvas.getContext('2d');
+      let w, h;
+      let mouseX = 0, mouseY = 0;
+      let targetX = 0, targetY = 0;
+      let time = 0;
+
+      const particles = [];
+      const FAR_COUNT = 45;
+      const MID_COUNT = 38;
+      const NEAR_COUNT = 12;
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+
+      function createParticles() {
+        particles.length = 0;
+        // 1. 远景层：细小 (1-2px)、低透明 (0.35-0.5)、缓慢飘落
+        for (let i = 0; i < FAR_COUNT; i++) {
+          particles.push({
+            layer: 'far',
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 1.0 + 1.0,
+            vy: Math.random() * 0.35 + 0.2,
+            vx: (Math.random() - 0.5) * 0.18,
+            alpha: Math.random() * 0.15 + 0.35,
+            depth: 0.25,
+            phase: Math.random() * Math.PI * 2,
+            sway: Math.random() * 0.25 + 0.1
+          });
+        }
+        // 2. 中景层：清晰 (2-3.5px)、中高透明 (0.6-0.85)、柔和正弦摇曳
+        for (let i = 0; i < MID_COUNT; i++) {
+          particles.push({
+            layer: 'mid',
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 1.5 + 2.0,
+            vy: Math.random() * 0.55 + 0.45,
+            vx: (Math.random() - 0.5) * 0.25,
+            alpha: Math.random() * 0.25 + 0.6,
+            depth: 0.65,
+            phase: Math.random() * Math.PI * 2,
+            sway: Math.random() * 0.55 + 0.3
+          });
+        }
+        // 3. 近景层：大雪片 (5-9px)、柔焦光斑、较快视差飘落
+        for (let i = 0; i < NEAR_COUNT; i++) {
+          particles.push({
+            layer: 'near',
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 4.0 + 5.0,
+            vy: Math.random() * 0.8 + 0.65,
+            vx: (Math.random() - 0.5) * 0.35,
+            alpha: Math.random() * 0.28 + 0.48,
+            depth: 1.35,
+            phase: Math.random() * Math.PI * 2,
+            sway: Math.random() * 0.8 + 0.4
+          });
+        }
+      }
+
+      window.addEventListener('resize', () => {
+        resize();
+        createParticles();
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        targetX = (e.clientX / window.innerWidth - 0.5) * 32;
+        targetY = (e.clientY / window.innerHeight - 0.5) * 20;
+      });
+
+      function animate() {
+        ctx.clearRect(0, 0, w, h);
+        time += 0.012;
+        mouseX += (targetX - mouseX) * 0.04;
+        mouseY += (targetY - mouseY) * 0.04;
+
+        for (const p of particles) {
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(time + p.phase) * p.sway * 0.35 + (mouseX * 0.012 * p.depth);
+
+          if (p.y > h + p.r * 2) {
+            p.y = -p.r * 2;
+            p.x = Math.random() * w;
+          }
+          if (p.x > w + p.r * 2) p.x = -p.r * 2;
+          if (p.x < -p.r * 2) p.x = w + p.r * 2;
+
+          const px = p.x + mouseX * p.depth * 0.4;
+          const py = p.y + mouseY * p.depth * 0.25;
+
+          if (p.layer === 'near') {
+            const grad = ctx.createRadialGradient(px, py, 0, px, py, p.r);
+            grad.addColorStop(0, `rgba(255, 255, 255, ${p.alpha})`);
+            grad.addColorStop(0.55, `rgba(255, 255, 255, ${p.alpha * 0.45})`);
+            grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            ctx.beginPath();
+            ctx.arc(px, py, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = grad;
+            ctx.fill();
+          } else {
+            ctx.beginPath();
+            ctx.arc(px, py, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
+            ctx.fill();
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+
+      resize();
+      createParticles();
+      animate();
+    })();
+
+    /**
+     * =========================================================================
+     * 4. 阅读进度条、镜头对焦渐显、Hero 叠层视差与黑胶交互
+     * =========================================================================
+     */
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('scroll-progress').style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    });
+
+    // 镜头对焦 IntersectionObserver
+    const focusObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.focus-reveal').forEach(el => focusObserver.observe(el));
+
+    // Hero 叠层胶片鼠标微倾
+    const heroStage = document.getElementById('hero-photo-stage');
+    if (heroStage) {
+      heroStage.addEventListener('mousemove', (e) => {
+        const rect = heroStage.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        heroStage.querySelectorAll('.hero-parallax-layer').forEach(layer => {
+          const depth = parseFloat(layer.dataset.depth || '0.5');
+          const tx = nx * 18 * depth;
+          const ty = ny * 18 * depth;
+          if (layer.classList.contains('-translate-x-1/2')) {
+            layer.style.transform = `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) rotateY(${nx * 8}deg) rotateX(${-ny * 8}deg)`;
+          } else {
+            const baseRot = layer.classList.contains('-rotate-6') ? -6 : 6;
+            layer.style.transform = `translate(${tx}px, ${ty}px) rotate(${baseRot + nx * 3}deg)`;
+          }
+        });
+      });
+      heroStage.addEventListener('mouseleave', () => {
+        heroStage.querySelectorAll('.hero-parallax-layer').forEach(layer => {
+          layer.style.transform = '';
+        });
+      });
+    }
+
+    // 黑胶旋转与切歌
+    let vinylPlaying = true;
+    let vinylIndex = 0;
+    const vinylBtn = document.getElementById('vinyl-toggle-btn');
+    const vinylNextBtn = document.getElementById('vinyl-next-btn');
+
+    function updateVinylUI() {
+      const track = VINYL_TRACKS[vinylIndex];
+      document.getElementById('vinyl-track-title').textContent = track.title;
+      document.getElementById('vinyl-track-mood').textContent = track.mood;
+      const dot = document.getElementById('vinyl-status-dot');
+      const statusText = document.getElementById('vinyl-status-text');
+
+      if (vinylPlaying) {
+        vinylBtn.classList.remove('vinyl-paused');
+        vinylBtn.classList.add('vinyl-spinning');
+        dot.classList.add('animate-ping');
+        statusText.textContent = 'SPINNING // MOOD BGM';
+      } else {
+        vinylBtn.classList.remove('vinyl-spinning');
+        vinylBtn.classList.add('vinyl-paused');
+        dot.classList.remove('animate-ping');
+        statusText.textContent = 'PAUSED // CLICK VINYL';
+      }
+    }
+
+    vinylBtn.addEventListener('click', () => {
+      vinylPlaying = !vinylPlaying;
+      updateVinylUI();
+    });
+
+    vinylNextBtn.addEventListener('click', () => {
+      vinylIndex = (vinylIndex + 1) % VINYL_TRACKS.length;
+      vinylPlaying = true;
+      updateVinylUI();
+    });
+
+    /**
+     * =========================================================================
+     * 5. 模块 A：时代编年史筛选与舞台档案弹窗
+     * =========================================================================
+     */
+    let activeEra = '全部';
+    const ERA_FILTERS = ['全部', ...ERA_DATA.map(e => e.filterKey)];
+
+    function renderEraFilters() {
+      const bar = document.getElementById('era-filter-bar');
+      bar.innerHTML = ERA_FILTERS.map(label => {
+        const active = activeEra === label;
+        return `
+          <button
+            type="button"
+            onclick="setEraFilter('${label}')"
+            class="px-3.5 py-1.5 rounded-full text-xs font-mono transition-all cursor-pointer ${
+              active
+                ? 'bg-[#1E293B] text-white shadow-sm'
+                : 'bg-white/75 backdrop-blur-md border border-white/90 text-[#475569] hover:bg-white hover:text-[#1E293B]'
+            }"
+          >
+            ${label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setEraFilter(key) {
+      activeEra = key;
+      renderEraFilters();
+      renderEraCards();
+    }
+
+    function renderEraCards() {
+      const grid = document.getElementById('era-cards-grid');
+      const items = activeEra === '全部'
+        ? ERA_DATA
+        : ERA_DATA.filter(item => item.filterKey === activeEra);
+
+      grid.innerHTML = items.map(item => {
+        const imgUrl = IMAGE_CONFIG.eras[item.id] || FALLBACK_SVG;
+        return `
+          <article
+            onclick="openStageModal('${item.id}')"
+            class="group frosted-glass rounded-3xl overflow-hidden hover:shadow-xl hover:shadow-sky-900/10 hover:border-white hover:-translate-y-1.5 transition-all duration-400 cursor-pointer flex flex-col"
+          >
+            <div class="relative aspect-[16/11] bg-sky-100/60 overflow-hidden">
+              <img
+                src="${imgUrl}"
+                alt="${item.title}"
+                onerror="this.src='${FALLBACK_SVG}'"
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-midnight-900/40 via-transparent to-transparent opacity-80"></div>
+              <div class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full bg-white/85 backdrop-blur-xs font-mono text-[10px] tracking-wider text-[#1E293B]">
+                ${item.frame} · ${item.year}
+              </div>
+              <div class="absolute bottom-3.5 right-3.5 px-2.5 py-0.5 rounded-full bg-midnight-900/70 backdrop-blur-xs font-mono text-[9px] tracking-[0.18em] text-sky-200">
+                ${item.tone}
+              </div>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <h3 class="font-display italic text-2xl font-semibold text-[#1E293B] group-hover:text-sky-700 transition-colors">
+                  ${item.title}
+                </h3>
+                <div class="font-serif text-sm text-[#475569] mt-0.5">${item.subtitle}</div>
+                <p class="font-sans text-xs sm:text-sm text-[#475569] mt-3 leading-relaxed line-clamp-2">
+                  ${item.summary}
+                </p>
+              </div>
+
+              <div class="pt-3.5 border-t border-slate-200/60 flex items-center justify-between">
+                <div class="flex gap-1.5 flex-wrap">
+                  ${item.tags.slice(0, 2).map(t => `<span class="px-2 py-0.5 rounded-md bg-white/80 text-sky-700 font-sans text-[10px] border border-white">#${t}</span>`).join('')}
+                </div>
+                <span class="font-mono text-[11px] text-[#1E293B] group-hover:text-sky-700 group-hover:translate-x-1 transition-all">
+                  READ →
+                </span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openStageModal(id) {
+      const item = ERA_DATA.find(e => e.id === id);
+      if (!item) return;
+      document.getElementById('modal-stage-img').src = IMAGE_CONFIG.eras[id] || FALLBACK_SVG;
+      document.getElementById('modal-stage-year').textContent = `${item.frame} // ${item.year} · ${item.tone}`;
+      document.getElementById('modal-stage-title').textContent = `${item.title} — ${item.subtitle}`;
+      document.getElementById('modal-stage-desc').textContent = item.summary;
+      document.getElementById('modal-stage-highlight').textContent = item.highlight;
+      document.getElementById('modal-stage-tags').innerHTML = item.tags.map(t =>
+        `<span class="px-3 py-1 rounded-full bg-slate-100 text-ink-600 text-xs font-sans"># ${t}</span>`
+      ).join('');
+
+      const modal = document.getElementById('stage-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeStageModal() {
+      const modal = document.getElementById('stage-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /**
+     * =========================================================================
+     * 6. 模块 D：冬夜胶片暗房画廊 + 4 种滤镜 + 全屏灯箱
+     * =========================================================================
+     */
+    let currentLightboxIdx = 0;
+
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      grid.innerHTML = GALLERY_META.map((meta, idx) => {
+        const imgUrl = IMAGE_CONFIG.gallery[idx] || FALLBACK_SVG;
+        // 错落有致的杂志节奏：偶数列微微下移
+        const staggerClass = idx % 3 === 1 ? 'lg:translate-y-6' : '';
+        return `
+          <div
+            onclick="openLightbox(${idx})"
+            class="gallery-card ${staggerClass} group rounded-2xl bg-midnight-800/80 border border-slate-700/60 p-3 hover:border-ice-300/60 transition-all duration-400 cursor-pointer"
+          >
+            <div class="gallery-img-wrap relative aspect-[4/5] rounded-xl overflow-hidden bg-midnight-700">
+              <img
+                src="${imgUrl}"
+                alt="${meta.title}"
+                onerror="this.src='${FALLBACK_SVG}'"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              <div class="absolute inset-0 bg-midnight-900/0 group-hover:bg-midnight-900/20 transition-colors flex items-center justify-center">
+                <span class="opacity-0 group-hover:opacity-100 px-3.5 py-1.5 rounded-full bg-midnight-900/80 backdrop-blur-xs text-ice-200 font-mono text-[10px] tracking-[0.18em] transition-opacity">
+                  VIEW FRAME ↗
+                </span>
+              </div>
+            </div>
+            <div class="pt-3.5 px-1">
+              <div class="gallery-card-title font-serif text-sm text-snow font-medium truncate">${meta.title}</div>
+              <div class="gallery-card-meta font-mono text-[10px] tracking-[0.14em] text-slate-400 mt-1">${meta.meta}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 暗房滤镜按钮切换
+    document.querySelectorAll('.darkroom-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.darkroom-filter-btn').forEach(b => {
+          b.classList.remove('bg-ice-300', 'text-midnight-900', 'font-medium');
+          b.classList.add('text-slate-300');
+        });
+        btn.classList.add('bg-ice-300', 'text-midnight-900', 'font-medium');
+        btn.classList.remove('text-slate-300');
+
+        const filter = btn.dataset.filter;
+        const grid = document.getElementById('gallery-grid');
+        grid.classList.remove('darkroom-natural', 'darkroom-fuji', 'darkroom-grain', 'darkroom-polaroid');
+        grid.classList.add(`darkroom-${filter}`);
+      });
+    });
+
+    function openLightbox(idx) {
+      currentLightboxIdx = idx;
+      updateLightbox();
+      const lb = document.getElementById('lightbox-modal');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox-modal');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
+
+    function navigateLightbox(step) {
+      const total = GALLERY_META.length;
+      currentLightboxIdx = (currentLightboxIdx + step + total) % total;
+      updateLightbox();
+    }
+
+    function updateLightbox() {
+      const total = GALLERY_META.length;
+      const meta = GALLERY_META[currentLightboxIdx];
+      document.getElementById('lightbox-counter').textContent = `FRAME 0${currentLightboxIdx + 1} / 0${total}`;
+      document.getElementById('lightbox-img').src = IMAGE_CONFIG.gallery[currentLightboxIdx] || FALLBACK_SVG;
+      document.getElementById('lightbox-title').textContent = meta.title;
+      document.getElementById('lightbox-meta').textContent = meta.meta;
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+        closeStageModal();
+        closeConfigDrawer();
+      } else if (!document.getElementById('lightbox-modal').classList.contains('hidden')) {
+        if (e.key === 'ArrowLeft') navigateLightbox(-1);
+        if (e.key === 'ArrowRight') navigateLightbox(1);
+      }
+    });
+
+    /**
+     * =========================================================================
+     * 7. 模块 C (左)：3D 镭射全息小卡抽卡机
+     * =========================================================================
+     */
+    let currentCardIdx = 0;
+    const holoCard = document.getElementById('holo-card');
+    const holoFoil = document.getElementById('holo-foil');
+
+    function renderPhotocard(idx) {
+      const card = PHOTOCARD_POOL[idx];
+      holoCard.style.background = card.bg;
+      document.getElementById('gacha-serial').textContent = card.serial;
+      document.getElementById('gacha-rarity-badge').textContent = card.rarity;
+      document.getElementById('gacha-era-tag').textContent = card.eraTag;
+      document.getElementById('gacha-quote').textContent = card.quote;
+      const cardImg = document.getElementById('gacha-card-img');
+      cardImg.src = IMAGE_CONFIG.gallery[idx % IMAGE_CONFIG.gallery.length] || IMAGE_CONFIG.hero.main;
+      cardImg.onerror = () => { cardImg.src = FALLBACK_SVG; };
+    }
+
+    // 鼠标 3D 倾斜与全息镭射反光跟随
+    holoCard.addEventListener('mousemove', (e) => {
+      if (holoCard.classList.contains('is-flipping')) return;
+      const rect = holoCard.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const px = (x / rect.width) * 100;
+      const py = (y / rect.height) * 100;
+      const rotY = ((x / rect.width) - 0.5) * 24;
+      const rotX = -((y / rect.height) - 0.5) * 24;
+
+      holoCard.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.02)`;
+      holoCard.style.setProperty('--mx', `${px}%`);
+      holoCard.style.setProperty('--my', `${py}%`);
+      holoFoil.style.backgroundPosition = `${px}% ${py}%`;
+    });
+
+    holoCard.addEventListener('mouseleave', () => {
+      if (holoCard.classList.contains('is-flipping')) return;
+      holoCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+    });
+
+    document.getElementById('draw-photocard-btn').addEventListener('click', () => {
+      holoCard.classList.add('is-flipping');
+      setTimeout(() => {
+        let next = Math.floor(Math.random() * PHOTOCARD_POOL.length);
+        if (next === currentCardIdx) next = (next + 1) % PHOTOCARD_POOL.length;
+        currentCardIdx = next;
+        renderPhotocard(currentCardIdx);
+      }, 280);
+      setTimeout(() => {
+        holoCard.classList.remove('is-flipping');
+        holoCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+        showToast(`已抽中限定小卡 ${PHOTOCARD_POOL[currentCardIdx].serial}`);
+      }, 650);
+    });
+
+    /**
+     * =========================================================================
+     * 8. 模块 C (右)：HTML5 Canvas 电子应援票根生成器 (1200×560)
+     * =========================================================================
+     */
+    const TICKET_THEMES = {
+      ice: {
+        bgStart: '#E0F2FE', bgEnd: '#BAE6FD', cardBg: '#FFFFFF',
+        accent: '#0284C7', textMain: '#0F172A', textSub: '#64748B',
+        label: 'FIRST SNOW // ICE MIST'
+      },
+      silver: {
+        bgStart: '#E2E8F0', bgEnd: '#CBD5E1', cardBg: '#F8FAFC',
+        accent: '#334155', textMain: '#0F172A', textSub: '#64748B',
+        label: 'KWANGYA // METALLIC SILVER'
+      },
+      aurora: {
+        bgStart: '#0B132B', bgEnd: '#1E3A8A', cardBg: '#111C38',
+        accent: '#7DD3FC', textMain: '#F8FAFC', textSub: '#94A3B8',
+        label: 'MIDNIGHT // AURORA PASS'
+      },
+      rose: {
+        bgStart: '#FFE4E6', bgEnd: '#FECDD3', cardBg: '#FFFBFB',
+        accent: '#E11D48', textMain: '#1E293B', textSub: '#64748B',
+        label: 'WINTER ROSE // SPECIAL ED.'
+      }
+    };
+
+    let currentTicketTheme = 'ice';
+    const ticketSerialSuffix = String(Math.floor(1000 + Math.random() * 9000));
+
+    function drawTicketCanvas() {
+      const canvas = document.getElementById('ticket-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = 1200, H = 560;
+      canvas.width = W;
+      canvas.height = H;
+
+      const theme = TICKET_THEMES[currentTicketTheme] || TICKET_THEMES.ice;
+      const nickname = (document.getElementById('fan-nickname').value || '冬日来信').trim();
+      const quote = document.getElementById('fan-quote-select').value;
+
+      // 票根边距与左右主副券分割线坐标
+      const pad = 34;
+      const splitX = 835;
+
+      // 1. 整体背景渐变底色
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, theme.bgStart);
+      bgGrad.addColorStop(1, theme.bgEnd);
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // 2. 票面主体圆角卡片
+      ctx.save();
+      ctx.shadowColor = 'rgba(15, 23, 42, 0.12)';
+      ctx.shadowBlur = 24;
+      ctx.shadowOffsetY = 10;
+      ctx.fillStyle = theme.cardBg;
+      ctx.beginPath();
+      ctx.roundRect(pad, pad, W - pad * 2, H - pad * 2, 28);
+      ctx.fill();
+      ctx.restore();
+
+      // 票面细描边
+      ctx.strokeStyle = theme.accent;
+      ctx.globalAlpha = 0.25;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(pad + 8, pad + 8, W - (pad + 8) * 2, H - (pad + 8) * 2, 22);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      // 3. 上下撕裂半圆缺口（用背景渐变色填充模拟镂空）
+      const notchR = 18;
+      ctx.fillStyle = bgGrad;
+      ctx.beginPath();
+      ctx.arc(splitX, pad, notchR, 0, Math.PI, false);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(splitX, H - pad, notchR, Math.PI, Math.PI * 2, false);
+      ctx.fill();
+
+      // 4. 主副券垂直虚线分割线
+      ctx.save();
+      ctx.strokeStyle = theme.accent;
+      ctx.globalAlpha = 0.35;
+      ctx.lineWidth = 2;
+      ctx.setLineDash([8, 8]);
+      ctx.beginPath();
+      ctx.moveTo(splitX, pad + notchR + 8);
+      ctx.lineTo(splitX, H - pad - notchR - 8);
+      ctx.stroke();
+      ctx.restore();
+
+      // 5. 左侧杂志排版（恢复第一版排版结构，用粉丝昵称替换 Kim Min-jeong）
+      ctx.fillStyle = theme.accent;
+      ctx.font = '700 15px "Space Mono", monospace';
+      ctx.fillText(`AESPA WINTER ARCHIVE  //  ${theme.label}`, 80, 98);
+
+      // 主标题：Winter · [粉丝昵称]（替换原 Kim Min-jeong 位置，支持中英文混排与自动缩放）
+      const maxTitleWidth = splitX - 130;
+      const prefixText = 'Winter · ';
+      const hasCJK = /[\u4e00-\u9fa5]/.test(nickname);
+      let titleFontSize = 62;
+      let prefixWidth = 0;
+
+      const measureHeadline = (size) => {
+        ctx.font = `italic 600 ${size}px "Cormorant Garamond", Georgia, serif`;
+        prefixWidth = ctx.measureText(prefixText).width;
+        const nickSize = hasCJK ? Math.round(size * 0.86) : size;
+        ctx.font = hasCJK
+          ? `600 ${nickSize}px "Noto Serif SC", "Noto Sans SC", serif`
+          : `italic 600 ${nickSize}px "Cormorant Garamond", Georgia, serif`;
+        return prefixWidth + ctx.measureText(nickname).width;
+      };
+
+      while (measureHeadline(titleFontSize) > maxTitleWidth && titleFontSize > 28) {
+        titleFontSize -= 2;
+      }
+
+      ctx.fillStyle = theme.textMain;
+      ctx.font = `italic 600 ${titleFontSize}px "Cormorant Garamond", Georgia, serif`;
+      ctx.fillText(prefixText, 80, 176);
+
+      const finalNickSize = hasCJK ? Math.round(titleFontSize * 0.86) : titleFontSize;
+      ctx.font = hasCJK
+        ? `600 ${finalNickSize}px "Noto Serif SC", "Noto Sans SC", serif`
+        : `italic 600 ${finalNickSize}px "Cormorant Garamond", Georgia, serif`;
+      ctx.fillText(nickname, 80 + prefixWidth, 176);
+
+      ctx.fillStyle = theme.textSub;
+      ctx.font = '400 16px "Space Mono", monospace';
+      ctx.fillText('35MM EDITORIAL COMMEMORATIVE PASS', 80, 214);
+
+      // 细分割线
+      ctx.strokeStyle = theme.accent;
+      ctx.globalAlpha = 0.22;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(80, 246);
+      ctx.lineTo(splitX - 48, 246);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      // 艺人档案信息栏
+      ctx.fillStyle = theme.textSub;
+      ctx.font = '400 14px "Space Mono", monospace';
+      ctx.fillText('DEDICATED TO // KIM MIN-JEONG', 80, 290);
+
+      ctx.fillStyle = theme.textMain;
+      ctx.font = '600 32px "Noto Serif SC", serif';
+      ctx.fillText('金冬天 · 2001.01.01', 80, 336);
+
+      // 寄语框
+      ctx.fillStyle = theme.accent;
+      ctx.globalAlpha = 0.1;
+      ctx.beginPath();
+      ctx.roundRect(80, 368, splitX - 130, 72, 12);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+
+      ctx.fillStyle = theme.textMain;
+      ctx.font = '500 20px "Noto Serif SC", serif';
+      ctx.fillText(`“ ${quote} ”`, 102, 412);
+
+      // 底部信息
+      ctx.fillStyle = theme.textSub;
+      ctx.font = '400 14px "Space Mono", monospace';
+      ctx.fillText(`DATE: 2001.01.01   |   SERIAL: NO. 0101-${ticketSerialSuffix}`, 80, 488);
+
+      // 6. 右侧副券（星芒 + 编号 + 条形码）
+      const cx = splitX + (W - pad - splitX) / 2;
+      ctx.fillStyle = theme.accent;
+      ctx.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const r = i % 2 === 0 ? 38 : 11;
+        const a = (i * Math.PI) / 4;
+        const x = cx + Math.cos(a) * r;
+        const y = 148 + Math.sin(a) * r;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = theme.textMain;
+      ctx.font = '700 20px "Space Mono", monospace';
+      ctx.fillText(`NO. 0101-${ticketSerialSuffix}`, cx, 232);
+
+      ctx.fillStyle = theme.textSub;
+      ctx.font = '400 13px "Space Mono", monospace';
+      ctx.fillText('ADMIT ONE // MYs EDITION', cx, 258);
+
+      // 条形码
+      const barStart = splitX + 48;
+      const barPattern = [4, 2, 6, 2, 3, 5, 2, 4, 7, 2, 3, 2, 5, 3, 2, 6, 2, 4, 3, 5, 2, 4];
+      let bx = barStart;
+      ctx.fillStyle = theme.textMain;
+      barPattern.forEach((bw, idx) => {
+        if (idx % 2 === 0 && bx + bw * 2 < W - pad - 42) {
+          ctx.fillRect(bx, 305, bw * 2.1, 130);
+        }
+        bx += bw * 3.0;
+      });
+
+      ctx.fillStyle = theme.textSub;
+      ctx.font = '400 13px "Space Mono", monospace';
+      ctx.fillText('WINTER ARCHIVE 35MM', cx, 474);
+      ctx.textAlign = 'left';
+    }
+
+    document.getElementById('fan-nickname').addEventListener('input', drawTicketCanvas);
+    document.getElementById('fan-quote-select').addEventListener('change', drawTicketCanvas);
+
+    document.querySelectorAll('.ticket-theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.ticket-theme-btn').forEach(b => {
+          b.classList.remove('border-2', 'border-ice-400', 'bg-ice-50');
+          b.classList.add('border', 'border-slate-200', 'bg-white');
+        });
+        btn.classList.remove('border', 'border-slate-200', 'bg-white');
+        btn.classList.add('border-2', 'border-ice-400', 'bg-ice-50');
+        currentTicketTheme = btn.dataset.theme;
+        drawTicketCanvas();
+      });
+    });
+
+    document.getElementById('download-ticket-btn').addEventListener('click', () => {
+      try {
+        const canvas = document.getElementById('ticket-canvas');
+        const link = document.createElement('a');
+        const safeName = (document.getElementById('fan-nickname').value || 'Winter').replace(/[^a-zA-Z0-9_\u4e00-\u9fa5]/g, '_');
+        link.download = `Winter_35mm_Ticket_${safeName}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('高清 PNG 票根已开始保存');
+      } catch (e) {
+        showToast('保存失败，请重试');
+      }
+    });
+
+    /**
+     * =========================================================================
+     * 9. 一键换图素材替换抽屉
+     * =========================================================================
+     */
+    document.getElementById('open-config-btn').addEventListener('click', openConfigDrawer);
+
+    function openConfigDrawer() {
+      document.getElementById('cfg-hero-main').value = IMAGE_CONFIG.hero.main;
+      document.getElementById('cfg-hero-sub1').value = IMAGE_CONFIG.hero.sub1;
+      document.getElementById('cfg-hero-sub2').value = IMAGE_CONFIG.hero.sub2;
+
+      document.getElementById('cfg-eras-inputs').innerHTML = ERA_DATA.map(e => `
+        <div>
+          <label class="block text-[11px] text-ink-600 mb-1">${e.title} (${e.year})</label>
+          <input type="text" data-era-id="${e.id}" value="${IMAGE_CONFIG.eras[e.id] || ''}" class="cfg-era-input w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-mono focus:outline-none focus:border-ice-400" />
+        </div>
+      `).join('');
+
+      document.getElementById('cfg-gallery-inputs').innerHTML = GALLERY_META.map((g, idx) => `
+        <div>
+          <label class="block text-[11px] text-ink-600 mb-1">画廊 0${idx + 1} · ${g.title.split('//')[0].trim()}</label>
+          <input type="text" data-g-idx="${idx}" value="${IMAGE_CONFIG.gallery[idx] || ''}" class="cfg-gallery-input w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-mono focus:outline-none focus:border-ice-400" />
+        </div>
+      `).join('');
+
+      document.getElementById('config-drawer').classList.remove('hidden');
+    }
+
+    function closeConfigDrawer() {
+      document.getElementById('config-drawer').classList.add('hidden');
+    }
+
+    function applyCustomImages() {
+      const m = document.getElementById('cfg-hero-main').value.trim();
+      const s1 = document.getElementById('cfg-hero-sub1').value.trim();
+      const s2 = document.getElementById('cfg-hero-sub2').value.trim();
+      if (m) IMAGE_CONFIG.hero.main = m;
+      if (s1) IMAGE_CONFIG.hero.sub1 = s1;
+      if (s2) IMAGE_CONFIG.hero.sub2 = s2;
+
+      document.querySelectorAll('.cfg-era-input').forEach(inp => {
+        const val = inp.value.trim();
+        if (val) IMAGE_CONFIG.eras[inp.dataset.eraId] = val;
+      });
+      document.querySelectorAll('.cfg-gallery-input').forEach(inp => {
+        const val = inp.value.trim();
+        if (val) IMAGE_CONFIG.gallery[Number(inp.dataset.gIdx)] = val;
+      });
+
+      try {
+        localStorage.setItem('winter_35mm_images_v2', JSON.stringify(IMAGE_CONFIG));
+      } catch (e) {}
+
+      renderAll();
+      closeConfigDrawer();
+      showToast('素材已实时替换并保存');
+    }
+
+    function resetImagesToDefault() {
+      IMAGE_CONFIG = JSON.parse(JSON.stringify(DEFAULT_IMAGE_CONFIG));
+      localStorage.removeItem('winter_35mm_images_v2');
+      renderAll();
+      openConfigDrawer();
+      showToast('已恢复默认冬日高清占位图');
+    }
+
+    function exportImageConfig() {
+      const ta = document.createElement('textarea');
+      ta.value = JSON.stringify(IMAGE_CONFIG, null, 2);
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('图片配置 JSON 已复制到剪贴板');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-msg');
+      document.getElementById('toast-text').textContent = msg;
+      el.classList.remove('translate-y-16', 'opacity-0');
+      setTimeout(() => {
+        el.classList.add('translate-y-16', 'opacity-0');
+      }, 2500);
+    }
+
+    function renderHeroImages() {
+      const setImg = (id, url) => {
+        const el = document.getElementById(id);
+        el.src = url || FALLBACK_SVG;
+        el.onerror = () => { el.src = FALLBACK_SVG; };
+      };
+      setImg('hero-img-main', IMAGE_CONFIG.hero.main);
+      setImg('hero-img-sub1', IMAGE_CONFIG.hero.sub1);
+      setImg('hero-img-sub2', IMAGE_CONFIG.hero.sub2);
+    }
+
+    function renderAll() {
+      renderHeroImages();
+      updateVinylUI();
+      renderEraFilters();
+      renderEraCards();
+      renderGallery();
+      renderPhotocard(currentCardIdx);
+      drawTicketCanvas();
+    }
+
+    window.addEventListener('DOMContentLoaded', renderAll);
+  </script>
+</body>
+</html>

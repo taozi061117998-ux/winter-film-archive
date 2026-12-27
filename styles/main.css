@@ -1,0 +1,2413 @@
+:root {
+  --snow: #EDF4FA;
+  --ice-mist: #DCEAF7;
+  --ice-glow: #7DD3FC;
+  --midnight: #0B132B;
+}
+
+body {
+  background-color: #DCEAF7;
+  background-image:
+    linear-gradient(rgba(30, 58, 138, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 58, 138, 0.04) 1px, transparent 1px),
+    linear-gradient(180deg, #DCEAF7 0%, #E5F0FA 48%, #EDF4FA 100%);
+  background-size: 48px 48px, 48px 48px, 100% 100%;
+  background-attachment: fixed;
+  color: #1E293B;
+  overflow-x: hidden;
+  font-feature-settings: "kern" 1, "liga" 1, "cv02" 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Round 1 (jakubkrehel/skills): Optical typography balance & tabular numerals */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+::selection {
+  background: rgba(56, 189, 248, 0.24);
+  color: #0F172A;
+}
+
+/* 1. 全屏极微弱 SVG 胶片颗粒噪点层 */
+.film-grain-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* 2. 冰雾极光径向光晕与磨砂白玻璃卡片 */
+.ambient-glow-ice {
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.55) 0%, rgba(186, 230, 253, 0.22) 45%, rgba(220, 234, 247, 0) 75%);
+}
+.ambient-glow-night {
+  background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.16) 0%, rgba(125, 211, 252, 0.05) 45%, rgba(11, 19, 43, 0) 75%);
+}
+/* Round 2 (reh8n/liquid-glass-ui): Specular liquid-glass depth & rim refraction */
+.frosted-glass {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.82) 0%, rgba(248, 252, 255, 0.68) 100%);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(148, 163, 184, 0.14),
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 20px 44px -18px rgba(30, 58, 138, 0.15);
+}
+
+/* 3. 磨砂玻璃吸顶导航（支持暗房深色自适应过渡） */
+.glass-nav {
+  background: rgba(220, 234, 247, 0.72);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.72);
+  transition: background-color 480ms cubic-bezier(0.32, 0.72, 0, 1),
+              border-color 480ms cubic-bezier(0.32, 0.72, 0, 1),
+              box-shadow 480ms cubic-bezier(0.32, 0.72, 0, 1),
+              color 420ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* 4. 镜头对焦滚动渐显（支持编排级联延迟） */
+.focus-reveal {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(24px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.focus-reveal.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+@keyframes cardFocusIn {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translate3d(0, 18px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+.era-card-enter {
+  animation: cardFocusIn 620ms var(--apple-ease) both;
+  animation-delay: var(--stagger, 0ms);
+}
+
+/* 4b. Apple 系统级丝滑弹簧曲线 & 首屏三图悬浮翻顶动效 */
+:root {
+  --apple-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --apple-float: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-stack-stage {
+  perspective: 1400px;
+}
+
+.hero-stack-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 64%;
+  aspect-ratio: 3 / 4;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  padding: 10px 10px 38px;
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  cursor: pointer;
+  transform-origin: center center;
+  will-change: transform, box-shadow, filter, opacity;
+  transition:
+    transform 720ms var(--apple-ease),
+    box-shadow 720ms var(--apple-ease),
+    filter 560ms var(--apple-ease),
+    opacity 560ms var(--apple-ease);
+}
+
+.hero-stack-card[data-slot="front"] {
+  z-index: 30;
+  opacity: 1;
+  filter: brightness(1) saturate(1);
+  transform: perspective(1200px) translate3d(-50%, -50%, 0) scale(1) rotate(0deg);
+  box-shadow:
+    0 34px 68px -18px rgba(15, 23, 42, 0.32),
+    0 14px 28px -12px rgba(30, 58, 138, 0.18),
+    0 0 0 1px rgba(255, 255, 255, 0.92);
+}
+
+.hero-stack-card[data-slot="left"] {
+  z-index: 12;
+  opacity: 0.94;
+  filter: brightness(0.95) saturate(0.92);
+  transform: perspective(1200px) translate3d(calc(-50% - 38%), calc(-50% - 3%), 0) scale(0.84) rotate(-8.5deg);
+  box-shadow:
+    0 20px 40px -16px rgba(15, 23, 42, 0.22),
+    0 0 0 1px rgba(226, 232, 240, 0.85);
+}
+
+.hero-stack-card[data-slot="right"] {
+  z-index: 18;
+  opacity: 0.94;
+  filter: brightness(0.95) saturate(0.92);
+  transform: perspective(1200px) translate3d(calc(-50% + 38%), calc(-50% + 6%), 0) scale(0.84) rotate(8.5deg);
+  box-shadow:
+    0 20px 40px -16px rgba(15, 23, 42, 0.22),
+    0 0 0 1px rgba(226, 232, 240, 0.85);
+}
+
+/* 升顶过渡瞬间抬高层次，避免穿模 */
+.hero-stack-card.is-promoting {
+  z-index: 36 !important;
+}
+.hero-stack-card.is-demoting {
+  z-index: 22 !important;
+}
+
+.hero-stack-card .hero-card-overlay {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 480ms var(--apple-ease), transform 520ms var(--apple-ease);
+}
+.hero-stack-card[data-slot="front"] .hero-card-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Cycle 12 (v4.12 — Hero Polaroid Specular Glare Reflection) */
+.hero-stack-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--glare-op, 0);
+  background: radial-gradient(
+    circle 220px at var(--glare-x, 50%) var(--glare-y, 30%),
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(186, 230, 253, 0.12) 38%,
+    transparent 72%
+  );
+  mix-blend-mode: soft-light;
+  transition: opacity 360ms var(--apple-ease);
+  z-index: 4;
+}
+
+.hero-stack-dot {
+  width: 22px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(100, 116, 139, 0.28);
+  transition: width 460ms var(--apple-ease), background-color 460ms var(--apple-ease);
+}
+.hero-stack-dot.is-active {
+  width: 38px;
+  background: #0284C7;
+}
+
+/* 7b. 冬夜暗房 35mm 传送带与 Apple 窗口切换动画 */
+@keyframes darkroomBelt {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.darkroom-belt-viewport {
+  position: relative;
+  overflow: hidden;
+  padding-block: 1.5rem 2.25rem;
+  mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+
+.darkroom-belt-track {
+  display: flex;
+  gap: 1.75rem;
+  width: max-content;
+  animation: darkroomBelt 108s linear infinite;
+  will-change: transform;
+}
+
+.darkroom-belt-track.is-slow {
+  animation-duration: 216s;
+}
+
+.darkroom-belt-viewport:hover .darkroom-belt-track,
+.darkroom-belt-track.is-paused {
+  animation-play-state: paused;
+}
+
+.belt-frame-card {
+  flex: 0 0 278px;
+  transition:
+    transform 620ms var(--apple-ease),
+    border-color 420ms var(--apple-ease),
+    box-shadow 620ms var(--apple-ease),
+    background-color 420ms var(--apple-ease),
+    padding 420ms var(--apple-ease);
+  will-change: transform;
+}
+
+@media (min-width: 640px) {
+  .belt-frame-card {
+    flex: 0 0 308px;
+  }
+}
+
+.belt-frame-card:hover {
+  transform: translate3d(0, -12px, 0) scale(1.03);
+  box-shadow:
+    0 28px 56px -18px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(125, 211, 252, 0.45),
+    inset 0 1px 0 rgba(251, 191, 36, 0.18);
+}
+
+/* Apple 系统级窗口缩放切换过渡（灯箱 & 舞台档案共用） */
+.apple-modal {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity 440ms var(--apple-ease),
+    visibility 440ms var(--apple-ease);
+}
+
+.apple-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.apple-modal-window {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.92);
+  transition:
+    transform 580ms var(--apple-ease),
+    opacity 440ms var(--apple-ease);
+  will-change: transform, opacity;
+}
+
+.apple-modal.is-open .apple-modal-window {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.lightbox-stage-media {
+  transition:
+    transform 460ms var(--apple-ease),
+    opacity 360ms var(--apple-ease),
+    filter 420ms var(--apple-ease);
+  will-change: transform, opacity;
+}
+
+.lightbox-stage-media.is-switching-next {
+  opacity: 0;
+  transform: translate3d(34px, 0, 0) scale(0.96);
+}
+
+.lightbox-stage-media.is-switching-prev {
+  opacity: 0;
+  transform: translate3d(-34px, 0, 0) scale(0.96);
+}
+
+.lightbox-thumb {
+  opacity: 0.48;
+  transform: scale(0.94);
+  transition: opacity 360ms var(--apple-ease), transform 420ms var(--apple-ease), border-color 360ms var(--apple-ease);
+}
+.lightbox-thumb:hover,
+.lightbox-thumb.is-active {
+  opacity: 1;
+  transform: scale(1.04);
+  border-color: #7DD3FC;
+}
+
+#lightbox-thumbs::-webkit-scrollbar {
+  height: 4px;
+}
+#lightbox-thumbs::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+}
+#lightbox-thumbs::-webkit-scrollbar-thumb {
+  background: rgba(125, 211, 252, 0.38);
+  border-radius: 999px;
+}
+#lightbox-thumbs::-webkit-scrollbar-thumb:hover {
+  background: rgba(125, 211, 252, 0.65);
+}
+
+/* 5. 滚动字幕条 Marquee */
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* 6. 黑胶唱片旋转动画 */
+@keyframes vinylSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.vinyl-spinning {
+  animation: vinylSpin 7s linear infinite;
+}
+.vinyl-paused {
+  animation: vinylSpin 7s linear infinite;
+  animation-play-state: paused;
+}
+.vinyl-grooves {
+  background:
+    radial-gradient(circle at center, #0F172A 0%, #0F172A 26%, transparent 26.5%),
+    repeating-radial-gradient(circle at center, #111827 0px, #111827 2px, #1E293B 3px, #0F172A 4px);
+}
+
+/* 7. 暗房画廊 4 种滤镜状态 */
+.darkroom-natural img {
+  filter: contrast(1.03) brightness(0.98);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.darkroom-fuji img {
+  filter: contrast(1.12) brightness(1.02) saturate(0.84) hue-rotate(10deg) sepia(0.08);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.darkroom-grain img {
+  filter: grayscale(0.28) contrast(1.22) brightness(0.94);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.darkroom-grain .gallery-img-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.25;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.darkroom-polaroid .gallery-card {
+  background: #F8FAFC !important;
+  padding: 12px 12px 34px 12px !important;
+  border-color: rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 22px 45px -15px rgba(0, 0, 0, 0.65);
+}
+.darkroom-polaroid .gallery-card-title {
+  color: #0F172A !important;
+}
+.darkroom-polaroid .gallery-card-en {
+  color: #0284C7 !important;
+}
+.darkroom-polaroid .gallery-card-desc {
+  color: #475569 !important;
+}
+.darkroom-polaroid .gallery-card-meta {
+  color: #64748B !important;
+}
+.darkroom-polaroid .gallery-card-foot {
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+.darkroom-polaroid .gallery-dl-btn {
+  color: #0F172A !important;
+  background: rgba(15, 23, 42, 0.06) !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+}
+.darkroom-polaroid .gallery-dl-btn:hover {
+  background: #0F172A !important;
+  color: #FFFFFF !important;
+}
+
+/* 胶片齿孔装饰条 */
+.film-sprockets {
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0px,
+    transparent 10px,
+    rgba(207, 232, 250, 0.14) 10px,
+    rgba(207, 232, 250, 0.14) 22px
+  );
+}
+
+/* 8. 3D 镭射全息小卡样式 */
+.holo-perspective {
+  perspective: 1100px;
+}
+.holo-card {
+  transform-style: preserve-3d;
+  transition: transform 0.18s ease-out, box-shadow 0.3s ease;
+  position: relative;
+}
+.holo-card.is-flipping {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: rotateY(180deg) scale(0.95);
+}
+.holo-foil {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: color-dodge;
+  transition: opacity 0.3s ease;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(125, 211, 252, 0.55) 38%,
+    rgba(244, 114, 182, 0.45) 50%,
+    rgba(167, 243, 208, 0.55) 62%,
+    transparent 80%
+  );
+  background-size: 250% 250%;
+}
+.holo-card:hover .holo-foil {
+  opacity: 0.85;
+}
+.holo-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.55) 0%, transparent 60%);
+}
+.holo-card:hover .holo-glare {
+  opacity: 1;
+}
+
+/* Round 3 (vercel/geist + emilkowalski/skills): Scroll-aware darkroom header & active nav pill */
+.glass-nav.is-darkroom {
+  background: rgba(11, 19, 43, 0.78);
+  border-bottom-color: rgba(125, 211, 252, 0.16);
+  box-shadow: inset 0 -1px 0 rgba(125, 211, 252, 0.14);
+}
+.glass-nav.is-darkroom .nav-brand-title {
+  color: #F8FAFC !important;
+}
+.glass-nav.is-darkroom .nav-brand-meta {
+  color: #94A3B8 !important;
+}
+.glass-nav.is-darkroom .nav-link {
+  color: #94A3B8;
+}
+.glass-nav.is-darkroom .nav-link:hover,
+.glass-nav.is-darkroom .nav-link.is-active {
+  color: #F8FAFC;
+}
+.glass-nav.is-darkroom .nav-link.is-active {
+  background: rgba(125, 211, 252, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.28);
+}
+
+.nav-link {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  transition: color 280ms var(--apple-ease), background-color 320ms var(--apple-ease), box-shadow 320ms var(--apple-ease);
+}
+.nav-link.is-active {
+  color: #0F172A;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 2px 8px -2px rgba(15, 23, 42, 0.08);
+}
+
+/* Round 4 (microinteractions.dev): Tactile button press physics & live vinyl equalizer */
+button:not(.hero-stack-dot):active {
+  transform: scale(0.97);
+}
+
+@keyframes eqDance {
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(1); }
+}
+.vinyl-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+  width: 14px;
+}
+.vinyl-eq span {
+  display: block;
+  width: 2px;
+  height: 100%;
+  border-radius: 999px;
+  background: #0284C7;
+  transform-origin: bottom center;
+  transform: scaleY(0.28);
+  transition: transform 320ms var(--apple-ease);
+}
+.vinyl-eq.is-playing span:nth-child(1) { animation: eqDance 0.85s ease-in-out infinite 0s; }
+.vinyl-eq.is-playing span:nth-child(2) { animation: eqDance 0.72s ease-in-out infinite 0.18s; }
+.vinyl-eq.is-playing span:nth-child(3) { animation: eqDance 0.94s ease-in-out infinite 0.32s; }
+.vinyl-eq.is-playing span:nth-child(4) { animation: eqDance 0.78s ease-in-out infinite 0.12s; }
+
+/* Round 5 (olzn/ui-craft): Pointer-tracking specular ice spotlight on editorial cards */
+.craft-spotlight {
+  position: relative;
+  overflow: hidden;
+}
+.craft-spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 420ms var(--apple-ease);
+  background: radial-gradient(
+    340px circle at var(--sx, 50%) var(--sy, 50%),
+    rgba(125, 211, 252, 0.22) 0%,
+    rgba(255, 255, 255, 0.14) 38%,
+    transparent 72%
+  );
+}
+.craft-spotlight:hover::after {
+  opacity: 1;
+}
+
+/* Round 8 (emilkowalski/sonner): Sonner-inspired floating glass toast */
+.sonner-toast {
+  transform: translate3d(0, 18px, 0) scale(0.94);
+  opacity: 0;
+  filter: blur(4px);
+  transition:
+    transform 460ms var(--apple-ease),
+    opacity 360ms var(--apple-ease),
+    filter 360ms var(--apple-ease);
+}
+.sonner-toast.is-shown {
+  transform: translate3d(0, 0, 0) scale(1);
+  opacity: 1;
+  filter: blur(0);
+}
+
+/* Round 9 (raunofreiberg / Apple HIG): Keyboard focus halos & darkroom lightbox vignette */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid rgba(56, 189, 248, 0.85);
+  outline-offset: 3px;
+}
+
+#lightbox-modal {
+  background: radial-gradient(circle at 50% 44%, rgba(17, 28, 56, 0.92) 0%, rgba(7, 13, 25, 0.97) 72%);
+}
+
+/* Round 10: Optical anchor scroll offset & prefers-reduced-motion accessibility */
+section[id] {
+  scroll-margin-top: 72px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .marquee-track,
+  .darkroom-belt-track,
+  .vinyl-spinning,
+  .vinyl-eq.is-playing span {
+    animation: none !important;
+  }
+  .focus-reveal {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Cycle 1 (v4.1 — Awwwards 35mm Viewfinder Custom Cursor) */
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor body,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button,
+  html.has-custom-cursor [role="button"],
+  html.has-custom-cursor .cursor-pointer {
+    cursor: none !important;
+  }
+  html.has-custom-cursor input,
+  html.has-custom-cursor select,
+  html.has-custom-cursor textarea {
+    cursor: text !important;
+  }
+}
+
+.winter-cursor-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 280ms var(--apple-ease);
+}
+.winter-cursor-root.is-visible {
+  opacity: 1;
+}
+
+.winter-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 999px;
+  background: #0F172A;
+  box-shadow: 0 0 0 1.25px rgba(255, 255, 255, 0.85);
+  transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+  transition:
+    width 220ms var(--apple-ease),
+    height 220ms var(--apple-ease),
+    opacity 220ms var(--apple-ease),
+    background-color 260ms var(--apple-ease);
+  will-change: transform;
+}
+
+.winter-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1.15px solid rgba(15, 23, 42, 0.34);
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    width 360ms var(--apple-ease),
+    height 360ms var(--apple-ease),
+    border-radius 360ms var(--apple-ease),
+    border-color 280ms var(--apple-ease),
+    background-color 280ms var(--apple-ease),
+    opacity 260ms var(--apple-ease);
+  will-change: transform;
+}
+
+/* 35mm 相机取景器四角微括号 */
+.cursor-bracket {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-color: currentColor;
+  opacity: 0;
+  transition: opacity 280ms var(--apple-ease), transform 360ms var(--apple-ease);
+}
+.cursor-bracket.tl { top: 4.5px; left: 4.5px; border-top: 1.25px solid; border-left: 1.25px solid; border-top-left-radius: 2px; }
+.cursor-bracket.tr { top: 4.5px; right: 4.5px; border-top: 1.25px solid; border-right: 1.25px solid; border-top-right-radius: 2px; }
+.cursor-bracket.bl { bottom: 4.5px; left: 4.5px; border-bottom: 1.25px solid; border-left: 1.25px solid; border-bottom-left-radius: 2px; }
+.cursor-bracket.br { bottom: 4.5px; right: 4.5px; border-bottom: 1.25px solid; border-right: 1.25px solid; border-bottom-right-radius: 2px; }
+
+.winter-cursor-label {
+  font-family: "Space Mono", monospace;
+  font-size: 7.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #0F172A;
+  opacity: 0;
+  transform: scale(0.84);
+  transition: opacity 240ms var(--apple-ease), transform 320ms var(--apple-ease), color 240ms var(--apple-ease);
+  white-space: nowrap;
+}
+
+/* 按钮/链接交互态 */
+.winter-cursor-root.is-pointer .winter-cursor-ring {
+  width: 32px;
+  height: 32px;
+  border-color: rgba(2, 132, 199, 0.72);
+  background: rgba(125, 211, 252, 0.16);
+}
+.winter-cursor-root.is-pointer .winter-cursor-dot {
+  width: 4px;
+  height: 4px;
+  background: #0284C7;
+}
+
+/* 35mm 取景器形态（悬停卡片/照片/黑胶） */
+.winter-cursor-root.is-viewfinder .winter-cursor-ring {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border-color: rgba(2, 132, 199, 0.52);
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(10px) saturate(150%);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  color: #0284C7;
+  box-shadow: 0 10px 28px -8px rgba(15, 23, 42, 0.22);
+}
+.winter-cursor-root.is-viewfinder .winter-cursor-dot {
+  opacity: 0;
+}
+.winter-cursor-root.is-viewfinder .cursor-bracket {
+  opacity: 0.85;
+}
+.winter-cursor-root.is-viewfinder .winter-cursor-label {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* 按下快门回弹态 */
+.winter-cursor-root.is-down .winter-cursor-ring {
+  transform: translate3d(var(--rx, -100px), var(--ry, -100px), 0) translate(-50%, -50%) scale(0.84) !important;
+}
+
+/* 输入框上淡出，保持文字编辑清晰 */
+.winter-cursor-root.is-text {
+  opacity: 0.18;
+}
+
+/* 深色暗房 / 灯箱背景自适应 */
+.winter-cursor-root.is-dark .winter-cursor-dot {
+  background: #F8FAFC;
+  box-shadow: 0 0 10px rgba(125, 211, 252, 0.75);
+}
+.winter-cursor-root.is-dark .winter-cursor-ring {
+  border-color: rgba(125, 211, 252, 0.55);
+  background: rgba(15, 23, 42, 0.24);
+  color: #7DD3FC;
+}
+.winter-cursor-root.is-dark.is-viewfinder .winter-cursor-ring {
+  background: rgba(11, 19, 43, 0.76);
+  border-color: rgba(125, 211, 252, 0.72);
+}
+.winter-cursor-root.is-dark .winter-cursor-label {
+  color: #E0F2FE;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .winter-cursor-root {
+    display: none !important;
+  }
+}
+
+/* Cycle 2 (v4.2 — Awwwards Editorial 35mm Split-Curtain Intro) */
+.editorial-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  transition: visibility 0ms linear 920ms;
+}
+.editorial-curtain.is-done {
+  visibility: hidden;
+  pointer-events: none;
+}
+.curtain-half {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.2%;
+  background: radial-gradient(circle at 50% 42%, #12203E 0%, #070E1F 100%);
+  will-change: transform;
+  transition: transform 880ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+.curtain-half.left {
+  left: 0;
+  border-right: 1px solid rgba(125, 211, 252, 0.14);
+}
+.curtain-half.right {
+  right: 0;
+}
+.editorial-curtain.is-opening .curtain-half.left {
+  transform: translate3d(-101%, 0, 0);
+}
+.editorial-curtain.is-opening .curtain-half.right {
+  transform: translate3d(101%, 0, 0);
+}
+.curtain-center {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: #F8FAFC;
+  transition: opacity 420ms var(--apple-ease), transform 480ms var(--apple-ease);
+}
+.editorial-curtain.is-opening .curtain-center {
+  opacity: 0;
+  transform: translate3d(0, -16px, 0) scale(0.96);
+}
+
+/* Cycle 3 (v4.3 — Awwwards Floating Chapter Rail & Magnetic Physics) */
+.chapter-rail {
+  position: fixed;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 38;
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+}
+@media (min-width: 1320px) {
+  .chapter-rail {
+    display: flex;
+  }
+}
+.chapter-rail__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 6px;
+}
+.chapter-rail__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.25);
+  transition: transform 380ms var(--apple-ease), background-color 320ms var(--apple-ease), box-shadow 320ms var(--apple-ease), height 380ms var(--apple-ease);
+}
+.chapter-rail__item:hover .chapter-rail__dot {
+  background: #0284C7;
+  transform: scale(1.35);
+}
+.chapter-rail__item.is-active .chapter-rail__dot {
+  height: 22px;
+  background: #0284C7;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
+}
+.chapter-rail__tip {
+  position: absolute;
+  right: 24px;
+  white-space: nowrap;
+  font-family: "Space Mono", "Noto Sans SC", monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  color: #0F172A;
+  box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.16);
+  opacity: 0;
+  transform: translateX(8px);
+  pointer-events: none;
+  transition: opacity 260ms var(--apple-ease), transform 320ms var(--apple-ease);
+}
+.chapter-rail__item:hover .chapter-rail__tip {
+  opacity: 1;
+  transform: translateX(0);
+}
+.chapter-rail.is-darkroom .chapter-rail__dot {
+  background: rgba(148, 163, 184, 0.35);
+}
+.chapter-rail.is-darkroom .chapter-rail__item.is-active .chapter-rail__dot,
+.chapter-rail.is-darkroom .chapter-rail__item:hover .chapter-rail__dot {
+  background: #7DD3FC;
+  box-shadow: 0 0 14px rgba(125, 211, 252, 0.65);
+}
+.chapter-rail.is-darkroom .chapter-rail__tip {
+  background: rgba(11, 19, 43, 0.85);
+  border-color: rgba(125, 211, 252, 0.28);
+  color: #E0F2FE;
+}
+
+.magnetic-el {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Cycle 4 (v4.4 — Vinyl Turntable Tonearm & Clean Darkroom Viewfinder) */
+.vinyl-turntable {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.vinyl-tonearm {
+  position: absolute;
+  top: -4px;
+  right: -5px;
+  width: 24px;
+  height: 46px;
+  pointer-events: none;
+  transform-origin: 18px 8px;
+  transform: rotate(-22deg);
+  transition: transform 620ms var(--apple-ease);
+  z-index: 4;
+  filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.25));
+}
+.vinyl-turntable.is-playing .vinyl-tonearm {
+  transform: rotate(6deg);
+}
+
+/* Cycle 14 (v4.14 — Awwwards Reactive Vinyl Ambient Aura & Track-Change Fade-Morph) */
+.vinyl-turntable::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 999px;
+  background: radial-gradient(circle, var(--vinyl-aura, rgba(125, 211, 252, 0.55)) 0%, transparent 70%);
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 520ms var(--apple-ease), transform 240ms ease-out, background 600ms var(--apple-ease);
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(8px);
+}
+.vinyl-turntable.is-playing::before {
+  opacity: 0.92;
+  transform: scale(var(--vinyl-pulse, 1.05));
+}
+.vinyl-turntable > button {
+  position: relative;
+  z-index: 1;
+}
+@keyframes trackMorphIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+.track-morph-in {
+  animation: trackMorphIn 420ms var(--apple-ease) both;
+}
+
+html.has-custom-cursor .darkroom-hover-pill {
+  display: none !important;
+}
+
+/* Cycle 5 (v4.5 — Awwwards Persistent Floating Glass Mini Audio Dock) */
+.floating-audio-dock {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 42;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 7px 14px 7px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 18px 38px -14px rgba(15, 23, 42, 0.24);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 20px, 0) scale(0.94);
+  transition:
+    transform 520ms var(--apple-ease),
+    opacity 400ms var(--apple-ease),
+    background-color 420ms var(--apple-ease),
+    border-color 420ms var(--apple-ease);
+}
+.floating-audio-dock.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.floating-audio-dock.is-darkroom {
+  background: rgba(11, 19, 43, 0.82);
+  border-color: rgba(125, 211, 252, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(125, 211, 252, 0.18),
+    0 18px 40px -12px rgba(0, 0, 0, 0.65);
+}
+.floating-audio-dock.is-darkroom .dock-title {
+  color: #F8FAFC;
+}
+.floating-audio-dock.is-darkroom .dock-sub {
+  color: #94A3B8;
+}
+.floating-audio-dock.is-darkroom .dock-next {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(125, 211, 252, 0.22);
+  color: #BAE6FD;
+}
+@media (max-width: 640px) {
+  .floating-audio-dock {
+    left: 14px;
+    bottom: 14px;
+    max-width: calc(100vw - 28px);
+  }
+}
+
+/* Cycle 6 (v4.6 — Circular SVG Scroll-Progress Back-to-Top & Shutter Click Ripple) */
+.btt-ring-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 41;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  color: #0F172A;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 14px 30px -10px rgba(15, 23, 42, 0.22);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 18px, 0) scale(0.9);
+  transition:
+    opacity 380ms var(--apple-ease),
+    transform 480ms var(--apple-ease),
+    background-color 360ms var(--apple-ease),
+    border-color 360ms var(--apple-ease),
+    color 320ms var(--apple-ease);
+}
+.btt-ring-btn.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.btt-ring-btn:hover {
+  transform: translate3d(0, -3px, 0) scale(1.04);
+  color: #0284C7;
+}
+.btt-ring-btn.is-darkroom {
+  background: rgba(11, 19, 43, 0.82);
+  border-color: rgba(125, 211, 252, 0.28);
+  color: #E0F2FE;
+  box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.65);
+}
+.btt-ring-svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+.btt-ring-track {
+  fill: none;
+  stroke: rgba(15, 23, 42, 0.08);
+  stroke-width: 2;
+}
+.btt-ring-btn.is-darkroom .btt-ring-track {
+  stroke: rgba(148, 163, 184, 0.18);
+}
+.btt-ring-progress {
+  fill: none;
+  stroke: #0284C7;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 131.95;
+  stroke-dashoffset: 131.95;
+  transition: stroke-dashoffset 120ms linear, stroke 320ms ease;
+}
+.btt-ring-btn.is-darkroom .btt-ring-progress {
+  stroke: #7DD3FC;
+}
+
+@keyframes shutterRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.35);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.65);
+    opacity: 0;
+  }
+}
+.cursor-shutter-ripple {
+  position: fixed;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(2, 132, 199, 0.7);
+  pointer-events: none;
+  z-index: 9998;
+  animation: shutterRipple 460ms var(--apple-ease) forwards;
+}
+.cursor-shutter-ripple.is-dark {
+  border-color: rgba(125, 211, 252, 0.8);
+}
+
+/* Cycle 7 (v4.7 — Vogue/Kinfolk Editorial Drop Cap & Scroll-Velocity Kinetic Skew) */
+.editorial-dropcap::first-letter {
+  font-family: "Noto Serif SC", "Cormorant Garamond", serif;
+  font-size: 2.65rem;
+  font-weight: 600;
+  line-height: 0.92;
+  float: left;
+  padding-top: 3px;
+  padding-right: 10px;
+  color: #0F172A;
+}
+
+.marquee-velocity-wrap {
+  will-change: transform;
+  transform-origin: center center;
+}
+
+/* Cycle 8 (v4.8 — Lightbox Loupe Zoom & Awwwards Mobile Glass Bottom Pill) */
+#lightbox-img {
+  transition: transform 420ms var(--apple-ease);
+  transform-origin: 50% 50%;
+}
+#lightbox-media-frame.is-zoomed #lightbox-img {
+  transform: scale(1.85);
+}
+
+.mobile-glass-nav {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 43;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 14px 32px -10px rgba(15, 23, 42, 0.24);
+  transition: background-color 360ms var(--apple-ease), border-color 360ms var(--apple-ease);
+}
+@media (min-width: 768px) {
+  .mobile-glass-nav {
+    display: none;
+  }
+}
+.mobile-glass-nav__link {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 6px 11px;
+  border-radius: 999px;
+  color: #475569;
+  white-space: nowrap;
+  transition: background-color 280ms var(--apple-ease), color 280ms var(--apple-ease);
+}
+.mobile-glass-nav__link.is-active {
+  background: #0F172A;
+  color: #FFFFFF;
+}
+.mobile-glass-nav.is-darkroom {
+  background: rgba(11, 19, 43, 0.86);
+  border-color: rgba(125, 211, 252, 0.25);
+}
+.mobile-glass-nav.is-darkroom .mobile-glass-nav__link {
+  color: #94A3B8;
+}
+.mobile-glass-nav.is-darkroom .mobile-glass-nav__link.is-active {
+  background: #7DD3FC;
+  color: #0B132B;
+}
+@media (max-width: 767px) {
+  .floating-audio-dock {
+    bottom: 68px;
+  }
+  .btt-ring-btn {
+    bottom: 68px;
+    right: 14px;
+  }
+}
+
+/* Cycle 9 (v4.9 — Guaranteed Responsive Era Cards + Lightbox Zoom Specificity + Editorial Colophon) */
+.era-card-item {
+  width: 100%;
+}
+@media (min-width: 768px) {
+  .era-card-item {
+    width: calc((100% - 1.75rem) / 2);
+  }
+}
+@media (min-width: 1024px) {
+  .era-card-item {
+    width: calc((100% - 3.5rem) / 3);
+  }
+}
+
+#lightbox-modal #lightbox-media-frame.is-zoomed #lightbox-img {
+  transform: scale(1.85);
+}
+
+/* Cycle 11 (v4.11 — Awwwards 35mm Darkroom Contact Sheet / Light Table Mode) */
+.contact-sheet-card {
+  position: relative;
+  background: rgba(17, 28, 56, 0.84);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 14px;
+  padding: 10px 10px 12px;
+  transition:
+    transform 460ms var(--apple-ease),
+    border-color 360ms var(--apple-ease),
+    box-shadow 460ms var(--apple-ease),
+    background-color 360ms var(--apple-ease);
+  animation: contactSheetReveal 520ms var(--apple-ease) both;
+  animation-delay: var(--sheet-delay, 0ms);
+}
+.contact-sheet-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(125, 211, 252, 0.55);
+  background: rgba(20, 34, 68, 0.96);
+  box-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(125, 211, 252, 0.22);
+}
+.contact-sheet-card .sheet-photo {
+  transition: transform 620ms var(--apple-ease), filter 380ms var(--apple-ease);
+}
+.contact-sheet-card:hover .sheet-photo {
+  transform: scale(1.045);
+}
+#darkroom-contact-sheet.darkroom-fuji .sheet-photo {
+  filter: contrast(1.06) saturate(0.88) hue-rotate(-8deg) brightness(1.02);
+}
+#darkroom-contact-sheet.darkroom-grain .sheet-photo {
+  filter: contrast(1.14) saturate(0.76) sepia(0.14);
+}
+#darkroom-contact-sheet.darkroom-polaroid .contact-sheet-card {
+  background: #F8FAFC;
+  border-color: rgba(255, 255, 255, 0.92);
+  color: #0F172A;
+}
+#darkroom-contact-sheet.darkroom-polaroid .sheet-meta-code {
+  color: #0284C7;
+}
+#darkroom-contact-sheet.darkroom-polaroid .sheet-title {
+  color: #0F172A;
+}
+#darkroom-contact-sheet.darkroom-polaroid .sheet-dl-btn {
+  color: #475569;
+  border-color: rgba(148, 163, 184, 0.45);
+}
+@keyframes contactSheetReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Cycle 13 (v4.13 — Codrops Editorial clip-path Image Unmask & Inner Scroll Parallax) */
+.era-parallax-frame {
+  clip-path: inset(8% 5% 8% 5% round 16px);
+  transition: clip-path 980ms var(--apple-ease);
+  will-change: clip-path;
+}
+.era-parallax-frame.is-unmasked {
+  clip-path: inset(0% 0% 0% 0% round 0px);
+}
+.era-parallax-img {
+  transform: translate3d(0, var(--era-py, 0px), 0) scale(1.1);
+  transition: transform 680ms var(--apple-ease);
+  will-change: transform;
+}
+.group:hover .era-parallax-img {
+  transform: translate3d(0, var(--era-py, 0px), 0) scale(1.16);
+}
+@media (prefers-reduced-motion: reduce) {
+  .era-parallax-frame {
+    clip-path: none !important;
+  }
+  .era-parallax-img {
+    transform: none !important;
+  }
+}
+
+/* Cycle 15 (v4.15 — Awwwards Custom Selection & Editorial Link Underlines) */
+::selection {
+  background: #0F172A;
+  color: #E0F2FE;
+}
+#darkroom-gallery ::selection,
+#lightbox-modal ::selection {
+  background: #7DD3FC;
+  color: #0B132B;
+}
+footer a {
+  position: relative;
+  display: inline-block;
+}
+footer a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 380ms var(--apple-ease);
+  opacity: 0.6;
+}
+footer a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Cycle 16 (v4.16 — Awwwards Left-Margin Vertical Editorial Folio Rail) */
+.editorial-folio-rail {
+  position: fixed;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%) rotate(180deg);
+  writing-mode: vertical-rl;
+  z-index: 42;
+  display: none;
+  align-items: center;
+  gap: 12px;
+  font-family: "Space Mono", monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(30, 41, 59, 0.56);
+  pointer-events: none;
+  user-select: none;
+  transition: color 360ms var(--apple-ease);
+}
+@media (min-width: 1380px) {
+  .editorial-folio-rail {
+    display: flex;
+  }
+}
+.editorial-folio-rail__rule {
+  width: 1px;
+  height: 36px;
+  background: currentColor;
+  opacity: 0.35;
+}
+.editorial-folio-rail.is-darkroom {
+  color: rgba(186, 230, 253, 0.65);
+}
+
+/* Cycle 17 (v4.17 — Awwwards Masked Split-Line Hero Typography Choreography) */
+.hero-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.hero-line-reveal {
+  display: block;
+  transform: translateY(108%);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: heroSplitReveal 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: var(--hero-delay, 0.12s);
+}
+@keyframes heroSplitReveal {
+  from {
+    transform: translateY(108%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-line-reveal {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Cycle 19 (v4.19 — Awwwards Sibling-Dimming Spotlight Focus) */
+@media (hover: hover) and (pointer: fine) {
+  #darkroom-contact-grid .contact-sheet-card {
+    transition:
+      transform 460ms var(--apple-ease),
+      border-color 360ms var(--apple-ease),
+      box-shadow 460ms var(--apple-ease),
+      background-color 360ms var(--apple-ease),
+      opacity 360ms var(--apple-ease),
+      filter 360ms var(--apple-ease);
+  }
+  #darkroom-contact-grid:has(.contact-sheet-card:hover) .contact-sheet-card:not(:hover) {
+    opacity: 0.54;
+    filter: brightness(0.88);
+  }
+  #era-cards-grid:has(.era-card-item:hover) .era-card-item:not(:hover) {
+    opacity: 0.78;
+  }
+}
+
+/* Cycle 20 (v4.20 — Awwwards Sculptural Pull Quote & Lightroom Lights-Out HUD) */
+.editorial-pullquote {
+  position: relative;
+  padding-left: 1.5rem;
+  border-left: 2px solid rgba(56, 189, 248, 0.55);
+}
+.editorial-pullquote::before {
+  content: "“";
+  position: absolute;
+  left: 0.45rem;
+  top: -0.9rem;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 3.4rem;
+  line-height: 1;
+  color: rgba(125, 211, 252, 0.36);
+  pointer-events: none;
+  user-select: none;
+}
+#lightbox-modal.is-lights-out #lightbox-caption-bar,
+#lightbox-modal.is-lights-out #lightbox-thumbs {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translateY(10px) !important;
+}
+#lightbox-caption-bar,
+#lightbox-thumbs {
+  transition: opacity 280ms var(--apple-ease), visibility 280ms var(--apple-ease), transform 280ms var(--apple-ease);
+}
+
+/* Cycle 21 (v4.21 — Cinema Darkroom Safelight Atmosphere, Radial Vignette & Layer Containment) */
+#artist-profile,
+#era-archive,
+#darkroom-gallery {
+  contain: layout style;
+}
+#darkroom-gallery {
+  --safelight-color: rgba(56, 189, 248, 0.16);
+  transition: background-color 520ms var(--apple-ease);
+}
+#darkroom-gallery[data-safelight="fuji"] {
+  --safelight-color: rgba(45, 212, 191, 0.17);
+}
+#darkroom-gallery[data-safelight="grain"] {
+  --safelight-color: rgba(251, 191, 36, 0.15);
+}
+#darkroom-gallery[data-safelight="polaroid"] {
+  --safelight-color: rgba(165, 180, 252, 0.17);
+}
+#darkroom-gallery .ambient-glow-night {
+  background: radial-gradient(circle, var(--safelight-color) 0%, transparent 70%);
+  transition: background 600ms var(--apple-ease);
+}
+#darkroom-gallery::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 58%, rgba(4, 8, 20, 0.46) 100%);
+  z-index: 0;
+}
+
+/* Cycle 22 (v4.22 — Awwwards Print-Editorial Floating Footnotes) */
+.editorial-fn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Space Mono", monospace;
+  font-size: 9.5px;
+  line-height: 1;
+  color: #0284C7;
+  background: rgba(224, 242, 254, 0.85);
+  border: 1px solid rgba(125, 211, 252, 0.7);
+  border-radius: 999px;
+  width: 15px;
+  height: 15px;
+  margin: 0 2px;
+  vertical-align: super;
+  cursor: help;
+  transition: transform 280ms var(--apple-ease), background-color 240ms ease, color 240ms ease;
+}
+.editorial-fn:hover,
+.editorial-fn:focus-visible {
+  transform: translateY(-2px);
+  background: #0F172A;
+  color: #E0F2FE;
+  border-color: #0F172A;
+  outline: none;
+}
+.editorial-fn::after {
+  content: attr(data-note);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px) scale(0.96);
+  width: 228px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.94);
+  backdrop-filter: blur(12px);
+  color: #F8FAFC;
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 11.5px;
+  line-height: 1.55;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-align: left;
+  box-shadow: 0 16px 36px -12px rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(125, 211, 252, 0.25);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 280ms var(--apple-ease), visibility 280ms var(--apple-ease), transform 300ms var(--apple-ease);
+  z-index: 40;
+}
+.editorial-fn:hover::after,
+.editorial-fn:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+/* Cycle 24 (v4.24 — Darkroom Pointer-Tracking Ambient Enlarger Lamp & Crystal Scrollbar) */
+#darkroom-gallery::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--dr-lamp-op, 0);
+  background: radial-gradient(
+    620px circle at var(--dr-mx, 50%) var(--dr-my, 50%),
+    var(--safelight-color, rgba(56, 189, 248, 0.16)),
+    transparent 62%
+  );
+  transition: opacity 480ms var(--apple-ease);
+  z-index: 0;
+}
+
+/* Cycle 25 (v4.25 — Awwwards Print-Editorial Index Table & Floating Hover Preview) */
+.era-index-row {
+  transition: background-color 280ms var(--apple-ease), padding-left 360ms var(--apple-ease), opacity 300ms var(--apple-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  #era-index-rows:has(.era-index-row:hover) .era-index-row:not(:hover) {
+    opacity: 0.45;
+  }
+  .era-index-row:hover {
+    padding-left: 14px;
+  }
+}
+.era-hover-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 210px;
+  height: 270px;
+  padding: 8px 8px 24px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  box-shadow: 0 28px 54px -18px rgba(15, 23, 42, 0.34);
+  pointer-events: none;
+  z-index: 48;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(-200px, -200px, 0) scale(0.92);
+  transition: opacity 280ms var(--apple-ease), visibility 280ms var(--apple-ease);
+  will-change: transform, opacity;
+}
+.era-hover-preview.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+@media (hover: none), (pointer: coarse) {
+  .era-hover-preview {
+    display: none;
+  }
+}
+
+/* 细滚动条美化（冰晶渐变质感） */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #DCEAF7;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #93C5FD 0%, #38BDF8 55%, #0284C7 100%);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #7DD3FC 0%, #0EA5E9 100%);
+}
+
+/* Cycle 29 (v4.29 — Editorial Micro-Typography Balance & Hanging Punctuation) */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+blockquote {
+  hanging-punctuation: first;
+}
+
+/* Cycle 30 (v4.30 — Awwwards Minimalist Animated Hairline Scroll Cue) */
+.hero-scroll-cue {
+  transition: opacity 420ms var(--apple-ease), transform 420ms var(--apple-ease);
+}
+.hero-scroll-cue.is-hidden {
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+}
+.hero-hairline-track {
+  position: relative;
+  width: 44px;
+  height: 1px;
+  background: rgba(30, 41, 59, 0.18);
+  overflow: hidden;
+}
+.hero-hairline-thumb {
+  position: absolute;
+  inset: 0;
+  background: #0284C7;
+  animation: heroHairlineGlide 2.2s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+}
+@keyframes heroHairlineGlide {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(0%); }
+  100% { transform: translateX(100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-hairline-thumb {
+    animation: none;
+    transform: translateX(0);
+  }
+}
+
+/* Cycle 31 (v4.31 — Liquid-Glass Overhead Specular Refraction Ridge & Mobile Safe-Area Polish) */
+.frosted-glass {
+  position: relative;
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+}
+.frosted-glass::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.92) 50%, transparent 100%);
+  pointer-events: none;
+}
+@media (max-width: 767px) {
+  .mobile-glass-nav {
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+  .floating-audio-dock {
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  }
+  .btt-ring-btn {
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Cycle 32 (v4.32 — Awwwards Smooth Async Image Decode Fade-In) */
+img.img-fade-pending {
+  opacity: 0;
+  transition: opacity 520ms var(--apple-ease);
+}
+img.img-fade-ready {
+  opacity: 1;
+  transition: opacity 520ms var(--apple-ease);
+}
+
+/* Cycle 33 (v4.33 — Awwwards Marquee Edge-Fade Mask & Hover-to-Pause) */
+#marquee-velocity-wrap {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+#marquee-velocity-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Cycle 37 (v4.37 — Automatic Ambient Animations: Aurora Drift, 35mm Sprocket Roll & Frost Shimmer) */
+@keyframes ambientAuroraDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.78;
+  }
+  33% {
+    transform: translate3d(26px, -18px, 0) scale(1.08);
+    opacity: 0.96;
+  }
+  66% {
+    transform: translate3d(-20px, 22px, 0) scale(0.94);
+    opacity: 0.82;
+  }
+}
+.ambient-glow-ice {
+  animation: ambientAuroraDrift 16s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.ambient-glow-night {
+  animation: ambientAuroraDrift 20s ease-in-out infinite reverse;
+  will-change: transform, opacity;
+}
+
+@keyframes sprocketRoll {
+  from { background-position-x: 0px; }
+  to { background-position-x: -22px; }
+}
+.film-sprockets {
+  animation: sprocketRoll 1.4s linear infinite;
+  will-change: background-position;
+}
+#darkroom-gallery.is-sprockets-slow .film-sprockets {
+  animation-duration: 2.8s;
+}
+#darkroom-gallery.is-sprockets-paused .film-sprockets {
+  animation-play-state: paused;
+}
+
+@keyframes heroFrostShimmer {
+  0%, 72%, 100% {
+    background-position: 180% 0;
+  }
+  88% {
+    background-position: -60% 0;
+  }
+}
+.hero-frost-title {
+  background-image: linear-gradient(
+    112deg,
+    #1E293B 0%,
+    #1E293B 42%,
+    #38BDF8 50%,
+    #1E293B 58%,
+    #1E293B 100%
+  );
+  background-size: 240% 100%;
+  background-position: 180% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: heroFrostShimmer 8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes starEmblemPulse {
+  0%, 100% { opacity: 0.65; transform: scale(1) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.18) rotate(18deg); }
+}
+.star-emblem-pulse {
+  display: inline-block;
+  animation: starEmblemPulse 5.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-glow-ice,
+  .ambient-glow-night,
+  .film-sprockets,
+  .hero-frost-title,
+  .star-emblem-pulse {
+    animation: none !important;
+  }
+  .hero-frost-title {
+    color: #1E293B;
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+  }
+}
+
+/* v5.1 — 苹果/杂志风段落翻页景深动效（自由滚动不锁死，章节入场上浮聚焦 + 离场微缩退远） */
+.chapter-sheet {
+  --chap-scale: 1;
+  --chap-y: 0px;
+  --chap-op: 1;
+  --chap-blur: 0px;
+  transform: translate3d(0, var(--chap-y), 0) scale(var(--chap-scale));
+  opacity: var(--chap-op);
+  filter: blur(var(--chap-blur));
+  transform-origin: center top;
+  will-change: transform, opacity;
+}
+.chapter-sheet--darkroom {
+  border-radius: var(--chap-radius, 0px);
+  transition: background-color 520ms var(--apple-ease);
+}
+
+.chapter-turn-banner {
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  transform: translate3d(-50%, -14px, 0) scale(0.96);
+  z-index: 44;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 14px 32px -12px rgba(15, 23, 42, 0.18);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 360ms var(--apple-ease),
+    transform 440ms var(--apple-ease),
+    background-color 360ms var(--apple-ease),
+    border-color 360ms var(--apple-ease);
+}
+.chapter-turn-banner.is-shown {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0) scale(1);
+}
+.chapter-turn-banner.is-darkroom {
+  background: rgba(11, 19, 43, 0.88);
+  border-color: rgba(125, 211, 252, 0.3);
+}
+.chapter-turn-banner.is-darkroom #chapter-turn-num {
+  color: #7DD3FC;
+}
+.chapter-turn-banner.is-darkroom #chapter-turn-title {
+  color: #F8FAFC;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-sheet {
+    transform: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    border-radius: 0 !important;
+  }
+  .chapter-turn-banner {
+    display: none !important;
+  }
+}
+
+/* v6.3 — Olivier Larose 逐字滚动点亮宣言 & 巨幅指针聚光灯落款页脚 */
+.manifesto-char {
+  display: inline;
+  opacity: 0.16;
+  transition: opacity 140ms ease-out, color 220ms ease-out;
+}
+.manifesto-char.is-lit {
+  opacity: 1;
+}
+.footer-giant-brand {
+  position: relative;
+}
+.footer-giant-word {
+  font-size: clamp(4.5rem, 16vw, 13.5rem);
+  background: radial-gradient(
+    320px circle at var(--fx, 50%) var(--fy, 50%),
+    #0284C7 0%,
+    #38BDF8 34%,
+    rgba(30, 41, 59, 0.14) 72%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: transform 600ms var(--apple-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  .manifesto-char {
+    opacity: 1 !important;
+  }
+}
+
+/* v6.5 — Codegrid 标志性 clip-path 悬停画幅呼吸收缩 + 反向放大 */
+.contact-sheet-card .relative.aspect-\[4\/5\],
+.belt-frame-card .relative {
+  clip-path: inset(0% 0% 0% 0% round 10px);
+  transition: clip-path 560ms cubic-bezier(0.77, 0, 0.175, 1);
+}
+.contact-sheet-card:hover .relative.aspect-\[4\/5\],
+.belt-frame-card:hover .relative {
+  clip-path: inset(3% 3% 3% 3% round 12px);
+}
+.contact-sheet-card:hover .sheet-photo {
+  transform: scale(1.09);
+}
+.belt-frame-card img {
+  transition: transform 620ms cubic-bezier(0.77, 0, 0.175, 1), filter 380ms var(--apple-ease);
+}
+.belt-frame-card:hover img {
+  transform: scale(1.08);
+}
+
+/* v6.7 — Awwwards 丝滑 0fr → 1fr 纸媒问答手风琴 */
+.acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 420ms var(--apple-ease);
+}
+.acc-item.is-open .acc-panel {
+  grid-template-rows: 1fr;
+}
+.acc-panel-inner {
+  overflow: hidden;
+}
+.acc-icon {
+  display: inline-block;
+  transition: transform 380ms var(--apple-ease);
+}
+.acc-item.is-open .acc-icon {
+  transform: rotate(45deg);
+}
+
+/* v6.8 — Codegrid 35mm 鼠标光影拖尾暗房卡片动效 */
+.trail-photo-card {
+  position: absolute;
+  width: 176px;
+  height: 224px;
+  padding: 7px 7px 22px;
+  border-radius: 12px;
+  background: rgba(248, 250, 252, 0.95);
+  box-shadow: 0 24px 48px -16px rgba(2, 6, 23, 0.78);
+  pointer-events: none;
+  transform: translate3d(-50%, -50%, 0) scale(0.72) rotate(var(--tr-rot, 0deg));
+  opacity: 0;
+  transition: transform 520ms var(--apple-ease), opacity 420ms ease;
+  will-change: transform, opacity;
+  z-index: 2;
+}
+.trail-photo-card.is-in {
+  transform: translate3d(-50%, -50%, 0) scale(1) rotate(var(--tr-rot, 0deg));
+  opacity: 1;
+}
+.trail-photo-card.is-out {
+  transform: translate3d(-50%, -44%, 0) scale(0.86) rotate(var(--tr-rot, 0deg));
+  opacity: 0;
+}
+
+/* v6.9 — 0101 初雪星光彩蛋粒子 & 编年史卡牌轻柔 3D 微倾 */
+.winter-star-confetti {
+  position: fixed;
+  top: -16px;
+  pointer-events: none;
+  z-index: 65;
+  will-change: transform, opacity;
+  animation: winterStarFall var(--fall-dur, 3.2s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes winterStarFall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.6);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--fall-dx, 40px), 102vh, 0) rotate(var(--fall-rot, 320deg)) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* v6.10 — YouTube 创意个人站 Dynamic-Island 悬浮胶囊导航变形 & Roller 滚轮文字悬停 */
+#site-header {
+  transition:
+    background-color 420ms var(--apple-ease),
+    border-color 420ms var(--apple-ease),
+    max-width 520ms var(--apple-ease),
+    margin 520ms var(--apple-ease),
+    border-radius 520ms var(--apple-ease),
+    box-shadow 420ms var(--apple-ease);
+}
+@media (min-width: 768px) {
+  #site-header.is-island {
+    top: 10px;
+    max-width: 960px;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.96),
+      0 18px 40px -16px rgba(15, 23, 42, 0.16);
+  }
+  #site-header.is-island.is-darkroom {
+    border-color: rgba(125, 211, 252, 0.28);
+    box-shadow:
+      inset 0 1px 0 rgba(125, 211, 252, 0.16),
+      0 18px 40px -16px rgba(0, 0, 0, 0.6);
+  }
+}
+
+.roller-link {
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+}
+.roller-track {
+  display: flex;
+  flex-direction: column;
+  height: 1.3em;
+  line-height: 1.3em;
+  overflow: hidden;
+}
+.roller-track > span {
+  display: block;
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.roller-link:hover .roller-track > span {
+  transform: translateY(-100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .roller-link:hover .roller-track > span {
+    transform: none;
+  }
+}
+
+/* v6.11 — 借鉴 YouTube 交互唱片封套：悬停编年史卡牌时滑出迷你旋转黑胶边角 */
+.era-vinyl-peek {
+  position: absolute;
+  top: 10px;
+  right: -22px;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: radial-gradient(circle at center, #E0F2FE 0 18%, #0F172A 19% 28%, #1E293B 29% 34%, #0B132B 35% 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 8px 20px -6px rgba(2, 6, 23, 0.55);
+  opacity: 0;
+  transform: translateX(-18px) rotate(-90deg) scale(0.84);
+  transition: transform 560ms var(--apple-ease), opacity 380ms var(--apple-ease);
+  pointer-events: none;
+  z-index: 5;
+}
+.group:hover .era-vinyl-peek {
+  opacity: 0.96;
+  transform: translateX(-30px) rotate(120deg) scale(1);
+}
+
+/* v6.13 — YouTube 标志性 CTA 底部液态扫色微交互按钮 */
+.cta-sweep {
+  position: relative;
+  overflow: hidden;
+  transition: color 360ms var(--apple-ease), transform 360ms var(--apple-ease), box-shadow 360ms var(--apple-ease);
+}
+.cta-sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateY(102%);
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 0;
+}
+.cta-sweep--primary::before {
+  background: linear-gradient(135deg, #0284C7 0%, #38BDF8 100%);
+}
+.cta-sweep--secondary::before {
+  background: #0F172A;
+}
+.cta-sweep:hover::before {
+  transform: translateY(0%);
+}
+.cta-sweep--secondary:hover {
+  color: #FFFFFF;
+}
+.cta-sweep:hover {
+  transform: translateY(-1.5px);
+}
+
+/* v6.14 & v6.19 — 冬日来信墙便签卡微倾斜、半透明手账胶带与悬浮回正 */
+.letter-note-card {
+  position: relative;
+  transform: rotate(var(--note-rot, 0deg));
+  transition: transform 420ms var(--apple-ease), box-shadow 420ms var(--apple-ease), border-color 320ms ease;
+}
+.letter-note-card::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 54px;
+  height: 14px;
+  transform: translateX(-50%) rotate(calc(var(--note-rot, 0deg) * -1.8));
+  background: linear-gradient(90deg, rgba(186, 230, 253, 0.42), rgba(255, 255, 255, 0.72), rgba(186, 230, 253, 0.42));
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 2px;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+  pointer-events: none;
+}
+.letter-note-card:hover {
+  transform: rotate(0deg) translateY(-4px);
+  box-shadow: 0 20px 36px -16px rgba(15, 23, 42, 0.16);
+}
+@keyframes notePopIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(var(--note-rot, 0deg));
+  }
+}
+.letter-note-card.is-new {
+  animation: notePopIn 480ms var(--apple-ease) both;
+}
+
+/* v6.16 — Hyperplexed 邻近 Bento 卡片 1.5px 发光边框遮罩 (mask-composite: exclude) */
+.bento-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(
+    360px circle at var(--sx, -200px) var(--sy, -200px),
+    rgba(56, 189, 248, 0.72),
+    rgba(125, 211, 252, 0.22) 45%,
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 360ms var(--apple-ease);
+  z-index: 6;
+}
+.bento-grid-stage:hover .bento-card::before {
+  opacity: 1;
+}
+
+/* v6.17 — 反向双轨跑马灯第二轨 */
+.marquee-track--reverse {
+  animation-direction: reverse;
+  animation-duration: 34s;
+}
+
+/* v6.18 — 移动端底栏智能滚隐（下滑收起释放阅读视野，上滑立即呼出） */
+.mobile-glass-nav {
+  transition:
+    background-color 360ms var(--apple-ease),
+    border-color 360ms var(--apple-ease),
+    transform 380ms var(--apple-ease),
+    opacity 320ms var(--apple-ease);
+}
+.mobile-glass-nav.is-tucked {
+  transform: translate3d(-50%, 84px, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* v6.21 — YouTube Awwwards 摄影站 35mm 原片 vs 暗房显影交互对比滑杆 */
+.compare-img-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  pointer-events: none;
+  user-select: none;
+}
+.compare-img-raw {
+  clip-path: inset(0 calc(100% - var(--split, 52%)) 0 0);
+}
+.darkroom-compare-fuji {
+  filter: contrast(1.1) saturate(0.86) hue-rotate(-10deg) brightness(0.97);
+}
+.darkroom-compare-grain {
+  filter: contrast(1.22) saturate(0.65) sepia(0.12) brightness(0.95);
+}
+.darkroom-compare-polaroid {
+  filter: contrast(1.06) saturate(0.88) sepia(0.24) brightness(1.02);
+}
+.compare-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split, 52%);
+  width: 2px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 18px rgba(125, 211, 252, 0.75);
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 12;
+}
+.compare-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: rgba(11, 19, 43, 0.78);
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  color: #E0F2FE;
+  font-family: "Space Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 26px rgba(2, 6, 23, 0.5);
+  transition: transform 220ms var(--apple-ease), background 220ms ease;
+}
+.compare-slider-box:hover .compare-handle,
+.compare-slider-box:focus-visible .compare-handle {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: rgba(2, 132, 199, 0.85);
+}
+
+/* v6.22 & v6.23 — YouTube 交互黑胶唱片架快捷胶囊轨（零裁剪自适应排列） */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.vinyl-shelf-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3.5px 9px;
+  border-radius: 999px;
+  font-family: "Space Mono", monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.65);
+  color: #475569;
+  transition: transform 240ms var(--apple-ease), background 240ms ease, color 240ms ease, border-color 240ms ease;
+  cursor: pointer;
+}
+.vinyl-shelf-pill:hover {
+  background: rgba(255, 255, 255, 0.98);
+  color: #0F172A;
+  transform: translateY(-1px);
+}
+.vinyl-shelf-pill.is-active {
+  background: #0F172A;
+  border-color: #0F172A;
+  color: #E0F2FE;
+  box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.45);
+}
+.vinyl-shelf-dot {
+  width: 5.5px;
+  height: 5.5px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+/* v6.23 — 首屏叠层拍立得滚动景深微视差（GPU 合成层） */
+#hero-photo-stage {
+  will-change: transform;
+}
+
+/* v6.26 — YouTube 杂志排印单向滑入细下划线微动效 */
+.editorial-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  background-position: bottom left;
+  padding-bottom: 1px;
+  transition: background-size 320ms cubic-bezier(0.65, 0, 0.35, 1), color 220ms ease;
+}
+.editorial-link:hover {
+  background-size: 100% 1px;
+}
+
+/* v6.27 — 全站键盘聚焦冰蓝编辑光环（Awwwards 无障碍细节） */
+button:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #0284C7;
+  outline-offset: 2px;
+}
+#darkroom-gallery button:focus-visible,
+#darkroom-gallery [tabindex]:focus-visible,
+#lightbox-modal button:focus-visible {
+  outline-color: #7DD3FC;
+}
+
+/* v6.28 — 顶部灵动岛实时黑胶播放三段跃动频谱指示器 */
+.nav-eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
+}
+.nav-eq-bars > span {
+  width: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  animation: navEqPulse 0.9s ease-in-out infinite alternate;
+}
+.nav-eq-bars > span:nth-child(1) { height: 5px; animation-delay: 0s; }
+.nav-eq-bars > span:nth-child(2) { height: 10px; animation-delay: 0.22s; }
+.nav-eq-bars > span:nth-child(3) { height: 7px; animation-delay: 0.42s; }
+@keyframes navEqPulse {
+  from { transform: scaleY(0.35); }
+  to { transform: scaleY(1); }
+}
+#site-header.is-darkroom #nav-audio-indicator {
+  color: #BAE6FD;
+  border-color: rgba(125, 211, 252, 0.35);
+  background: rgba(56, 189, 248, 0.16);
+}
+
+/* Cycle 26 (v4.26 — Awwwards Print Monograph Stylesheet) */
+@media print {
+  #editorial-curtain,
+  #snow-bokeh-canvas,
+  #winter-cursor,
+  #site-header,
+  #chapter-rail,
+  #editorial-folio-rail,
+  #floating-audio-dock,
+  #btt-ring-btn,
+  #mobile-glass-nav,
+  #toast-msg,
+  #era-hover-preview,
+  .film-grain-overlay {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+  section, article {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
