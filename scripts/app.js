@@ -250,14 +250,15 @@ window.addEventListener('scroll', syncScrollChrome, { passive: true });
 window.addEventListener('resize', syncScrollChrome, { passive: true });
 syncScrollChrome();
 
-// 镜头对焦 IntersectionObserver
+// 镜头对焦 IntersectionObserver（v7.4 低阈值即时清透对焦）
 const focusObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.classList.add('is-visible');
+      focusObserver.unobserve(entry.target);
     }
   });
-}, { threshold: 0.12 });
+}, { threshold: 0.02, rootMargin: '0px 0px -16px 0px' });
 
 document.querySelectorAll('.focus-reveal').forEach(el => focusObserver.observe(el));
 
@@ -3699,6 +3700,52 @@ function spawnHeartBurst(anchorEl) {
     setTimeout(() => el.remove(), 760);
   });
 }
+
+// v7.4: 暗房 35mm 胶片传送带支持鼠标水平拖拽轻扫（自动区分点击打开灯箱与横向拖拽浏览）
+(function initDarkroomBeltScrub() {
+  const viewport = document.getElementById('gallery-grid');
+  if (!viewport) return;
+  let down = false;
+  let dragged = false;
+  let startX = 0;
+  let scrubOffset = 0;
+
+  viewport.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || e.target.closest('button')) return;
+    down = true;
+    dragged = false;
+    startX = e.clientX;
+    viewport.classList.add('is-scrubbing');
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!down) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 6) dragged = true;
+    if (!dragged) return;
+    const track = document.getElementById('darkroom-belt-track');
+    if (track) {
+      const next = Math.max(-420, Math.min(420, scrubOffset + dx * 0.65));
+      track.style.marginLeft = `${next.toFixed(1)}px`;
+    }
+  }, { passive: true });
+
+  window.addEventListener('pointerup', (e) => {
+    if (!down) return;
+    down = false;
+    viewport.classList.remove('is-scrubbing');
+    const track = document.getElementById('darkroom-belt-track');
+    if (dragged && track) {
+      scrubOffset = parseFloat(track.style.marginLeft) || 0;
+      const swallowClick = (ev) => {
+        ev.stopPropagation();
+        ev.preventDefault();
+      };
+      viewport.addEventListener('click', swallowClick, { capture: true, once: true });
+      setTimeout(() => viewport.removeEventListener('click', swallowClick, { capture: true }), 80);
+    }
+  });
+})();
 
 window.addEventListener('DOMContentLoaded', () => {
   renderAll();
