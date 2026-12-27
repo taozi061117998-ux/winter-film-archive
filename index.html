@@ -49,7 +49,7 @@
     }
   </script>
 
-  <link rel="stylesheet" href="./styles/main.css?v=631" />
+  <link rel="stylesheet" href="./styles/main.css?v=702" />
 </head>
 <body class="antialiased editorial-grid-bg text-[#1E293B] selection:bg-white selection:text-sky-700">
 
@@ -109,8 +109,9 @@
         </button>
       </div>
 
-      <!-- 中间章节锚点（v6.10 借鉴 YouTube 个人站 Roller 滚轮文字悬停动效） -->
-      <nav id="site-nav" class="hidden md:flex items-center gap-2 text-xs font-mono tracking-[0.14em] uppercase text-[#475569]">
+      <!-- 中间章节锚点（v7.1 Apple visionOS 丝滑跟随玻璃胶囊 + Roller 滚轮文字） -->
+      <nav id="site-nav" class="relative hidden md:flex items-center gap-1.5 text-xs font-mono tracking-[0.14em] uppercase text-[#475569]">
+        <span id="nav-sliding-pill" class="nav-sliding-pill" aria-hidden="true"></span>
         <a href="#hero" data-section="hero" class="nav-link roller-link is-active hover:text-sky-600"><span class="roller-track"><span>01. 封面</span><span aria-hidden="true">01. 封面</span></span></a>
         <a href="#artist-profile" data-section="artist-profile" class="nav-link roller-link hover:text-sky-600"><span class="roller-track"><span>02. 人物志</span><span aria-hidden="true">02. 人物志</span></span></a>
         <a href="#era-archive" data-section="era-archive" class="nav-link roller-link hover:text-sky-600"><span class="roller-track"><span>03. 编年史</span><span aria-hidden="true">03. 编年史</span></span></a>
@@ -1706,7 +1707,7 @@
   <!-- ===================================================================== -->
   <!-- 核心脚本 -->
   <!-- ===================================================================== -->
-  <script src="./data/config.js?v=631"></script>
-  <script src="./scripts/app.js?v=631"></script>
+  <script src="./data/config.js?v=702"></script>
+  <script src="./scripts/app.js?v=702"></script>
 </body>
 </html>

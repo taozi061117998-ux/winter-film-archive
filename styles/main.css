@@ -2386,6 +2386,139 @@ a:focus-visible,
   background: rgba(56, 189, 248, 0.16);
 }
 
+/* v7.1 — Apple visionOS 导航丝滑跟随玻璃胶囊 + 高光折射相纸反光 + 触觉按压反馈 */
+#site-nav .nav-link {
+  position: relative;
+  z-index: 2;
+}
+#site-nav .nav-link.is-active {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+.nav-sliding-pill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  border-radius: 999px;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 249, 255, 0.86) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 1),
+    0 6px 16px -6px rgba(15, 23, 42, 0.16);
+  transition:
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    width 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 260ms ease,
+    background-color 360ms ease,
+    border-color 360ms ease;
+}
+#site-header.is-darkroom .nav-sliding-pill {
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.22) 0%, rgba(14, 165, 233, 0.12) 100%);
+  border-color: rgba(125, 211, 252, 0.38);
+  box-shadow:
+    inset 0 1px 1px rgba(224, 242, 254, 0.32),
+    0 8px 20px -6px rgba(2, 6, 23, 0.55);
+}
+
+/* 首屏 35mm 拍立得表面真实相纸高光反光层 */
+.hero-stack-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 25;
+  opacity: 0;
+  background: radial-gradient(
+    280px circle at var(--hx, 50%) var(--hy, 35%),
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(224, 242, 254, 0.16) 35%,
+    transparent 70%
+  );
+  transition: opacity 320ms ease;
+}
+.hero-stack-card[data-slot="front"]:hover::after {
+  opacity: 1;
+}
+
+/* 全站按钮统一微触觉按压反馈 */
+button:not(:disabled):active,
+.cta-sweep:active,
+.vinyl-shelf-pill:active {
+  transform: scale(0.972);
+}
+
+/* v7.2 — 黑胶真实锥面高光纹理 + 呼吸式曲目氛围光环 + 暗房传送带边缘柔化遮罩 + 时代卡牌氛围晕染 */
+.vinyl-grooves {
+  background:
+    conic-gradient(
+      from 25deg,
+      rgba(255, 255, 255, 0) 0deg,
+      rgba(255, 255, 255, 0.14) 24deg,
+      rgba(255, 255, 255, 0) 56deg,
+      rgba(255, 255, 255, 0) 180deg,
+      rgba(255, 255, 255, 0.12) 206deg,
+      rgba(255, 255, 255, 0) 240deg
+    ),
+    radial-gradient(circle at center, #0F172A 0%, #0F172A 26%, transparent 26.5%),
+    repeating-radial-gradient(circle at center, #111827 0px, #111827 2px, #1E293B 3px, #0F172A 4px);
+}
+@keyframes vinylAuraBreathe {
+  0%, 100% { opacity: 0.55; transform: scale(0.96); }
+  50% { opacity: 0.92; transform: scale(1.08); }
+}
+#vinyl-turntable {
+  position: relative;
+}
+#vinyl-turntable::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+  background: radial-gradient(circle, var(--vinyl-aura, rgba(125, 211, 252, 0.5)) 0%, transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 420ms ease;
+}
+#vinyl-turntable.is-playing::before {
+  animation: vinylAuraBreathe 3.2s ease-in-out infinite;
+}
+#vinyl-turntable > button,
+#vinyl-turntable > svg {
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 768px) {
+  #gallery-grid {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4.5%, #000 95.5%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 4.5%, #000 95.5%, transparent 100%);
+  }
+}
+
+.era-card-item[data-era-id="savage"]:hover {
+  box-shadow: 0 26px 52px -18px rgba(14, 165, 233, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+.era-card-item[data-era-id="spicy"]:hover {
+  box-shadow: 0 26px 52px -18px rgba(249, 115, 22, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+.era-card-item[data-era-id="drama"]:hover {
+  box-shadow: 0 26px 52px -18px rgba(225, 29, 72, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+.era-card-item[data-era-id="supernova"]:hover {
+  box-shadow: 0 26px 52px -18px rgba(56, 189, 248, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+.era-card-item[data-era-id="whiplash"]:hover {
+  box-shadow: 0 26px 52px -18px rgba(100, 116, 139, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
 /* Cycle 26 (v4.26 — Awwwards Print Monograph Stylesheet) */
 @media print {
   #editorial-curtain,

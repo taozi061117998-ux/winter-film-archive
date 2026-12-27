@@ -234,6 +234,7 @@ function syncScrollChrome() {
   navLinks.forEach(link => {
     link.classList.toggle('is-active', link.dataset.section === activeId);
   });
+  if (typeof window.syncNavSlidingPill === 'function') window.syncNavSlidingPill();
   railItems.forEach(item => {
     item.classList.toggle('is-active', item.dataset.section === activeId);
   });
@@ -803,6 +804,7 @@ function renderEraCards() {
     return `
       <article
         onclick="openStageModal('${item.id}')"
+        data-era-id="${item.id}"
         style="--stagger: ${idx * 65}ms;"
         class="era-card-item era-card-enter craft-spotlight group frosted-glass rounded-3xl overflow-hidden hover:shadow-xl hover:shadow-sky-900/10 hover:border-white hover:-translate-y-1.5 transition-all duration-500 cursor-pointer flex flex-col"
       >
@@ -3585,6 +3587,57 @@ function fillLetterQuickPrompt(text) {
   input.value = text;
   input.focus();
 }
+
+// v7.1: Apple visionOS 导航丝滑跟随玻璃胶囊 + 首屏拍立得光标相纸高光追踪
+(function initVisionOSNavPillAndSheen() {
+  const nav = document.getElementById('site-nav');
+  const pill = document.getElementById('nav-sliding-pill');
+  const links = nav ? Array.from(nav.querySelectorAll('.nav-link')) : [];
+  let hoveredLink = null;
+
+  function movePillTo(el, instant) {
+    if (!pill || !el) return;
+    if (instant) pill.style.transition = 'none';
+    pill.style.width = `${el.offsetWidth}px`;
+    pill.style.transform = `translate3d(${el.offsetLeft}px, 0, 0)`;
+    pill.style.opacity = '1';
+    if (instant) {
+      void pill.offsetWidth;
+      pill.style.transition = '';
+    }
+  }
+
+  window.syncNavSlidingPill = function (instant) {
+    if (hoveredLink) return;
+    const active = nav && nav.querySelector('.nav-link.is-active');
+    if (active && active.offsetWidth > 0) movePillTo(active, instant);
+  };
+
+  if (nav && pill && links.length) {
+    links.forEach((link) => {
+      link.addEventListener('pointerenter', () => {
+        hoveredLink = link;
+        movePillTo(link, false);
+      });
+    });
+    nav.addEventListener('pointerleave', () => {
+      hoveredLink = null;
+      window.syncNavSlidingPill(false);
+    });
+    window.addEventListener('resize', () => window.syncNavSlidingPill(true), { passive: true });
+    window.addEventListener('load', () => window.syncNavSlidingPill(true));
+    setTimeout(() => window.syncNavSlidingPill(true), 120);
+  }
+
+  const stackCards = Array.from(document.querySelectorAll('.hero-stack-card'));
+  stackCards.forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--hx', `${(e.clientX - rect.left).toFixed(0)}px`);
+      card.style.setProperty('--hy', `${(e.clientY - rect.top).toFixed(0)}px`);
+    }, { passive: true });
+  });
+})();
 
 window.addEventListener('DOMContentLoaded', () => {
   renderAll();
