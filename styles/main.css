@@ -2607,6 +2607,41 @@ button:not(:disabled):active,
   transition: transform 320ms var(--apple-ease), background-color 280ms ease, color 280ms ease, box-shadow 280ms ease;
 }
 
+/* v7.6 — 全站极细冰蓝磨砂滚动条 + 暗房 Apple 分段控件滑动胶囊 */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(220, 234, 247, 0.45);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.42);
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(2, 132, 199, 0.72);
+  background-clip: content-box;
+}
+
+.darkroom-filter-pill {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  height: 28px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #BAE6FD 0%, #7DD3FC 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 6px 14px -4px rgba(56, 189, 248, 0.45);
+  pointer-events: none;
+  z-index: 1;
+  transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1), width 380ms cubic-bezier(0.16, 1, 0.3, 1), top 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+#darkroom-filter-group .darkroom-filter-btn.bg-ice-300 {
+  background-color: transparent !important;
+}
+
 /* Cycle 26 (v4.26 — Awwwards Print Monograph Stylesheet) */
 @media print {
   #editorial-curtain,

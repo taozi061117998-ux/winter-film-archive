@@ -3768,6 +3768,36 @@ function spawnHeartBurst(anchorEl) {
   });
 })();
 
+// v7.6: 暗房 4 种滤镜 Apple 分段滑动胶囊控制器
+(function initDarkroomFilterSlidingPill() {
+  const group = document.getElementById('darkroom-filter-group');
+  const pill = document.getElementById('darkroom-filter-pill');
+  if (!group || !pill) return;
+  const btns = Array.from(group.querySelectorAll('.darkroom-filter-btn'));
+
+  function syncPill(targetBtn, instant) {
+    if (!targetBtn || !targetBtn.offsetWidth) return;
+    if (instant) pill.style.transition = 'none';
+    pill.style.width = `${targetBtn.offsetWidth}px`;
+    pill.style.height = `${targetBtn.offsetHeight}px`;
+    pill.style.top = `${targetBtn.offsetTop}px`;
+    pill.style.transform = `translate3d(${targetBtn.offsetLeft}px, 0, 0)`;
+    if (instant) {
+      void pill.offsetWidth;
+      pill.style.transition = '';
+    }
+  }
+
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => syncPill(btn, false));
+  });
+  window.addEventListener('resize', () => {
+    const active = btns.find((b) => b.dataset.filter === activeDarkroomFilter) || btns[0];
+    syncPill(active, true);
+  }, { passive: true });
+  setTimeout(() => syncPill(btns[0], true), 120);
+})();
+
 window.addEventListener('DOMContentLoaded', () => {
   renderAll();
   renderVinylShelfStrip();
