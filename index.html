@@ -49,7 +49,7 @@
     }
   </script>
 
-  <link rel="stylesheet" href="./styles/main.css?v=801" />
+  <link rel="stylesheet" href="./styles/main.css?v=802" />
 </head>
 <body class="antialiased editorial-grid-bg text-[#1E293B] selection:bg-white selection:text-sky-700">
 
@@ -972,63 +972,82 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 冬日来信墙（去外层大盒，便签直接铺在雪地画布上） -->
+  <!-- 冬日来信群聊（群聊气泡 + 15 条精选留言自动滚动 + 本地实时发送） -->
   <!-- ===================================================================== -->
-  <section id="winter-letter-wall" class="relative z-20 pt-8 pb-20 md:pb-28 px-5 sm:px-8 max-w-7xl mx-auto">
+  <section id="winter-letter-wall" class="relative z-20 pt-8 pb-20 md:pb-28 px-5 sm:px-8 max-w-5xl mx-auto">
     <div class="focus-reveal pt-10 border-t border-slate-900/10">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8">
-        <div class="flex items-baseline gap-3">
-          <h2 class="font-display italic text-3xl sm:text-4xl font-semibold text-[#0F172A]">
-            Winter Letters <span class="inline-block font-serif not-italic text-xl sm:text-2xl font-normal text-[#475569] sm:ml-2">冬日来信墙</span>
-          </h2>
-          <span id="letter-wall-count" class="font-mono text-[10px] tracking-[0.14em] text-slate-400 tabular-nums">
-            06 NOTES
+      <div class="flex flex-wrap items-baseline justify-between gap-4 pb-6">
+        <h2 class="font-display italic text-3xl sm:text-4xl font-semibold text-[#0F172A]">
+          Winter Letters <span class="inline-block font-serif not-italic text-xl sm:text-2xl font-normal text-[#475569] sm:ml-2">冬日来信群聊</span>
+        </h2>
+        <div class="flex items-center gap-2.5">
+          <span id="letter-wall-count" class="font-mono text-[11px] tracking-[0.12em] text-slate-500 tabular-nums">
+            15 条留言
           </span>
+          <button
+            id="chat-scroll-toggle"
+            type="button"
+            class="px-2.5 py-1 rounded-md bg-white/80 hover:bg-white border border-slate-900/12 font-mono text-[11px] text-slate-600 hover:text-[#0F172A] transition-colors cursor-pointer"
+          >
+            暂停滚动
+          </button>
+        </div>
+      </div>
+
+      <!-- 群聊主窗口（同心圆角：外 20px / 内边距 8px / 内栏 12px） -->
+      <div class="winter-chat-shell bg-white/75 border border-slate-900/10 overflow-hidden">
+        <!-- 群聊顶栏 -->
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-900/8 bg-white/70 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="flex -space-x-1.5 shrink-0" aria-hidden="true">
+              <span class="w-6 h-6 rounded-full bg-sky-200 border border-white flex items-center justify-center font-mono text-[10px] text-sky-900">初</span>
+              <span class="w-6 h-6 rounded-full bg-slate-800 border border-white flex items-center justify-center font-mono text-[10px] text-white">冬</span>
+              <span class="w-6 h-6 rounded-full bg-indigo-100 border border-white flex items-center justify-center font-mono text-[10px] text-indigo-900">雪</span>
+            </div>
+            <span class="font-sans text-xs sm:text-[13px] font-medium text-[#0F172A] truncate">Winter MYs · 01.01 冬日来信群</span>
+          </div>
+          <span class="font-mono text-[10px] text-slate-400 shrink-0">悬停暂停 · 可滚轮浏览</span>
         </div>
 
-        <!-- 紧凑便签投递表单 -->
-        <form id="letter-wall-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full lg:w-auto">
-          <input
-            id="letter-author-input"
-            type="text"
-            maxlength="14"
-            placeholder="昵称（选填）"
-            class="sm:w-32 px-3 py-2 rounded-md bg-white/85 border border-slate-900/12 text-xs text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-sky-600 transition-colors"
-          />
-          <input
-            id="letter-text-input"
-            type="text"
-            maxlength="60"
-            required
-            placeholder="写给金冬天的一句话..."
-            class="sm:w-64 md:w-72 px-3 py-2 rounded-md bg-white/85 border border-slate-900/12 text-xs text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-sky-600 transition-colors"
-          />
-          <button
-            type="submit"
-            class="px-4 py-2 rounded-md bg-[#0F172A] hover:bg-sky-700 text-white font-sans text-xs font-medium shrink-0 transition-colors cursor-pointer"
-          >
-            贴上便签
-          </button>
-          <button
-            id="letter-shuffle-btn"
-            type="button"
-            class="px-3 py-2 rounded-md bg-white/80 hover:bg-white border border-slate-900/12 font-mono text-[11px] text-slate-600 hover:text-[#0F172A] transition-colors shrink-0 cursor-pointer"
-            title="随机重排"
-          >
-            重排
-          </button>
-        </form>
-      </div>
+        <!-- 自动滚动群聊消息区 -->
+        <div id="winter-chat-viewport" class="winter-chat-viewport h-[430px] sm:h-[460px] overflow-y-auto px-4 sm:px-6 py-5">
+          <div id="letter-wall-grid" class="space-y-4">
+            <!-- JS 动态渲染 15 条群聊消息 + 本地新发消息 -->
+          </div>
+        </div>
 
-      <!-- 一键灵感寄语 -->
-      <div class="flex flex-wrap items-center gap-2 pb-6">
-        <button type="button" onclick="fillLetterQuickPrompt('在零度以下的冬夜里，愿金冬天永远健康快乐')" class="px-2.5 py-1 rounded-sm bg-white/70 hover:bg-white border border-slate-900/10 font-sans text-[11px] text-[#475569] hover:text-[#0F172A] transition-colors cursor-pointer">冬日初雪快乐</button>
-        <button type="button" onclick="fillLetterQuickPrompt('每次听《Spark》的高音都会起鸡皮疙瘩，冬日主唱永远封神')" class="px-2.5 py-1 rounded-sm bg-white/70 hover:bg-white border border-slate-900/10 font-sans text-[11px] text-[#475569] hover:text-[#0F172A] transition-colors cursor-pointer">Spark 高音封神</button>
-        <button type="button" onclick="fillLetterQuickPrompt('期待在下一场巡演灯海里，再一次听见你的清澈现场')" class="px-2.5 py-1 rounded-sm bg-white/70 hover:bg-white border border-slate-900/10 font-sans text-[11px] text-[#475569] hover:text-[#0F172A] transition-colors cursor-pointer">期待下次巡演相见</button>
-      </div>
+        <!-- 底部群聊输入栏 -->
+        <div class="px-4 sm:px-5 py-3.5 border-t border-slate-900/8 bg-white/80 space-y-2.5">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="fillLetterQuickPrompt('在零度以下的冬夜里，愿金冬天永远健康快乐')" class="px-2.5 py-1 rounded-md bg-slate-100/90 hover:bg-sky-100/80 font-sans text-[11px] text-[#475569] hover:text-[#0F172A] transition-colors cursor-pointer">冬日初雪快乐</button>
+            <button type="button" onclick="fillLetterQuickPrompt('每次听《Spark》的高音都会起鸡皮疙瘩，冬日主唱永远封神')" class="px-2.5 py-1 rounded-md bg-slate-100/90 hover:bg-sky-100/80 font-sans text-[11px] text-[#475569] hover:text-[#0F172A] transition-colors cursor-pointer">Spark 高音封神</button>
+            <button type="button" onclick="fillLetterQuickPrompt('期待在下一场巡演灯海里，再一次听见你的清澈现场')" class="px-2.5 py-1 rounded-md bg-slate-100/90 hover:bg-sky-100/80 font-sans text-[11px] text-[#475569] hover:text-[#0F172A] transition-colors cursor-pointer">期待下次巡演相见</button>
+          </div>
 
-      <div id="letter-wall-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- JS 动态渲染 -->
+          <form id="letter-wall-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <input
+              id="letter-author-input"
+              type="text"
+              maxlength="14"
+              placeholder="群昵称（选填）"
+              class="sm:w-32 px-3 py-2 rounded-lg bg-slate-50 border border-slate-900/12 text-xs text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-sky-600 transition-colors"
+            />
+            <input
+              id="letter-text-input"
+              type="text"
+              maxlength="80"
+              required
+              placeholder="发一条冬日群聊消息..."
+              class="flex-1 px-3.5 py-2 rounded-lg bg-slate-50 border border-slate-900/12 text-xs text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-sky-600 transition-colors"
+            />
+            <button
+              type="submit"
+              class="px-5 py-2 rounded-lg bg-[#0F172A] hover:bg-sky-700 text-white font-sans text-xs font-medium shrink-0 transition-colors cursor-pointer"
+            >
+              发送
+            </button>
+          </form>
+        </div>
       </div>
     </div>
   </section>
@@ -1543,7 +1562,7 @@
   <!-- ===================================================================== -->
   <!-- 核心脚本 -->
   <!-- ===================================================================== -->
-  <script src="./data/config.js?v=801"></script>
-  <script src="./scripts/app.js?v=801"></script>
+  <script src="./data/config.js?v=802"></script>
+  <script src="./scripts/app.js?v=802"></script>
 </body>
 </html>

@@ -820,7 +820,7 @@ function renderEraCards() {
         onclick="openStageModal('${item.id}')"
         data-era-id="${item.id}"
         style="--stagger: ${idx * 55}ms;"
-        class="${spanClass} era-card-item era-card-enter group bg-white/75 border border-slate-900/10 rounded-lg overflow-hidden hover:border-slate-900/25 hover:-translate-y-1 transition-all duration-400 cursor-pointer flex flex-col"
+        class="${spanClass} era-card-item era-card-enter group bg-white/80 border border-slate-900/10 overflow-hidden hover:border-slate-900/25 hover:-translate-y-1 transition-all duration-400 cursor-pointer flex flex-col"
       >
         <div class="era-parallax-frame relative ${aspectClass} bg-sky-100/50 overflow-hidden">
           <img
@@ -830,13 +830,13 @@ function renderEraCards() {
             onerror="this.src='${FALLBACK_SVG}'"
             class="era-parallax-img w-full h-full object-cover object-top"
           />
-          <div class="absolute top-3 left-3 px-2 py-0.5 rounded-sm bg-white/90 font-mono text-[10px] tracking-wider text-[#0F172A]">
+          <div class="era-year-chip absolute top-2.5 left-2.5 px-2.5 py-0.5 bg-white/90 font-mono text-[10px] tracking-wider text-[#0F172A]">
             ${item.year}
           </div>
           <span class="era-vinyl-peek" aria-hidden="true"></span>
         </div>
 
-        <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
+        <div class="px-3.5 pt-4 pb-3 flex-1 flex flex-col justify-between space-y-3.5">
           <div>
             <div class="flex items-baseline justify-between gap-2">
               <h3 class="font-display italic text-2xl font-semibold text-[#0F172A] group-hover:text-sky-700 transition-colors">
@@ -3138,22 +3138,42 @@ function triggerWinterCelebration() {
   obs.observe(bar);
 })();
 
-// v6.14: 借鉴 YouTube 个人站互动留言墙「冬日来信墙」（纯前端 localStorage 持久化 + 点赞互动）
+// v8.2: 冬日来信群聊（15 条精选群聊消息 + 自动缓慢滚动 + 悬停/滚轮暂停 + 本地实时发送）
 (function initWinterLetterWall() {
   const grid = document.getElementById('letter-wall-grid');
+  const viewport = document.getElementById('winter-chat-viewport');
   const form = document.getElementById('letter-wall-form');
   const authorInput = document.getElementById('letter-author-input');
   const textInput = document.getElementById('letter-text-input');
-  if (!grid) return;
+  const scrollToggleBtn = document.getElementById('chat-scroll-toggle');
+  if (!grid || !viewport) return;
 
-  const STORAGE_KEY = 'winter_35mm_letters_v2';
+  const STORAGE_KEY = 'winter_35mm_groupchat_v1';
+  const AVATAR_TONES = [
+    'bg-sky-100 text-sky-900',
+    'bg-slate-800 text-white',
+    'bg-indigo-100 text-indigo-900',
+    'bg-amber-100 text-amber-900',
+    'bg-rose-100 text-rose-900',
+    'bg-emerald-100 text-emerald-900'
+  ];
+
   const DEFAULT_LETTERS = [
-    { id: 's1', author: '初雪邮差', date: '01.01', text: '每次听《Spark》的清亮高音，都像在零度以下的冬夜抬头看见一整片银河。', likes: 0, tone: 'bg-white/85', rot: -0.8 },
-    { id: 's2', author: 'MY · 釜山海风', date: '11.17', text: '从 Savage 一刀切短发一路追到 Whiplash，你的每一次回归都在刷新舞台审美上限。', likes: 0, tone: 'bg-sky-50/75', rot: 0.7 },
-    { id: 's3', author: '胶片显影员', date: '12.25', text: '台上锋芒毕露、台下笑眼弯弯的反差感，大概就是冬日最让人心动的魔法吧。', likes: 0, tone: 'bg-white/85', rot: -0.5 },
-    { id: 's4', author: '星河巡演前排', date: '10.21', text: '希望金冬天在每一个巡演夜晚都健康快乐，我们会在下一场灯海里再次重逢。', likes: 0, tone: 'bg-white/85', rot: 0.6 },
-    { id: 's5', author: 'Drama 红发拥护者', date: '11.10', text: '红发年末直拍真的可以循环一百遍，眼神掌控力完全是银幕级。', likes: 0, tone: 'bg-white/85', rot: -0.6 },
-    { id: 's6', author: '冬日热可可', date: '01.01', text: 'Winter is always the warmest season. 愿你永远自由、明朗、闪闪发光。', likes: 0, tone: 'bg-sky-50/75', rot: 0.5 }
+    { id: 'c01', author: '初雪邮差', time: '20:01', text: '每次听《Spark》的清亮高音，都像在零度以下的冬夜抬头看见一整片银河。', likes: 0, avatarIdx: 0 },
+    { id: 'c02', author: 'MY · 釜山海风', time: '20:03', text: '从 Savage 一刀切黑短发一路追到 Whiplash，你的每一次回归都在刷新舞台审美上限。', likes: 0, avatarIdx: 1 },
+    { id: 'c03', author: '胶片显影员', time: '20:06', text: '台上锋芒毕露、台下笑眼弯弯的反差感，大概就是金冬天最让人心动的魔法吧。', likes: 0, avatarIdx: 2 },
+    { id: 'c04', author: 'Drama 红发拥护者', time: '20:09', text: '红发年末直拍真的可以循环一百遍，眼神掌控力完全是银幕级！', likes: 0, avatarIdx: 4 },
+    { id: 'c05', author: 'SYNK 现场前排', time: '20:12', text: '在巡演现场听见《Spark》前奏响起的那一秒，整片灯海都安静下来了。', likes: 0, avatarIdx: 0 },
+    { id: 'c06', author: '栗棕初夏', time: '20:15', text: 'Spicy 时期的栗棕短发太明媚了，看一次直拍心情就会变好一整天。', likes: 0, avatarIdx: 3 },
+    { id: 'c07', author: '高音切片收藏家', time: '20:18', text: 'Armageddon 桥梁段那一记清澈又带金属感的高音，每次听都会起鸡皮疙瘩。', likes: 0, avatarIdx: 1 },
+    { id: 'c08', author: '冬日热可可', time: '20:22', text: 'Winter is always the warmest season. 愿你永远自由、明朗、闪闪发光。', likes: 0, avatarIdx: 5 },
+    { id: 'c09', author: '0101 纪念日', time: '20:25', text: '生在新年第一天的女孩，把每年第一场初雪的好运都带给我们吧。', likes: 0, avatarIdx: 2 },
+    { id: 'c10', author: '黑短发白月光', time: '20:29', text: 'Savage 舞台的精准卡点到现在看依然惊艳，四代清冷美学天花板。', likes: 0, avatarIdx: 1 },
+    { id: 'c11', author: 'Supernova 星尘', time: '20:33', text: '精灵金发配冷白灯光，Supernova 每一帧截图都可以直接拿去洗 35mm 胶片！', likes: 0, avatarIdx: 3 },
+    { id: 'c12', author: 'Whiplash 节拍控', time: '20:37', text: '极简冷银造型和干脆利落的肩颈线条，Whiplash 的冷冽气场太绝了。', likes: 0, avatarIdx: 0 },
+    { id: 'c13', author: 'Lucid Dream 晚安', time: '20:41', text: '睡前必听《Lucid Dream》，金冬天的气声温柔得像把冬夜裹进毛毯里。', likes: 0, avatarIdx: 2 },
+    { id: 'c14', author: '星河巡演前排', time: '20:45', text: '希望金冬天在每一个巡演夜晚都健康快乐，我们会在下一场灯海里再次重逢。', likes: 0, avatarIdx: 4 },
+    { id: 'c15', author: '小狗系守护者', time: '20:50', text: '无论舞台多大、走得多远，记得按时吃饭好好休息，MY 会一直陪你走下去。', likes: 0, avatarIdx: 5 }
   ];
 
   function loadLetters() {
@@ -3165,9 +3185,12 @@ function triggerWinterCelebration() {
   }
 
   let letters = loadLetters();
+  let autoScrollEnabled = true;
+  let userInteracting = false;
+  let resumeTimer = null;
 
   function saveLetters() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(letters.slice(0, 18))); } catch (e) {}
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(letters.slice(-30))); } catch (e) {}
   }
 
   function escapeHTML(str) {
@@ -3177,34 +3200,64 @@ function triggerWinterCelebration() {
   function renderLetters(highlightId) {
     const countEl = document.getElementById('letter-wall-count');
     if (countEl) {
-      countEl.textContent = `${padTwo(letters.length)} NOTES`;
+      countEl.textContent = `${letters.length} 条留言`;
     }
-    grid.innerHTML = letters.map((item) => {
-      const isNew = item.id === highlightId ? ' is-new' : '';
-      const isUser = String(item.id || '').startsWith('u-');
+    grid.innerHTML = letters.map((item, idx) => {
+      const isMe = Boolean(item.me || String(item.id || '').startsWith('u-'));
+      const isNew = item.id === highlightId ? ' chat-msg-new' : '';
+      const initial = (item.author || '冬').trim().charAt(0).toUpperCase();
+      const toneCls = AVATAR_TONES[(item.avatarIdx !== undefined ? item.avatarIdx : idx) % AVATAR_TONES.length];
       const likedCls = item.liked
-        ? 'bg-sky-100/90 border-sky-300 text-sky-700'
-        : 'bg-white/90 hover:bg-sky-50 border-slate-200/80 hover:border-sky-300 text-slate-600 hover:text-sky-700';
-      return `
-        <article style="--note-rot: ${item.rot || 0}deg;" class="letter-note-card group${isNew} ${item.tone || 'bg-white/85'} relative rounded-2xl border border-white p-5 flex flex-col justify-between gap-4 shadow-xs">
-          ${isUser ? `<button type="button" data-del-id="${item.id}" class="letter-del-btn absolute top-3 right-3 w-6 h-6 rounded-full bg-white/80 hover:bg-rose-50 text-slate-400 hover:text-rose-500 border border-slate-200/70 text-[11px] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer" title="撤回这条本地便签" aria-label="撤回便签">×</button>` : ''}
-          <p class="font-serif text-sm text-[#1E293B] leading-[1.85] pr-4">“ ${escapeHTML(item.text)} ”</p>
-          <div class="pt-3 border-t border-slate-200/60 flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <div class="font-sans text-xs font-medium text-[#1E293B] truncate">${escapeHTML(item.author)}</div>
-              <div class="font-mono text-[9.5px] tracking-[0.16em] text-slate-400">POSTMARK · ${escapeHTML(item.date)}</div>
+        ? 'text-sky-600'
+        : 'text-slate-400 hover:text-sky-600';
+
+      if (isMe) {
+        return `
+          <div class="flex items-start justify-end gap-2.5${isNew}">
+            <div class="max-w-[82%] sm:max-w-[72%] flex flex-col items-end">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="font-mono text-[10px] text-slate-400">${escapeHTML(item.time || '刚刚')}</span>
+                <span class="font-sans text-[11px] font-medium text-slate-600">${escapeHTML(item.author)}</span>
+              </div>
+              <div class="chat-bubble-out bg-[#0F172A] text-white px-4 py-2.5 text-[13px] font-sans leading-relaxed">
+                ${escapeHTML(item.text)}
+              </div>
+              <div class="mt-1 flex items-center gap-2.5">
+                <button type="button" data-like-id="${item.id}" class="letter-like-btn inline-flex items-center gap-1 font-mono text-[10px] transition-colors cursor-pointer ${likedCls}">
+                  <span>${item.liked ? '♥' : '♡'}</span>
+                  ${item.likes > 0 ? `<span class="tabular-nums">${item.likes}</span>` : ''}
+                </button>
+                <button type="button" data-del-id="${item.id}" class="letter-del-btn font-mono text-[10px] text-slate-400 hover:text-rose-500 transition-colors cursor-pointer">撤回</button>
+              </div>
             </div>
-            <button
-              type="button"
-              data-like-id="${item.id}"
-              class="letter-like-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full border font-mono text-[10px] transition-colors cursor-pointer ${likedCls}"
-              aria-label="为这条冬日来信点赞"
-            >
-              <span>${item.liked ? '♥' : '♡'}</span>
-              <span class="tabular-nums">${item.likes || 0}</span>
-            </button>
+            <div class="w-8 h-8 rounded-full bg-sky-600 text-white font-sans text-xs font-medium flex items-center justify-center shrink-0 mt-0.5">
+              ${escapeHTML(initial)}
+            </div>
           </div>
-        </article>
+        `;
+      }
+
+      return `
+        <div class="flex items-start gap-2.5${isNew}">
+          <div class="w-8 h-8 rounded-full ${toneCls} font-sans text-xs font-medium flex items-center justify-center shrink-0 mt-0.5">
+            ${escapeHTML(initial)}
+          </div>
+          <div class="max-w-[82%] sm:max-w-[72%] flex flex-col items-start">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="font-sans text-[11px] font-medium text-slate-600">${escapeHTML(item.author)}</span>
+              <span class="font-mono text-[10px] text-slate-400">${escapeHTML(item.time || '20:00')}</span>
+            </div>
+            <div class="chat-bubble-in bg-white border border-slate-900/8 text-[#1E293B] px-4 py-2.5 text-[13px] font-sans leading-relaxed">
+              ${escapeHTML(item.text)}
+            </div>
+            <div class="mt-1 pl-1">
+              <button type="button" data-like-id="${item.id}" class="letter-like-btn inline-flex items-center gap-1 font-mono text-[10px] transition-colors cursor-pointer ${likedCls}" aria-label="点赞">
+                <span>${item.liked ? '♥' : '♡'}</span>
+                ${item.likes > 0 ? `<span class="tabular-nums">${item.likes}</span>` : ''}
+              </button>
+            </div>
+          </div>
+        </div>
       `;
     }).join('');
   }
@@ -3216,7 +3269,7 @@ function triggerWinterCelebration() {
       letters = letters.filter((x) => x.id !== id);
       saveLetters();
       renderLetters(null);
-      showToast('已撤回该条本地便签');
+      showToast('已撤回该条消息');
       return;
     }
     const btn = e.target.closest('.letter-like-btn');
@@ -3236,42 +3289,70 @@ function triggerWinterCelebration() {
       e.preventDefault();
       const text = textInput ? textInput.value.trim() : '';
       if (!text) return;
-      const author = (authorInput && authorInput.value.trim()) || '匿名 MY';
+      const author = (authorInput && authorInput.value.trim()) || '我 · MY';
       const now = new Date();
-      const dateStr = `${padTwo(now.getMonth() + 1)}.${padTwo(now.getDate())}`;
+      const timeStr = `${padTwo(now.getHours())}:${padTwo(now.getMinutes())}`;
       const newNote = {
         id: `u-${Date.now()}`,
         author,
-        date: dateStr,
+        time: timeStr,
         text,
-        likes: 1,
-        tone: 'bg-sky-50/95',
-        rot: Number(((Math.random() - 0.5) * 1.8).toFixed(1))
+        likes: 0,
+        me: true
       };
-      letters.unshift(newNote);
+      letters.push(newNote);
       saveLetters();
       renderLetters(newNote.id);
       if (textInput) textInput.value = '';
-      showToast('冬日来信已贴上纪念墙 ✦');
+      viewport.scrollTo({ top: viewport.scrollHeight, behavior: 'smooth' });
+      showToast('消息已发送至冬日来信群');
     });
   }
 
-  const shuffleBtn = document.getElementById('letter-shuffle-btn');
-  if (shuffleBtn) {
-    shuffleBtn.addEventListener('click', () => {
-      for (let i = letters.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [letters[i], letters[j]] = [letters[j], letters[i]];
-      }
-      letters.forEach((item) => {
-        item.rot = Number(((Math.random() - 0.5) * 2.2).toFixed(1));
-      });
-      renderLetters(null);
-      showToast('已重新整理冬日来信墙');
+  // 群聊自动平滑滚动（悬停或手动滚轮时自动暂停，到达底部后平滑回到顶部循环）
+  viewport.addEventListener('pointerenter', () => { userInteracting = true; });
+  viewport.addEventListener('pointerleave', () => { userInteracting = false; });
+  viewport.addEventListener('wheel', () => {
+    userInteracting = true;
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(() => { userInteracting = false; }, 2200);
+  }, { passive: true });
+  viewport.addEventListener('touchstart', () => { userInteracting = true; }, { passive: true });
+  viewport.addEventListener('touchend', () => {
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(() => { userInteracting = false; }, 2200);
+  }, { passive: true });
+
+  if (scrollToggleBtn) {
+    scrollToggleBtn.addEventListener('click', () => {
+      autoScrollEnabled = !autoScrollEnabled;
+      scrollToggleBtn.textContent = autoScrollEnabled ? '暂停滚动' : '继续滚动';
     });
+  }
+
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let scrollAccum = 0;
+  function stepChatScroll() {
+    if (autoScrollEnabled && !userInteracting && !reduceMotion) {
+      const maxScroll = viewport.scrollHeight - viewport.clientHeight;
+      if (maxScroll > 20) {
+        scrollAccum += 0.45;
+        if (scrollAccum >= 1) {
+          const px = Math.floor(scrollAccum);
+          scrollAccum -= px;
+          if (viewport.scrollTop + px >= maxScroll - 1) {
+            viewport.scrollTop = 0;
+          } else {
+            viewport.scrollTop += px;
+          }
+        }
+      }
+    }
+    requestAnimationFrame(stepChatScroll);
   }
 
   renderLetters(null);
+  requestAnimationFrame(stepChatScroll);
 })();
 
 // v6.16: 借鉴 YouTube 个人站氛围自定义 — 飘雪模式切换（轻雪 / 纷飞 / 静谧）
