@@ -3747,6 +3747,27 @@ function spawnHeartBurst(anchorEl) {
   });
 })();
 
+// v7.5: 精细指针设备上的磁吸微弹性按钮交互（Hero CTA 与返回顶部环形进度钮）
+(function initMagneticControls() {
+  const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!finePointer || reduceMotion) return;
+
+  const targets = Array.from(document.querySelectorAll('.cta-sweep, #btt-ring-btn'));
+  targets.forEach((el) => {
+    el.classList.add('is-magnetic-ready');
+    el.addEventListener('pointermove', (e) => {
+      const rect = el.getBoundingClientRect();
+      const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 9;
+      const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 7;
+      el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+    }, { passive: true });
+    el.addEventListener('pointerleave', () => {
+      el.style.transform = '';
+    });
+  });
+})();
+
 window.addEventListener('DOMContentLoaded', () => {
   renderAll();
   renderVinylShelfStrip();
