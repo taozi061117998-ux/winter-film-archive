@@ -2519,6 +2519,55 @@ button:not(:disabled):active,
   box-shadow: 0 26px 52px -18px rgba(100, 116, 139, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.96);
 }
 
+/* v7.3 — 暗房显影滑杆实时百分比 HUD + 来信墙点赞冰蓝星光粒子爆裂 */
+.compare-split-hud {
+  position: absolute;
+  top: calc(50% - 46px);
+  left: 50%;
+  transform: translate(-50%, 6px) scale(0.92);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(11, 19, 43, 0.84);
+  border: 1px solid rgba(125, 211, 252, 0.45);
+  color: #E0F2FE;
+  font-family: "Space Mono", monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease, transform 240ms var(--apple-ease);
+}
+.compare-slider-box.is-dragging .compare-split-hud,
+.compare-slider-box:focus-visible .compare-split-hud {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+.compare-slider-box.is-animating .compare-img-raw,
+.compare-slider-box.is-animating .compare-divider {
+  transition: clip-path 560ms var(--apple-ease), left 560ms var(--apple-ease);
+}
+
+@keyframes heartFloatBurst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.6) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--bx, 0px)), calc(-50% + var(--by, -34px))) scale(1.15) rotate(var(--br, 14deg));
+  }
+}
+.winter-heart-particle {
+  position: fixed;
+  z-index: 90;
+  pointer-events: none;
+  font-size: 11px;
+  color: #0284C7;
+  text-shadow: 0 2px 8px rgba(56, 189, 248, 0.45);
+  animation: heartFloatBurst 720ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 /* Cycle 26 (v4.26 — Awwwards Print Monograph Stylesheet) */
 @media print {
   #editorial-curtain,

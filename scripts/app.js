@@ -3216,6 +3216,7 @@ function triggerWinterCelebration() {
     if (!found) return;
     found.liked = !found.liked;
     found.likes = Math.max(0, (found.likes || 0) + (found.liked ? 1 : -1));
+    if (found.liked && typeof spawnHeartBurst === 'function') spawnHeartBurst(btn);
     saveLetters();
     renderLetters(null);
   });
@@ -3334,6 +3335,8 @@ function cycleSnowAtmosphere() {
   let currentGrade = 'fuji';
   let splitPct = 52;
   let dragging = false;
+  let hasPlayedIntro = false;
+  const splitHud = document.getElementById('compare-split-hud');
 
   const GRADE_META = {
     fuji: { cls: 'darkroom-compare-fuji', label: 'FUJI COLD 400' },
@@ -3375,6 +3378,7 @@ function cycleSnowAtmosphere() {
     splitPct = Math.max(5, Math.min(95, pct));
     sliderBox.style.setProperty('--split', `${splitPct.toFixed(1)}%`);
     sliderBox.setAttribute('aria-valuenow', String(Math.round(splitPct)));
+    if (splitHud) splitHud.textContent = `${Math.round(splitPct)}%`;
   }
 
   function setCompareMode(on, silent) {
@@ -3399,6 +3403,16 @@ function cycleSnowAtmosphere() {
       if (modeHint) modeHint.textContent = 'DRAG HANDLE TO COMPARE RAW VS FILM GRADE';
       syncCompareFrame();
       setGrade(currentGrade);
+      if (!hasPlayedIntro) {
+        hasPlayedIntro = true;
+        sliderBox.classList.add('is-animating');
+        setTimeout(() => updateSplit(36), 120);
+        setTimeout(() => updateSplit(62), 620);
+        setTimeout(() => {
+          updateSplit(50);
+          setTimeout(() => sliderBox.classList.remove('is-animating'), 560);
+        }, 1140);
+      }
       if (!silent) showToast('已开启 35mm 原片 vs 暗房显影对比滑杆');
     } else if (!silent) {
       const isSheet = typeof darkroomViewMode !== 'undefined' && darkroomViewMode === 'sheet';
@@ -3457,6 +3471,8 @@ function cycleSnowAtmosphere() {
 
   sliderBox.addEventListener('pointerdown', (e) => {
     dragging = true;
+    sliderBox.classList.remove('is-animating');
+    sliderBox.classList.add('is-dragging');
     if (sliderBox.setPointerCapture) {
       try { sliderBox.setPointerCapture(e.pointerId); } catch (err) {}
     }
@@ -3466,7 +3482,10 @@ function cycleSnowAtmosphere() {
     if (!dragging) return;
     updateFromClientX(e.clientX);
   });
-  const stopDrag = () => { dragging = false; };
+  const stopDrag = () => {
+    dragging = false;
+    sliderBox.classList.remove('is-dragging');
+  };
   sliderBox.addEventListener('pointerup', stopDrag);
   sliderBox.addEventListener('pointercancel', stopDrag);
 
@@ -3638,6 +3657,48 @@ function fillLetterQuickPrompt(text) {
     }, { passive: true });
   });
 })();
+
+// v7.3: 灯箱移动端左右滑动手势切图 + 来信墙点赞星光粒子爆裂
+(function initLightboxTouchSwipe() {
+  const modal = document.getElementById('lightbox-modal');
+  if (!modal) return;
+  let startX = 0, startY = 0;
+  modal.addEventListener('touchstart', (e) => {
+    if (!modal.classList.contains('is-open') || lightboxZoomed || e.touches.length !== 1) return;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+  }, { passive: true });
+  modal.addEventListener('touchend', (e) => {
+    if (!modal.classList.contains('is-open') || lightboxZoomed || !e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      navigateLightbox(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+})();
+
+function spawnHeartBurst(anchorEl) {
+  if (!anchorEl || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  const rect = anchorEl.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  const glyphs = ['♥', '✦', '❄', '♥', '★'];
+  glyphs.forEach((g, i) => {
+    const el = document.createElement('span');
+    el.className = 'winter-heart-particle';
+    el.textContent = g;
+    const angle = (-135 + i * 24 + (Math.random() - 0.5) * 12) * (Math.PI / 180);
+    const dist = 28 + Math.random() * 24;
+    el.style.left = `${cx}px`;
+    el.style.top = `${cy}px`;
+    el.style.setProperty('--bx', `${(Math.cos(angle) * dist).toFixed(1)}px`);
+    el.style.setProperty('--by', `${(Math.sin(angle) * dist).toFixed(1)}px`);
+    el.style.setProperty('--br', `${((Math.random() - 0.5) * 40).toFixed(0)}deg`);
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 760);
+  });
+}
 
 window.addEventListener('DOMContentLoaded', () => {
   renderAll();
