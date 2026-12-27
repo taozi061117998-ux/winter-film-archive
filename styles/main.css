@@ -1240,19 +1240,9 @@ html.has-custom-cursor .darkroom-hover-pill {
   }
 }
 
-/* Cycle 9 (v4.9 — Guaranteed Responsive Era Cards + Lightbox Zoom Specificity + Editorial Colophon) */
+/* v8.1: 时代编年史改用 12 列非对称 CSS Grid（7+5 / 4+4+4），卡牌宽度撑满各自栅格 */
 .era-card-item {
   width: 100%;
-}
-@media (min-width: 768px) {
-  .era-card-item {
-    width: calc((100% - 1.75rem) / 2);
-  }
-}
-@media (min-width: 1024px) {
-  .era-card-item {
-    width: calc((100% - 3.5rem) / 3);
-  }
 }
 
 #lightbox-modal #lightbox-media-frame.is-zoomed #lightbox-img {
