@@ -2686,6 +2686,17 @@ button:not(:disabled):active,
   animation: chatMsgSlideIn 360ms var(--apple-ease) both;
 }
 
+/* v8.3 — 冬日纪念工坊卡片与“抽取小卡 / 保存票根”按钮采用同心圆角 + 连续曲率 squircle */
+.studio-concentric-card {
+  --studio-outer-r: 24px;
+  border-radius: var(--studio-outer-r);
+  corner-shape: squircle;
+}
+.studio-concentric-btn {
+  border-radius: 13px;
+  corner-shape: squircle;
+}
+
 /* Cycle 26 (v4.26 — Awwwards Print Monograph Stylesheet) */
 @media print {
   #editorial-curtain,
