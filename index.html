@@ -49,7 +49,7 @@
     }
   </script>
 
-  <link rel="stylesheet" href="./styles/main.css?v=706" />
+  <link rel="stylesheet" href="./styles/main.css?v=707" />
 </head>
 <body class="antialiased editorial-grid-bg text-[#1E293B] selection:bg-white selection:text-sky-700">
 
@@ -743,26 +743,26 @@
         </div>
 
         <!-- 4 种暗房滤镜切换器 + 传送带控制（单行舒展排版，消除孤立折行按钮） -->
-        <div class="flex flex-wrap items-center gap-2 self-start">
-          <div id="darkroom-filter-group" class="relative inline-flex flex-wrap gap-1 p-1.5 rounded-2xl bg-midnight-800/90 border border-slate-700/70">
+        <div class="flex flex-wrap items-center gap-1.5 self-start">
+          <div id="darkroom-filter-group" class="relative inline-flex flex-wrap gap-0.5 p-1 rounded-2xl bg-midnight-800/90 border border-slate-700/70">
             <span id="darkroom-filter-pill" class="darkroom-filter-pill" aria-hidden="true"></span>
-            <button type="button" data-filter="natural" class="darkroom-filter-btn relative z-10 px-3 py-1.5 rounded-xl text-xs font-sans text-midnight-900 font-medium transition-colors cursor-pointer">
+            <button type="button" data-filter="natural" class="darkroom-filter-btn relative z-10 px-2.5 py-1.5 rounded-xl text-xs font-sans text-midnight-900 font-medium transition-colors cursor-pointer">
               雪日原片
             </button>
-            <button type="button" data-filter="fuji" class="darkroom-filter-btn relative z-10 px-3 py-1.5 rounded-xl text-xs font-sans text-slate-300 hover:text-white transition-colors cursor-pointer">
+            <button type="button" data-filter="fuji" class="darkroom-filter-btn relative z-10 px-2.5 py-1.5 rounded-xl text-xs font-sans text-slate-300 hover:text-white transition-colors cursor-pointer">
               富士冷调
             </button>
-            <button type="button" data-filter="grain" class="darkroom-filter-btn relative z-10 px-3 py-1.5 rounded-xl text-xs font-sans text-slate-300 hover:text-white transition-colors cursor-pointer">
+            <button type="button" data-filter="grain" class="darkroom-filter-btn relative z-10 px-2.5 py-1.5 rounded-xl text-xs font-sans text-slate-300 hover:text-white transition-colors cursor-pointer">
               胶片颗粒
             </button>
-            <button type="button" data-filter="polaroid" class="darkroom-filter-btn relative z-10 px-3 py-1.5 rounded-xl text-xs font-sans text-slate-300 hover:text-white transition-colors cursor-pointer">
+            <button type="button" data-filter="polaroid" class="darkroom-filter-btn relative z-10 px-2.5 py-1.5 rounded-xl text-xs font-sans text-slate-300 hover:text-white transition-colors cursor-pointer">
               复古拍立得
             </button>
           </div>
           <button
             id="belt-speed-btn"
             type="button"
-            class="px-3 py-2 rounded-2xl bg-midnight-800/90 border border-slate-700/70 text-xs font-mono text-slate-300 hover:border-ice-300/70 hover:text-white transition-all cursor-pointer whitespace-nowrap"
+            class="px-2.5 py-1.5 rounded-2xl bg-midnight-800/90 border border-slate-700/70 text-[11px] font-mono text-slate-300 hover:border-ice-300/70 hover:text-white transition-all cursor-pointer whitespace-nowrap"
             title="切换传送带巡航速度"
           >
             1.0× 巡航
@@ -770,14 +770,14 @@
           <button
             id="belt-toggle-btn"
             type="button"
-            class="px-3 py-2 rounded-2xl bg-midnight-800/90 border border-slate-700/70 text-xs font-mono text-ice-200 hover:border-ice-300/70 hover:text-white transition-all cursor-pointer whitespace-nowrap"
+            class="px-2.5 py-1.5 rounded-2xl bg-midnight-800/90 border border-slate-700/70 text-[11px] font-mono text-ice-200 hover:border-ice-300/70 hover:text-white transition-all cursor-pointer whitespace-nowrap"
           >
             PAUSE BELT ❚❚
           </button>
           <button
             id="darkroom-view-btn"
             type="button"
-            class="px-3 py-2 rounded-2xl bg-midnight-800/90 border border-slate-700/70 text-xs font-mono text-amber-200/90 hover:border-amber-300/70 hover:text-white transition-all cursor-pointer whitespace-nowrap"
+            class="px-2.5 py-1.5 rounded-2xl bg-midnight-800/90 border border-slate-700/70 text-[11px] font-mono text-amber-200/90 hover:border-amber-300/70 hover:text-white transition-all cursor-pointer whitespace-nowrap"
             title="在 35mm 胶片传送带与全览印样灯箱之间切换"
           >
             印样灯箱 ⊞
@@ -785,7 +785,7 @@
           <button
             id="darkroom-trail-btn"
             type="button"
-            class="px-3 py-2 rounded-2xl bg-midnight-800/90 border border-slate-700/70 text-xs font-mono text-sky-200/90 hover:border-sky-300/70 hover:text-white transition-all cursor-pointer whitespace-nowrap"
+            class="px-2.5 py-1.5 rounded-2xl bg-midnight-800/90 border border-slate-700/70 text-[11px] font-mono text-sky-200/90 hover:border-sky-300/70 hover:text-white transition-all cursor-pointer whitespace-nowrap"
             title="开启 Codegrid 风格鼠标光影拖尾暗房画布"
           >
             光影拖尾 ✦
@@ -793,7 +793,7 @@
           <button
             id="darkroom-compare-btn"
             type="button"
-            class="px-3 py-2 rounded-2xl bg-midnight-800/90 border border-slate-700/70 text-xs font-mono text-emerald-200/90 hover:border-emerald-300/70 hover:text-white transition-all cursor-pointer whitespace-nowrap"
+            class="px-2.5 py-1.5 rounded-2xl bg-midnight-800/90 border border-slate-700/70 text-[11px] font-mono text-emerald-200/90 hover:border-emerald-300/70 hover:text-white transition-all cursor-pointer whitespace-nowrap"
             title="拖动滑杆左右对比 35mm 原片与暗房胶片显影色调"
           >
             显影对比 ◧
@@ -801,7 +801,7 @@
           <button
             id="shutter-sfx-btn"
             type="button"
-            class="px-3 py-2 rounded-2xl bg-midnight-800/90 border border-slate-700/70 text-xs font-mono text-slate-400 hover:border-ice-300/70 hover:text-white transition-all cursor-pointer whitespace-nowrap"
+            class="px-2.5 py-1.5 rounded-2xl bg-midnight-800/90 border border-slate-700/70 text-[11px] font-mono text-slate-400 hover:border-ice-300/70 hover:text-white transition-all cursor-pointer whitespace-nowrap"
             title="开启或关闭 35mm 机械快门声效（默认静音）"
           >
             快门音 OFF
@@ -1709,7 +1709,7 @@
   <!-- ===================================================================== -->
   <!-- 核心脚本 -->
   <!-- ===================================================================== -->
-  <script src="./data/config.js?v=706"></script>
-  <script src="./scripts/app.js?v=706"></script>
+  <script src="./data/config.js?v=707"></script>
+  <script src="./scripts/app.js?v=707"></script>
 </body>
 </html>
