@@ -802,14 +802,27 @@ function renderEraCards() {
 
   grid.innerHTML = items.map((item, idx) => {
     const imgUrl = IMAGE_CONFIG.eras[item.id] || FALLBACK_SVG;
+    // v8.0 (规则 09 别让卡片一样大): 全览 5 张时采用 7+5 / 4+4+4 非对称杂志跨栏，筛选单张时宽幅呈现
+    let spanClass = 'md:col-span-4';
+    let aspectClass = 'aspect-[4/3]';
+    if (items.length === 1) {
+      spanClass = 'md:col-span-8 md:col-start-3';
+      aspectClass = 'aspect-[16/10]';
+    } else if (idx === 0) {
+      spanClass = 'md:col-span-7';
+      aspectClass = 'aspect-[16/10]';
+    } else if (idx === 1) {
+      spanClass = 'md:col-span-5';
+      aspectClass = 'aspect-[16/10] md:aspect-[4/3]';
+    }
     return `
       <article
         onclick="openStageModal('${item.id}')"
         data-era-id="${item.id}"
-        style="--stagger: ${idx * 65}ms;"
-        class="era-card-item era-card-enter craft-spotlight group frosted-glass rounded-3xl overflow-hidden hover:shadow-xl hover:shadow-sky-900/10 hover:border-white hover:-translate-y-1.5 transition-all duration-500 cursor-pointer flex flex-col"
+        style="--stagger: ${idx * 55}ms;"
+        class="${spanClass} era-card-item era-card-enter group bg-white/75 border border-slate-900/10 rounded-lg overflow-hidden hover:border-slate-900/25 hover:-translate-y-1 transition-all duration-400 cursor-pointer flex flex-col"
       >
-        <div class="era-parallax-frame relative aspect-[16/11] bg-sky-100/60 overflow-hidden">
+        <div class="era-parallax-frame relative ${aspectClass} bg-sky-100/50 overflow-hidden">
           <img
             src="${imgUrl}"
             alt="${item.title}"
@@ -817,33 +830,29 @@ function renderEraCards() {
             onerror="this.src='${FALLBACK_SVG}'"
             class="era-parallax-img w-full h-full object-cover object-top"
           />
-          <div class="absolute inset-0 bg-gradient-to-t from-midnight-900/40 via-transparent to-transparent opacity-80"></div>
-          <div class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full bg-white/85 backdrop-blur-xs font-mono text-[10px] tracking-wider text-[#1E293B]">
-            ${item.frame} · ${item.year}
-          </div>
-          <div class="absolute bottom-3.5 right-3.5 px-2.5 py-0.5 rounded-full bg-midnight-900/70 backdrop-blur-xs font-mono text-[9px] tracking-[0.18em] text-sky-200">
-            ${item.tone}
+          <div class="absolute top-3 left-3 px-2 py-0.5 rounded-sm bg-white/90 font-mono text-[10px] tracking-wider text-[#0F172A]">
+            ${item.year}
           </div>
           <span class="era-vinyl-peek" aria-hidden="true"></span>
         </div>
 
-        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+        <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
           <div>
-            <h3 class="font-display italic text-2xl font-semibold text-[#1E293B] group-hover:text-sky-700 transition-colors">
-              ${item.title}
-            </h3>
-            <div class="font-serif text-sm text-[#475569] mt-0.5">${item.subtitle}</div>
-            <p class="font-sans text-xs sm:text-sm text-[#475569] mt-3 leading-relaxed line-clamp-2">
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 class="font-display italic text-2xl font-semibold text-[#0F172A] group-hover:text-sky-700 transition-colors">
+                ${item.title}
+              </h3>
+              <span class="font-serif text-xs text-slate-500">${item.subtitle}</span>
+            </div>
+            <p class="font-sans text-[13px] text-[#475569] mt-2.5 leading-relaxed line-clamp-2">
               ${item.summary}
             </p>
           </div>
 
-          <div class="pt-3.5 border-t border-slate-200/60 flex items-center justify-between">
-            <div class="flex gap-1.5 flex-wrap">
-              ${item.tags.slice(0, 2).map(t => `<span class="px-2 py-0.5 rounded-md bg-white/80 text-sky-700 font-sans text-[10px] border border-white">#${t}</span>`).join('')}
-            </div>
-            <span class="font-mono text-[11px] text-[#1E293B] group-hover:text-sky-700 group-hover:translate-x-1 transition-all">
-              READ →
+          <div class="pt-3 border-t border-slate-900/8 flex items-center justify-between font-mono text-[10px] text-slate-500">
+            <span>${item.tracks.split('·')[0].trim()}</span>
+            <span class="text-[#0F172A] group-hover:text-sky-700 group-hover:translate-x-1 transition-all">
+              →
             </span>
           </div>
         </div>
@@ -865,7 +874,7 @@ if (eraViewToggleBtn) {
     const tableEl = document.getElementById('era-index-table');
     if (cardsEl) cardsEl.classList.toggle('hidden', isIndex);
     if (tableEl) tableEl.classList.toggle('hidden', !isIndex);
-    eraViewToggleBtn.textContent = isIndex ? '画册卡片 ⊞' : '目录索引 ☰';
+    eraViewToggleBtn.textContent = isIndex ? '画册视图' : '目录视图';
     if (!isIndex) {
       const prev = document.getElementById('era-hover-preview');
       if (prev) prev.classList.remove('is-active');
@@ -1302,7 +1311,7 @@ if (beltToggleBtn) {
     const track = document.getElementById('darkroom-belt-track');
     if (track) track.classList.toggle('is-paused', beltPaused);
     if (drGallerySection) drGallerySection.classList.toggle('is-sprockets-paused', beltPaused);
-    beltToggleBtn.textContent = beltPaused ? 'RESUME BELT ▶' : 'PAUSE BELT ❚❚';
+    beltToggleBtn.textContent = beltPaused ? '继续' : '暂停';
   });
 }
 
@@ -1314,7 +1323,7 @@ if (beltSpeedBtn) {
     const track = document.getElementById('darkroom-belt-track');
     if (track) track.classList.toggle('is-slow', beltSlow);
     if (drGallerySection) drGallerySection.classList.toggle('is-sprockets-slow', beltSlow);
-    beltSpeedBtn.textContent = beltSlow ? '0.5× 慢赏' : '1.0× 巡航';
+    beltSpeedBtn.textContent = beltSlow ? '0.5×' : '1.0×';
     beltSpeedBtn.classList.toggle('text-ice-200', beltSlow);
     beltSpeedBtn.classList.toggle('border-ice-300/60', beltSlow);
   });
@@ -2933,7 +2942,7 @@ function hydrateSmoothImages() {
     trailStage.classList.toggle('hidden', !on);
     trailBtn.classList.toggle('bg-sky-300/20', on);
     trailBtn.classList.toggle('border-sky-300/60', on);
-    trailBtn.textContent = on ? '退出拖尾 ✕' : '光影拖尾 ✦';
+    trailBtn.textContent = on ? '退出拖尾' : '光影拖尾';
 
     if (on) {
       if (typeof window.exitDarkroomCompareMode === 'function') window.exitDarkroomCompareMode(true);
@@ -3137,14 +3146,14 @@ function triggerWinterCelebration() {
   const textInput = document.getElementById('letter-text-input');
   if (!grid) return;
 
-  const STORAGE_KEY = 'winter_35mm_letters_v1';
+  const STORAGE_KEY = 'winter_35mm_letters_v2';
   const DEFAULT_LETTERS = [
-    { id: 's1', author: '初雪邮差', date: '01.01', text: '每次听《Spark》的清亮高音，都像在零度以下的冬夜抬头看见一整片银河。', likes: 101, tone: 'bg-white/85', rot: -0.9 },
-    { id: 's2', author: 'MY · 釜山海风', date: '11.17', text: '从 Savage 一刀切短发一路追到 Whiplash，你的每一次回归都在刷新舞台审美上限。', likes: 88, tone: 'bg-sky-50/90', rot: 0.8 },
-    { id: 's3', author: '胶片显影员', date: '12.25', text: '台上锋芒毕露、台下笑眼弯弯的反差感，大概就是冬日最让人心动的魔法吧。', likes: 76, tone: 'bg-white/85', rot: -0.6 },
-    { id: 's4', author: '星河巡演前排', date: '10.21', text: '希望金冬天在每一个巡演夜晚都健康快乐，我们会在下一场灯海里再次重逢 ★', likes: 64, tone: 'bg-indigo-50/75', rot: 0.7 },
-    { id: 's5', author: 'Drama 红发拥护者', date: '11.10', text: '红发年末直拍真的可以循环一百遍，眼神掌控力完全是银幕级！', likes: 59, tone: 'bg-white/85', rot: -0.7 },
-    { id: 's6', author: '冬日热可可', date: '01.01', text: 'Winter is always the warmest season. 愿你永远自由、明朗、闪闪发光。', likes: 92, tone: 'bg-sky-50/85', rot: 0.6 }
+    { id: 's1', author: '初雪邮差', date: '01.01', text: '每次听《Spark》的清亮高音，都像在零度以下的冬夜抬头看见一整片银河。', likes: 0, tone: 'bg-white/85', rot: -0.8 },
+    { id: 's2', author: 'MY · 釜山海风', date: '11.17', text: '从 Savage 一刀切短发一路追到 Whiplash，你的每一次回归都在刷新舞台审美上限。', likes: 0, tone: 'bg-sky-50/75', rot: 0.7 },
+    { id: 's3', author: '胶片显影员', date: '12.25', text: '台上锋芒毕露、台下笑眼弯弯的反差感，大概就是冬日最让人心动的魔法吧。', likes: 0, tone: 'bg-white/85', rot: -0.5 },
+    { id: 's4', author: '星河巡演前排', date: '10.21', text: '希望金冬天在每一个巡演夜晚都健康快乐，我们会在下一场灯海里再次重逢。', likes: 0, tone: 'bg-white/85', rot: 0.6 },
+    { id: 's5', author: 'Drama 红发拥护者', date: '11.10', text: '红发年末直拍真的可以循环一百遍，眼神掌控力完全是银幕级。', likes: 0, tone: 'bg-white/85', rot: -0.6 },
+    { id: 's6', author: '冬日热可可', date: '01.01', text: 'Winter is always the warmest season. 愿你永远自由、明朗、闪闪发光。', likes: 0, tone: 'bg-sky-50/75', rot: 0.5 }
   ];
 
   function loadLetters() {
@@ -3387,7 +3396,7 @@ function cycleSnowAtmosphere() {
     compareStage.classList.toggle('hidden', !on);
     compareBtn.classList.toggle('bg-emerald-300/20', on);
     compareBtn.classList.toggle('border-emerald-300/60', on);
-    compareBtn.textContent = on ? '退出对比 ✕' : '显影对比 ◧';
+    compareBtn.textContent = on ? '退出对比' : '显影对比';
 
     if (on) {
       if (trailStage && !trailStage.classList.contains('hidden') && trailBtn) {

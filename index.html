@@ -49,7 +49,7 @@
     }
   </script>
 
-  <link rel="stylesheet" href="./styles/main.css?v=707" />
+  <link rel="stylesheet" href="./styles/main.css?v=800" />
 </head>
 <body class="antialiased editorial-grid-bg text-[#1E293B] selection:bg-white selection:text-sky-700">
 
@@ -124,36 +124,27 @@
   <!-- ===================================================================== -->
   <!-- 1. 首屏 HERO：35mm 艺术杂志封面 + 叠层拍立得 + 冬日黑胶碟片 -->
   <!-- ===================================================================== -->
-  <section id="hero" data-chapter-num="01" data-chapter-title="35mm 杂志封面" class="chapter-sheet relative z-20 pt-10 pb-16 md:pt-16 md:pb-24 overflow-hidden">
-    <!-- 柔和冰雾光晕 -->
-    <div class="pointer-events-none absolute -top-24 -right-24 w-[520px] h-[520px] rounded-full ambient-glow-ice"></div>
-    <div class="pointer-events-none absolute bottom-0 -left-24 w-[420px] h-[420px] rounded-full ambient-glow-ice opacity-85"></div>
-
+  <section id="hero" data-chapter-num="01" data-chapter-title="35mm 杂志封面" class="chapter-sheet relative z-20 pt-8 pb-20 md:pt-14 md:pb-28 overflow-hidden">
     <div class="max-w-7xl mx-auto px-5 sm:px-8">
       <!-- 顶部杂志元数据细线栏 -->
-      <div class="flex items-center justify-between border-b border-white/70 pb-3 mb-10 md:mb-14 font-mono text-[10px] sm:text-[11px] tracking-[0.2em] text-slate-600 uppercase">
-        <span>ISSUE NO. 01 // KIM MIN-JEONG</span>
-        <span class="hidden sm:inline">ISO 400 · f/1.4 · 35MM EDITION</span>
-        <button type="button" onclick="triggerWinterCelebration()" class="cursor-pointer hover:text-sky-700 transition-colors" title="点击或键入 0101 触发初雪星光彩蛋">WINTER ARCHIVE <span class="star-emblem-pulse text-sky-600">★</span></button>
+      <div class="flex items-center justify-between border-b border-slate-900/10 pb-3 mb-12 md:mb-16 font-mono text-[10px] sm:text-[11px] tracking-[0.2em] text-slate-500 uppercase">
+        <span>KIM MIN-JEONG · 2001.01.01</span>
+        <span class="hidden sm:inline">35MM ARCHIVE</span>
+        <button type="button" onclick="triggerWinterCelebration()" class="cursor-pointer hover:text-sky-700 transition-colors" title="01.01 初雪彩蛋">01.01</button>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-        <!-- 左侧：杂志封面超大排印与诗意副标（DesignCourse / Flux 首屏节奏精修） -->
-        <div class="lg:col-span-6 space-y-5 relative">
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full bg-white/75 backdrop-blur-md border border-white/90 text-sky-700 font-mono text-[11px] tracking-[0.18em] shadow-xs">
-            <span class="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse"></span>
-            <span>AESPA · MAIN VOCALIST · 2001.01.01</span>
-          </div>
-
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <!-- 左侧：杂志封面超大排印与黑胶听歌室 -->
+        <div class="lg:col-span-6 space-y-6 relative">
           <div class="relative">
-            <h1 class="font-display italic font-semibold text-6xl sm:text-7xl xl:text-[5.5rem] leading-[0.95] tracking-tight text-[#1E293B]">
+            <h1 class="font-display italic font-semibold text-6xl sm:text-7xl xl:text-[5.75rem] leading-[0.94] tracking-tight text-[#0F172A]">
               <span class="hero-line-mask">
-                <span class="hero-line-reveal" style="--hero-delay: 0.08s;"><span class="hero-frost-title">Winter</span></span>
+                <span class="hero-line-reveal" style="--hero-delay: 0.08s;">Winter</span>
               </span>
             </h1>
-            <div class="hero-line-mask mt-2">
+            <div class="hero-line-mask mt-3">
               <div class="hero-line-reveal flex items-baseline gap-4" style="--hero-delay: 0.2s;">
-                <span class="font-serif text-2xl sm:text-3xl font-medium tracking-[0.22em] text-[#1E293B]">
+                <span class="font-serif text-2xl sm:text-3xl font-medium tracking-[0.18em] text-[#0F172A]">
                   金冬天
                 </span>
                 <span class="font-display italic text-xl sm:text-2xl text-sky-700">
@@ -163,46 +154,40 @@
             </div>
           </div>
 
-          <p class="hero-line-mask font-serif text-base sm:text-lg text-[#475569] leading-[1.9] max-w-lg">
+          <p class="hero-line-mask font-serif text-base sm:text-lg text-[#475569] leading-[1.85] max-w-md">
             <span class="hero-line-reveal" style="--hero-delay: 0.32s;">
-              清透如初雪降临的瞬间，炽热如星河爆发的清亮高音。<br />
-              用 35mm 胶片的细腻颗粒，定格属于冬日少女的光影、舞台与心动瞬间。
+              生于新年初雪之日。用 35mm 胶片定格金旼炡的舞台锋芒、清澈高音与柔软瞬间。
             </span>
           </p>
-          <p class="font-sans text-xs sm:text-sm text-slate-500 leading-[1.85] max-w-md border-l-2 border-sky-300/80 pl-3.5">
-            生于新岁第一日的釜山女孩，在赛博冷光与柔软冬雪之间自由游走——一开口是极具穿透力的冷冽主唱，一转身又带着令人心动的清澈笑意。
-          </p>
 
-          <!-- Round 4 & 13 (v6.13): YouTube 个人站 3 秒黄金法则液态扫色行动入口 -->
           <div class="flex flex-wrap items-center gap-3 pt-1">
             <a
               href="#darkroom-gallery"
-              class="cta-sweep cta-sweep--primary group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0F172A] text-white font-sans text-xs sm:text-[13px] font-medium shadow-md shadow-sky-900/15"
+              class="cta-sweep cta-sweep--primary group inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#0F172A] text-white font-sans text-xs sm:text-[13px] font-medium"
             >
-              <span class="relative z-10">探索冬夜暗房</span>
+              <span class="relative z-10">冬夜暗房</span>
               <span class="relative z-10 font-mono text-[11px] transition-transform duration-300 group-hover:translate-x-1">→</span>
             </a>
             <a
               href="#winter-studio"
-              class="cta-sweep cta-sweep--secondary group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/85 border border-white text-[#1E293B] font-sans text-xs sm:text-[13px] font-medium shadow-xs"
+              class="cta-sweep cta-sweep--secondary group inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-white/85 border border-slate-900/12 text-[#0F172A] font-sans text-xs sm:text-[13px] font-medium"
             >
-              <span class="relative z-10">定制专属票根</span>
-              <span class="relative z-10 font-mono text-[10px] text-sky-600 group-hover:text-sky-300 transition-colors">★</span>
+              <span class="relative z-10">定制票根</span>
             </a>
           </div>
 
-          <!-- 交互式：冬日氛围黑胶碟片卡片 + Cycle 23 液态玻璃曲目选择浮层 -->
-          <div class="pt-2 relative max-w-md w-full" id="vinyl-player-wrap">
-            <div class="inline-flex items-center gap-4 sm:gap-5 p-3.5 sm:p-4 rounded-2xl frosted-glass w-full">
+          <!-- 交互式：冬日氛围黑胶碟片卡片 -->
+          <div class="pt-3 relative max-w-md w-full" id="vinyl-player-wrap">
+            <div class="inline-flex items-center gap-4 sm:gap-5 p-3.5 sm:p-4 rounded-lg frosted-glass w-full">
               <!-- 可点击的黑胶唱片 + 金属唱臂 -->
               <div id="vinyl-turntable" class="vinyl-turntable">
                 <button
                   id="vinyl-toggle-btn"
                   type="button"
-                  class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full vinyl-grooves vinyl-paused shrink-0 shadow-md flex items-center justify-center group cursor-pointer focus:outline-none"
-                  title="点击播放/暂停音乐"
+                  class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full vinyl-grooves vinyl-paused shrink-0 flex items-center justify-center group cursor-pointer focus:outline-none"
+                  title="播放 / 暂停"
                 >
-                  <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-tr from-sky-200 via-white to-sky-300 border-2 border-white flex items-center justify-center shadow-inner">
+                  <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-sky-100 border-2 border-white flex items-center justify-center">
                     <div class="w-1.5 h-1.5 rounded-full bg-[#1E293B]"></div>
                   </div>
                   <span class="sr-only">播放或暂停黑胶音乐</span>
@@ -397,321 +382,215 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 1.5 人物志与声线注脚 / ARTIST PROFILE BENTO EDITORIAL (v6.1) -->
+  <!-- 1.5 人物志 / ARTIST PROFILE（去框套框开放式杂志跨页排版） -->
   <!-- ===================================================================== -->
-  <section id="artist-profile" data-chapter-num="02" data-chapter-title="冬日人物志" class="chapter-sheet relative z-20 pt-20 pb-8 md:pt-24 md:pb-12 px-5 sm:px-8 max-w-7xl mx-auto">
-    <div class="focus-reveal bento-grid-stage space-y-5">
-      <!-- 上半区：左 7 列人物专访与手写签名 + 右 5 列竖版肖像与实时首尔时间 -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        <!-- Bento 1：人物志主文 + 手写签名 -->
-        <div class="bento-card craft-spotlight lg:col-span-7 frosted-glass rounded-3xl p-7 sm:p-9 lg:p-10 flex flex-col justify-between gap-6">
-          <div class="space-y-5">
-            <div>
-              <div class="font-mono text-[11px] tracking-[0.24em] text-sky-700 uppercase mb-2.5" data-scramble="CHAPTER 02 // ARTIST PROFILE & VOCAL ESSAY">
-                CHAPTER 02 // ARTIST PROFILE &amp; VOCAL ESSAY
-              </div>
-              <h2 class="font-display italic text-3xl sm:text-4xl lg:text-[2.6rem] font-semibold text-[#1E293B] leading-tight">
-                Portrait in Snowlight <span class="inline-block font-serif not-italic text-xl sm:text-2xl font-normal text-[#475569] sm:ml-2">冬日人物志</span>
-              </h2>
-            </div>
+  <section id="artist-profile" data-chapter-num="02" data-chapter-title="冬日人物志" class="chapter-sheet relative z-20 pt-24 pb-12 md:pt-32 md:pb-16 px-5 sm:px-8 max-w-7xl mx-auto">
+    <div class="focus-reveal space-y-12">
+      <!-- 上半区：开放式杂志双栏（左 6 列人物志与签名，右 6 列无框裁切肖像） -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div class="lg:col-span-6 flex flex-col justify-between gap-8 lg:pt-2">
+          <div class="space-y-6">
+            <h2 class="font-display italic text-4xl sm:text-5xl font-semibold text-[#0F172A] leading-tight">
+              Portrait in Snowlight <span class="inline-block font-serif not-italic text-xl sm:text-2xl font-normal text-[#475569] sm:ml-2">冬日人物志</span>
+            </h2>
 
-            <div class="space-y-4 font-serif text-sm sm:text-[15px] text-[#475569] leading-[1.95]">
+            <div class="space-y-4 font-serif text-[15px] text-[#334155] leading-[1.95]">
               <p class="editorial-dropcap">
-                金旼炡（Kim Min-jeong），艺名 <span class="font-display italic text-[#1E293B] font-semibold">Winter</span><sup class="editorial-fn" tabindex="0" data-note="因生于 2001 年 1 月 1 日新年初雪之日，且气质澄澈冷冽，故定艺名为 Winter（金冬天），象征徽章为 ★ 臂铠。">1</sup>，2001 年 1 月 1 日出生于韩国釜山，是女团 aespa 的核心主唱与领舞之一。正如她诞生在新年第一场冬雪里的名字，她的声线兼具水晶般的透明质感与极具锋芒的金属穿透力。
+                金旼炡（Kim Min-jeong），艺名 <span class="font-display italic text-[#0F172A] font-semibold">Winter</span><sup class="editorial-fn" tabindex="0" data-note="因生于 2001 年 1 月 1 日新年初雪之日，且气质澄澈冷冽，故定艺名为 Winter（金冬天）。">1</sup>，2001 年 1 月 1 日出生于韩国釜山，是 aespa 的核心主唱与领舞之一。正如她诞生在新年第一场冬雪里的名字，她的声线兼具水晶般的透明质感与极具锋芒的金属穿透力。
               </p>
               <p>
-                无论是《Savage》《Armageddon》里劈开重拍电子音墙的高音华彩，还是个人单曲《Spark》<sup class="editorial-fn" tabindex="0" data-note="2024 年第二次世界巡演《SYNK : PARALLEL LINE》公开并收录的 Winter 个人 Solo 曲，以清亮抒情高音描绘星火与冬夜。">2</sup>中轻柔贴耳的星河独白，她总能以极稳的呼吸与精准的情绪层次，把每一首歌唱成自带银白光晕的电影片段。
+                无论是《Savage》《Armageddon》里劈开重拍音墙的高音华彩，还是个人单曲《Spark》<sup class="editorial-fn" tabindex="0" data-note="2024 年第二次世界巡演《SYNK : PARALLEL LINE》公开并收录的 Winter 个人 Solo 曲。">2</sup>中轻柔贴耳的星河独白，她总能以极稳的呼吸与精准的情绪层次，把每一首歌唱成自带银白光晕的电影片段。
               </p>
             </div>
-
-            <figure class="editorial-pullquote py-1">
-              <blockquote class="font-serif italic text-sm sm:text-[15px] text-[#1E293B] leading-relaxed">
-                在冷冽节拍与柔软笑意之间，每一帧快门都恰如初雪降临。
-              </blockquote>
-              <figcaption class="font-mono text-[9.5px] tracking-[0.2em] text-slate-400 uppercase mt-1">
-                — WINTER MONOGRAPH · NOTE 01.01
-              </figcaption>
-            </figure>
           </div>
 
-          <!-- 底部：档案参数 + 金冬天真实手写签名 -->
-          <div class="pt-4 border-t border-slate-200/75 flex flex-col sm:flex-row sm:items-end justify-between gap-5">
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-x-5 gap-y-3 flex-1">
+          <!-- 档案参数 + 金冬天真实手写签名 -->
+          <div class="pt-6 border-t border-slate-900/10 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-3 flex-1">
               <div>
-                <div class="font-mono text-[9.5px] tracking-[0.16em] text-slate-400 uppercase">REAL NAME</div>
-                <div class="font-serif text-sm font-medium text-[#1E293B] mt-0.5">金旼炡</div>
+                <div class="font-mono text-[9.5px] tracking-[0.16em] text-slate-400 uppercase">NAME</div>
+                <div class="font-serif text-sm font-medium text-[#0F172A] mt-0.5">金旼炡</div>
               </div>
               <div>
-                <div class="font-mono text-[9.5px] tracking-[0.16em] text-slate-400 uppercase">BIRTHDAY</div>
-                <div class="font-mono text-xs font-medium text-[#1E293B] mt-1">2001.01.01</div>
+                <div class="font-mono text-[9.5px] tracking-[0.16em] text-slate-400 uppercase">BORN</div>
+                <div class="font-mono text-xs font-medium text-[#0F172A] mt-1">2001.01.01</div>
               </div>
               <div>
-                <div class="font-mono text-[9.5px] tracking-[0.16em] text-slate-400 uppercase">HOMETOWN</div>
-                <div class="font-serif text-sm font-medium text-[#1E293B] mt-0.5">韩国 · 釜山</div>
+                <div class="font-mono text-[9.5px] tracking-[0.16em] text-slate-400 uppercase">ORIGIN</div>
+                <div class="font-serif text-sm font-medium text-[#0F172A] mt-0.5">釜山</div>
               </div>
               <div>
-                <div class="font-mono text-[9.5px] tracking-[0.16em] text-slate-400 uppercase">EMBLEM</div>
-                <div class="font-serif text-sm font-medium text-sky-700 mt-0.5">★ 臂铠 / 初雪</div>
+                <div class="font-mono text-[9.5px] tracking-[0.16em] text-slate-400 uppercase">SEOUL</div>
+                <div id="seoul-live-clock" class="font-mono text-xs font-medium text-sky-700 mt-1 tabular-nums">--:--:--</div>
               </div>
             </div>
-            <div class="shrink-0 flex flex-col items-start sm:items-end">
+            <div class="shrink-0">
               <img
                 src="./image/remote/winter-signature.png"
                 alt="Winter Handwritten Signature"
                 loading="lazy"
-                class="h-10 sm:h-11 w-auto object-contain opacity-80 select-none pointer-events-none"
+                class="h-10 sm:h-11 w-auto object-contain opacity-85 select-none pointer-events-none"
               />
-              <span class="font-mono text-[8.5px] tracking-[0.2em] text-slate-400 uppercase mt-0.5">AUTOGRAPH · 01.01</span>
             </div>
           </div>
         </div>
 
-        <!-- Bento 2：竖版杂志肖像卡 + 实时首尔时间胶囊（固定精致画幅比例，避免拉高左侧空白） -->
-        <div class="bento-card group lg:col-span-5 relative rounded-3xl overflow-hidden frosted-glass p-2.5 flex flex-col h-[420px] lg:h-auto lg:max-h-[500px]">
-          <div class="relative flex-1 rounded-2xl overflow-hidden bg-sky-100/70">
+        <!-- 右侧：干净无遮挡的 35mm 肖像主图（无堆砌标签） -->
+        <div class="lg:col-span-6 relative">
+          <div class="relative rounded-md overflow-hidden border border-slate-900/10 bg-sky-100/60 h-[440px] lg:h-[520px]">
             <img
               src="./image/remote/gallery-02.jpg"
               alt="Winter Editorial Portrait"
               loading="lazy"
-              class="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              class="w-full h-full object-cover object-top"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-midnight-900/75 via-midnight-900/10 to-transparent"></div>
-
-            <!-- 顶部实时首尔时间 & 冬日状态徽章 -->
-            <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 backdrop-blur-md font-mono text-[10px] tracking-[0.14em] text-[#1E293B] shadow-xs">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span>SEOUL <span id="seoul-live-clock" class="tabular-nums">--:--:--</span> KST</span>
-              </span>
-              <button type="button" id="winter-bday-badge" onclick="triggerWinterCelebration()" class="px-2.5 py-1 rounded-full bg-midnight-900/65 hover:bg-sky-600/85 backdrop-blur-md font-mono text-[9.5px] tracking-[0.16em] text-ice-200 uppercase tabular-nums transition-colors cursor-pointer" title="点击触发 01.01 冬日星光彩蛋">
-                01.01 WINTER DAY
-              </button>
-            </div>
-
-            <!-- 底部画报落款 -->
-            <div class="absolute bottom-4 left-4 right-4 text-white">
-              <div class="font-mono text-[9.5px] tracking-[0.22em] text-ice-200/90 uppercase">AESPA MAIN VOCALIST · BUSAN</div>
-              <div class="font-display italic text-2xl sm:text-3xl leading-tight mt-0.5">Kim Min-jeong</div>
-              <div class="mt-2.5 flex flex-wrap gap-1.5">
-                <span class="px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 font-mono text-[9.5px] tracking-wider text-white/95">CRYSTAL VOCAL</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 font-mono text-[9.5px] tracking-wider text-white/95">35MM MUSE</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 font-mono text-[9.5px] tracking-wider text-white/95">01.01</span>
-              </div>
-            </div>
+            <button type="button" id="winter-bday-badge" onclick="triggerWinterCelebration()" class="absolute bottom-3.5 right-3.5 px-2.5 py-1 rounded-sm bg-midnight-900/75 hover:bg-sky-700 backdrop-blur-sm font-mono text-[10px] tracking-[0.16em] text-white uppercase tabular-nums transition-colors cursor-pointer" title="点击触发 01.01 初雪彩蛋">
+              01.01 WINTER DAY
+            </button>
           </div>
         </div>
       </div>
 
-      <!-- 下半区：3 列模块化 Bento 视觉注脚卡 -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="bento-card craft-spotlight frosted-glass rounded-3xl p-6 flex flex-col justify-between gap-4 transition-transform duration-500 hover:-translate-y-1">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="font-mono text-[10px] tracking-[0.2em] text-sky-700 uppercase">NOTE 01 // VOCAL</span>
-              <span class="font-mono text-[10px] text-slate-400">CRYSTAL HIGH</span>
-            </div>
-            <h3 class="font-serif text-base font-semibold text-[#1E293B]">清澈带锋芒的标志性高音</h3>
-            <p class="font-sans text-xs sm:text-[13px] text-[#475569] mt-2 leading-relaxed">
-              高音区通透明亮而不刺耳，真假声切换轻盈无痕；既能撑起先锋舞曲的铁味张力，也能在抒情 OST 中流露细腻温柔的叙事感。
-            </p>
-          </div>
-          <!-- 视觉微件：音域声波标尺 -->
-          <div class="pt-3 border-t border-slate-200/65">
-            <div class="flex items-center justify-between font-mono text-[9px] tracking-[0.16em] text-slate-400 mb-1.5">
-              <span>WARM CHEST</span>
-              <span class="text-sky-700 font-semibold">METALLIC HEAD VOICE</span>
-            </div>
-            <div class="h-1.5 w-full rounded-full bg-slate-200/75 overflow-hidden">
-              <div class="h-full w-[86%] rounded-full bg-gradient-to-r from-sky-300 via-sky-500 to-indigo-500"></div>
-            </div>
-          </div>
+      <!-- 下半区：3 列开放式细线编辑栏（去掉相同大盒子与装饰性进度条，保留可视化的发色直达色板） -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-8 border-t border-slate-900/10">
+        <div class="space-y-2">
+          <h3 class="font-serif text-base font-semibold text-[#0F172A]">清澈带锋芒的标志性高音</h3>
+          <p class="font-sans text-[13px] text-[#475569] leading-[1.8]">
+            高音区通透明亮而不刺耳，真假声切换轻盈无痕；既能撑起先锋舞曲的张力，也能在抒情 OST 中流露细腻叙事感。
+          </p>
         </div>
 
-        <div class="bento-card craft-spotlight frosted-glass rounded-3xl p-6 flex flex-col justify-between gap-4 transition-transform duration-500 hover:-translate-y-1">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="font-mono text-[10px] tracking-[0.2em] text-sky-700 uppercase">NOTE 02 // DUALITY</span>
-              <span class="font-mono text-[10px] text-slate-400">COOL &amp; WARM</span>
-            </div>
-            <h3 class="font-serif text-base font-semibold text-[#1E293B]">舞台冷冽掌控与台下柔和反差</h3>
-            <p class="font-sans text-xs sm:text-[13px] text-[#475569] mt-2 leading-relaxed">
-              聚光灯下是眼神凌厉、动作利落如刀锋的直拍名场面制造机；退回幕后则是说话轻软、笑眼弯弯的冬日小狗系反差性格。
-            </p>
-          </div>
-          <!-- 视觉微件：双面气场标签 -->
-          <div class="pt-3 border-t border-slate-200/65 flex items-center justify-between gap-2 font-mono text-[10px]">
-            <span class="px-2.5 py-1 rounded-full bg-midnight-900/90 text-ice-200">ON STAGE · 锋芒</span>
-            <span class="text-slate-300">⇄</span>
-            <span class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-sky-700">OFF STAGE · 柔和</span>
-          </div>
+        <div class="space-y-2">
+          <h3 class="font-serif text-base font-semibold text-[#0F172A]">舞台锋芒与台下柔和反差</h3>
+          <p class="font-sans text-[13px] text-[#475569] leading-[1.8]">
+            聚光灯下眼神凌厉、动作干脆利落；退回幕后则是说话轻软、笑眼弯弯的冬日反差性格。
+          </p>
         </div>
 
-        <div class="bento-card craft-spotlight frosted-glass rounded-3xl p-6 flex flex-col justify-between gap-4 transition-transform duration-500 hover:-translate-y-1">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="font-mono text-[10px] tracking-[0.2em] text-sky-700 uppercase">NOTE 03 // PALETTE</span>
-              <span class="font-mono text-[10px] text-slate-400">35MM CHAMELEON</span>
-            </div>
-            <h3 class="font-serif text-base font-semibold text-[#1E293B]">每次回归都重塑视觉章节</h3>
-            <p class="font-sans text-xs sm:text-[13px] text-[#475569] mt-2 leading-relaxed">
-              从一刀切黑短发、初夏栗棕短发、炽烈长红发到精灵金发与极简冷银，每一次回归都定义独立的色彩记忆点。
-            </p>
-          </div>
-          <!-- 视觉微件：可点击五大回归发色色板（点击直达对应时期舞台档案） -->
-          <div class="pt-3 border-t border-slate-200/65 flex items-center justify-between">
-            <span class="font-mono text-[9px] tracking-[0.16em] text-slate-400 uppercase">CLICK SWATCH · 5 ERAS</span>
-            <div class="flex items-center gap-1.5" aria-label="五大回归造型色板">
-              <button type="button" onclick="openStageModal('savage')" class="w-4 h-4 rounded-full bg-[#18181B] border border-white shadow-xs hover:scale-125 transition-transform cursor-pointer" title="点击查看 Savage · 一刀切黑短发"></button>
-              <button type="button" onclick="openStageModal('spicy')" class="w-4 h-4 rounded-full bg-[#7C4A32] border border-white shadow-xs hover:scale-125 transition-transform cursor-pointer" title="点击查看 Spicy · 栗棕短发"></button>
-              <button type="button" onclick="openStageModal('drama')" class="w-4 h-4 rounded-full bg-[#B91C1C] border border-white shadow-xs hover:scale-125 transition-transform cursor-pointer" title="点击查看 Drama · 炽烈红发"></button>
-              <button type="button" onclick="openStageModal('supernova')" class="w-4 h-4 rounded-full bg-[#FDE68A] border border-white shadow-xs hover:scale-125 transition-transform cursor-pointer" title="点击查看 Supernova · 精灵金发"></button>
-              <button type="button" onclick="openStageModal('whiplash')" class="w-4 h-4 rounded-full bg-[#CBD5E1] border border-white shadow-xs hover:scale-125 transition-transform cursor-pointer" title="点击查看 Whiplash · 冷冽银灰"></button>
-            </div>
+        <div class="space-y-3">
+          <h3 class="font-serif text-base font-semibold text-[#0F172A]">五大回归造型色板</h3>
+          <div class="flex items-center gap-2.5 pt-1" aria-label="五大回归造型色板">
+            <button type="button" onclick="openStageModal('savage')" class="group flex items-center gap-1.5 px-2 py-1 rounded-sm border border-slate-900/12 bg-white/70 hover:bg-white transition-colors cursor-pointer" title="Savage · 一刀切黑短发">
+              <span class="w-3 h-3 rounded-full bg-[#18181B]"></span>
+              <span class="font-mono text-[10px] text-slate-700">21</span>
+            </button>
+            <button type="button" onclick="openStageModal('spicy')" class="group flex items-center gap-1.5 px-2 py-1 rounded-sm border border-slate-900/12 bg-white/70 hover:bg-white transition-colors cursor-pointer" title="Spicy · 栗棕短发">
+              <span class="w-3 h-3 rounded-full bg-[#7C4A32]"></span>
+              <span class="font-mono text-[10px] text-slate-700">23</span>
+            </button>
+            <button type="button" onclick="openStageModal('drama')" class="group flex items-center gap-1.5 px-2 py-1 rounded-sm border border-slate-900/12 bg-white/70 hover:bg-white transition-colors cursor-pointer" title="Drama · 炽烈红发">
+              <span class="w-3 h-3 rounded-full bg-[#B91C1C]"></span>
+              <span class="font-mono text-[10px] text-slate-700">23</span>
+            </button>
+            <button type="button" onclick="openStageModal('supernova')" class="group flex items-center gap-1.5 px-2 py-1 rounded-sm border border-slate-900/12 bg-white/70 hover:bg-white transition-colors cursor-pointer" title="Supernova · 精灵金发">
+              <span class="w-3 h-3 rounded-full bg-[#EAB308]"></span>
+              <span class="font-mono text-[10px] text-slate-700">24</span>
+            </button>
+            <button type="button" onclick="openStageModal('whiplash')" class="group flex items-center gap-1.5 px-2 py-1 rounded-sm border border-slate-900/12 bg-white/70 hover:bg-white transition-colors cursor-pointer" title="Whiplash · 冷冽银灰">
+              <span class="w-3 h-3 rounded-full bg-[#94A3B8]"></span>
+              <span class="font-mono text-[10px] text-slate-700">25</span>
+            </button>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Round 3 (v6.3): 借鉴 YouTube Olivier Larose 逐字滚动点亮宣言带（Editorial Scroll-Scrubbed Statement） -->
-  <section id="editorial-statement" class="relative z-20 py-14 md:py-20 px-5 sm:px-8 max-w-5xl mx-auto text-center">
-    <div class="flex items-center justify-center gap-4 text-[10px] font-mono tracking-[0.24em] text-slate-400/90 uppercase select-none mb-7">
-      <span>WINTER MONOGRAPH · VOL. 01</span>
-      <span class="font-display italic text-sm text-sky-600/80 normal-case tracking-normal">§</span>
-      <span class="hidden sm:inline">35MM · PORTRA 400</span>
-    </div>
-    <p id="scroll-reveal-manifesto" class="scroll-reveal-manifesto font-serif text-2xl sm:text-3xl md:text-[2.15rem] leading-[1.7] tracking-wide text-[#1E293B] font-medium">
+  <!-- 逐字滚动点亮宣言带（纯净留白，去掉多余标签与统计数字） -->
+  <section id="editorial-statement" class="relative z-20 py-20 md:py-28 px-5 sm:px-8 max-w-4xl mx-auto text-center">
+    <p id="scroll-reveal-manifesto" class="scroll-reveal-manifesto font-serif text-2xl sm:text-3xl md:text-[2.15rem] leading-[1.75] tracking-wide text-[#0F172A] font-medium">
       清澈如新岁初雪，锋芒如午夜星轨；在三十五毫米的显影时光里，每一帧舞台呼吸与温柔笑意，都是金冬天写给冬日的银白情诗。
     </p>
-    <div class="mt-6 font-display italic text-sm sm:text-base text-sky-700/85 tracking-wide">
-      “ Crystal timbre in the midnight glow — framed frame by frame on 35mm film. ”
-    </div>
-
-    <!-- Round 12 (v6.12): YouTube 摄影个人站标志性档案数字统计滚动计数条 -->
-    <div id="archive-stats-bar" class="mt-10 pt-8 border-t border-white/75 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-3xl mx-auto">
-      <div class="space-y-1">
-        <div class="font-display italic text-3xl sm:text-4xl font-semibold text-[#1E293B] tabular-nums">
-          <span class="stat-count" data-target="5" data-pad="2">05</span>
-        </div>
-        <div class="font-mono text-[9.5px] tracking-[0.2em] text-slate-500 uppercase">SIGNATURE ERAS</div>
-      </div>
-      <div class="space-y-1">
-        <div class="font-display italic text-3xl sm:text-4xl font-semibold text-[#1E293B] tabular-nums">
-          <span class="stat-count" data-target="20" data-pad="2">20</span>
-        </div>
-        <div class="font-mono text-[9.5px] tracking-[0.2em] text-slate-500 uppercase">35MM FRAMES</div>
-      </div>
-      <div class="space-y-1">
-        <div class="font-display italic text-3xl sm:text-4xl font-semibold text-[#1E293B] tabular-nums">
-          <span class="stat-count" data-target="18" data-pad="2">18</span>
-        </div>
-        <div class="font-mono text-[9.5px] tracking-[0.2em] text-slate-500 uppercase">HOLO CARDS</div>
-      </div>
-      <div class="space-y-1">
-        <div class="font-display italic text-3xl sm:text-4xl font-semibold text-sky-700 tabular-nums">
-          <span class="stat-count" data-target="5" data-pad="2">05</span>
-        </div>
-        <div class="font-mono text-[9.5px] tracking-[0.2em] text-slate-500 uppercase">VINYL TRACKS</div>
-      </div>
-    </div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 2. 模块 A：时代编年史 / ERA ARCHIVE（亮色杂志编辑风） -->
+  <!-- 2. 模块 A：时代编年史 / ERA ARCHIVE（非对称杂志分栏） -->
   <!-- ===================================================================== -->
-  <section id="era-archive" data-chapter-num="03" data-chapter-title="时代编年史" class="chapter-sheet relative z-20 py-20 md:py-24 px-5 sm:px-8 max-w-7xl mx-auto">
-    <div class="focus-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
-      <div>
-        <div class="font-mono text-[11px] tracking-[0.24em] text-sky-700 uppercase mb-3" data-scramble="CHAPTER 03 // ERA ARCHIVE · FIVE SIGNATURE CHAPTERS">
-          CHAPTER 03 // ERA ARCHIVE · FIVE SIGNATURE CHAPTERS
-        </div>
-        <h2 class="font-display italic text-4xl sm:text-5xl font-semibold text-[#1E293B]">
-          Era Archive <span class="font-serif not-italic text-2xl sm:text-3xl font-normal text-[#475569] ml-2">时代编年史</span>
-        </h2>
-        <p class="font-sans text-sm sm:text-base text-[#475569] mt-3 max-w-2xl leading-relaxed">
-          精选金冬天 2021–2025 五大代表舞台章节：从赛博旷野到极简先锋，以唱片封套与胶片档案重温不同时期的舞台概念、造型记忆与声乐高光。点击任意时期即可调阅完整档案。
-        </p>
-      </div>
+  <section id="era-archive" data-chapter-num="03" data-chapter-title="时代编年史" class="chapter-sheet relative z-20 py-16 md:py-24 px-5 sm:px-8 max-w-7xl mx-auto">
+    <div class="focus-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+      <h2 class="font-display italic text-4xl sm:text-5xl font-semibold text-[#0F172A]">
+        Era Archive <span class="font-serif not-italic text-2xl sm:text-3xl font-normal text-[#475569] ml-2">时代编年史</span>
+      </h2>
 
-      <!-- 时代筛选标签 + Cycle 25 视图切换 -->
+      <!-- 时代筛选标签 + 视图切换 -->
       <div class="flex flex-wrap items-center gap-2">
-        <div id="era-filter-bar" class="flex flex-wrap gap-2">
+        <div id="era-filter-bar" class="flex flex-wrap gap-1.5">
           <!-- JS 动态生成 -->
         </div>
         <button
           id="era-view-toggle"
           type="button"
-          class="px-3.5 py-1.5 rounded-full text-xs font-mono bg-white/85 backdrop-blur-md border border-sky-200/90 text-sky-700 hover:bg-white hover:border-sky-400 transition-all cursor-pointer whitespace-nowrap"
-          title="在杂志画册卡片与纸媒目录索引表之间切换"
+          class="px-3 py-1.5 rounded-md text-xs font-mono bg-white/80 border border-slate-900/12 text-slate-700 hover:bg-white hover:text-[#0F172A] transition-colors cursor-pointer whitespace-nowrap"
+          title="在画册与目录索引表之间切换"
         >
-          目录索引 ☰
+          目录视图
         </button>
       </div>
     </div>
 
-    <!-- Round 4 (v6.4): Awwwards 2020–2025 演艺里程碑节点时间轴（补齐 2020 出道起点，点击节点直达对应档案） -->
-    <div class="milestone-ribbon mb-10 frosted-glass rounded-2xl px-4 sm:px-6 py-4 overflow-x-auto">
+    <!-- 2020–2025 演艺里程碑节点时间轴（去外框，细线直接融入版面） -->
+    <div class="milestone-ribbon mb-10 py-4 border-y border-slate-900/10 overflow-x-auto">
       <div class="flex items-center justify-between min-w-[640px] gap-2 relative">
-        <div class="absolute left-6 right-6 top-[11px] h-px bg-gradient-to-r from-sky-300/40 via-sky-400/60 to-sky-300/40 pointer-events-none"></div>
-        <button type="button" onclick="showToast('2020.11.17 · 以《Black Mamba》正式出道，冬日故事的起点 ★')" class="milestone-node group relative z-10 flex flex-col items-center gap-1.5 px-2 cursor-pointer">
-          <span class="w-5 h-5 rounded-full bg-white border-2 border-sky-400 flex items-center justify-center shadow-xs group-hover:scale-115 transition-transform">
-            <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+        <div class="absolute left-6 right-6 top-[11px] h-px bg-slate-900/12 pointer-events-none"></div>
+        <button type="button" onclick="showToast('2020.11.17 · 以《Black Mamba》正式出道')" class="milestone-node group relative z-10 flex flex-col items-center gap-1.5 px-2 cursor-pointer">
+          <span class="w-4 h-4 rounded-full bg-white border-2 border-sky-600 flex items-center justify-center group-hover:scale-115 transition-transform">
+            <span class="w-1.5 h-1.5 rounded-full bg-sky-600"></span>
           </span>
           <span class="font-mono text-[10px] text-sky-700 font-semibold">2020.11</span>
-          <span class="font-serif text-[11px] text-[#475569] group-hover:text-[#1E293B]">Black Mamba 出道</span>
+          <span class="font-serif text-[11px] text-[#475569] group-hover:text-[#0F172A]">Black Mamba</span>
         </button>
         <button type="button" onclick="openStageModal('savage')" class="milestone-node group relative z-10 flex flex-col items-center gap-1.5 px-2 cursor-pointer">
-          <span class="w-5 h-5 rounded-full bg-white border-2 border-slate-400 group-hover:border-sky-500 flex items-center justify-center shadow-xs group-hover:scale-115 transition-transform">
+          <span class="w-4 h-4 rounded-full bg-white border-2 border-slate-400 group-hover:border-slate-900 flex items-center justify-center group-hover:scale-115 transition-transform">
             <span class="w-1.5 h-1.5 rounded-full bg-[#18181B]"></span>
           </span>
-          <span class="font-mono text-[10px] text-slate-500 group-hover:text-sky-700">2021.10</span>
-          <span class="font-serif text-[11px] text-[#475569] group-hover:text-[#1E293B]">Savage</span>
+          <span class="font-mono text-[10px] text-slate-500 group-hover:text-[#0F172A]">2021.10</span>
+          <span class="font-serif text-[11px] text-[#475569] group-hover:text-[#0F172A]">Savage</span>
         </button>
         <button type="button" onclick="openStageModal('spicy')" class="milestone-node group relative z-10 flex flex-col items-center gap-1.5 px-2 cursor-pointer">
-          <span class="w-5 h-5 rounded-full bg-white border-2 border-slate-400 group-hover:border-sky-500 flex items-center justify-center shadow-xs group-hover:scale-115 transition-transform">
+          <span class="w-4 h-4 rounded-full bg-white border-2 border-slate-400 group-hover:border-slate-900 flex items-center justify-center group-hover:scale-115 transition-transform">
             <span class="w-1.5 h-1.5 rounded-full bg-[#7C4A32]"></span>
           </span>
-          <span class="font-mono text-[10px] text-slate-500 group-hover:text-sky-700">2023.05</span>
-          <span class="font-serif text-[11px] text-[#475569] group-hover:text-[#1E293B]">Spicy</span>
+          <span class="font-mono text-[10px] text-slate-500 group-hover:text-[#0F172A]">2023.05</span>
+          <span class="font-serif text-[11px] text-[#475569] group-hover:text-[#0F172A]">Spicy</span>
         </button>
         <button type="button" onclick="openStageModal('drama')" class="milestone-node group relative z-10 flex flex-col items-center gap-1.5 px-2 cursor-pointer">
-          <span class="w-5 h-5 rounded-full bg-white border-2 border-slate-400 group-hover:border-sky-500 flex items-center justify-center shadow-xs group-hover:scale-115 transition-transform">
+          <span class="w-4 h-4 rounded-full bg-white border-2 border-slate-400 group-hover:border-slate-900 flex items-center justify-center group-hover:scale-115 transition-transform">
             <span class="w-1.5 h-1.5 rounded-full bg-[#B91C1C]"></span>
           </span>
-          <span class="font-mono text-[10px] text-slate-500 group-hover:text-sky-700">2023.11</span>
-          <span class="font-serif text-[11px] text-[#475569] group-hover:text-[#1E293B]">Drama</span>
+          <span class="font-mono text-[10px] text-slate-500 group-hover:text-[#0F172A]">2023.11</span>
+          <span class="font-serif text-[11px] text-[#475569] group-hover:text-[#0F172A]">Drama</span>
         </button>
         <button type="button" onclick="openStageModal('supernova')" class="milestone-node group relative z-10 flex flex-col items-center gap-1.5 px-2 cursor-pointer">
-          <span class="w-5 h-5 rounded-full bg-white border-2 border-slate-400 group-hover:border-sky-500 flex items-center justify-center shadow-xs group-hover:scale-115 transition-transform">
-            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+          <span class="w-4 h-4 rounded-full bg-white border-2 border-slate-400 group-hover:border-slate-900 flex items-center justify-center group-hover:scale-115 transition-transform">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
           </span>
-          <span class="font-mono text-[10px] text-slate-500 group-hover:text-sky-700">2024.05</span>
-          <span class="font-serif text-[11px] text-[#475569] group-hover:text-[#1E293B]">Supernova</span>
+          <span class="font-mono text-[10px] text-slate-500 group-hover:text-[#0F172A]">2024.05</span>
+          <span class="font-serif text-[11px] text-[#475569] group-hover:text-[#0F172A]">Supernova</span>
         </button>
         <button type="button" onclick="openStageModal('whiplash')" class="milestone-node group relative z-10 flex flex-col items-center gap-1.5 px-2 cursor-pointer">
-          <span class="w-5 h-5 rounded-full bg-white border-2 border-slate-400 group-hover:border-sky-500 flex items-center justify-center shadow-xs group-hover:scale-115 transition-transform">
-            <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+          <span class="w-4 h-4 rounded-full bg-white border-2 border-slate-400 group-hover:border-slate-900 flex items-center justify-center group-hover:scale-115 transition-transform">
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
           </span>
-          <span class="font-mono text-[10px] text-slate-500 group-hover:text-sky-700">2024.10</span>
-          <span class="font-serif text-[11px] text-[#475569] group-hover:text-[#1E293B]">Whiplash &amp; Spark</span>
+          <span class="font-mono text-[10px] text-slate-500 group-hover:text-[#0F172A]">2024.10</span>
+          <span class="font-serif text-[11px] text-[#475569] group-hover:text-[#0F172A]">Whiplash &amp; Spark</span>
         </button>
       </div>
     </div>
 
-    <!-- 杂志分栏卡片网格（末行不足 3 张时自动居中） -->
-    <div id="era-cards-grid" class="flex flex-wrap justify-center gap-7">
+    <!-- 非对称杂志分栏网格（12 列：首行 7+5，次行 4+4+4，打破千篇一律等大卡片） -->
+    <div id="era-cards-grid" class="grid grid-cols-1 md:grid-cols-12 gap-6">
       <!-- JS 动态生成 -->
     </div>
 
-    <!-- Cycle 25: Awwwards 纸媒编年史目录索引表（支持光标悬浮预览） -->
-    <div id="era-index-table" class="hidden frosted-glass rounded-3xl overflow-hidden px-5 sm:px-8 py-4">
-      <div class="grid grid-cols-12 gap-4 py-3 border-b-2 border-[#1E293B]/15 font-mono text-[10px] tracking-[0.2em] text-slate-400 uppercase">
-        <div class="col-span-3 sm:col-span-2">YEAR / FRAME</div>
+    <!-- 纸媒编年史目录索引表 -->
+    <div id="era-index-table" class="hidden border-y border-slate-900/12 py-2">
+      <div class="grid grid-cols-12 gap-4 py-3 border-b border-slate-900/15 font-mono text-[10px] tracking-[0.2em] text-slate-400 uppercase">
+        <div class="col-span-3 sm:col-span-2">YEAR</div>
         <div class="col-span-9 sm:col-span-5">ERA &amp; CONCEPT</div>
-        <div class="hidden sm:block sm:col-span-3">KEY TRACKS</div>
+        <div class="hidden sm:block sm:col-span-3">TRACKS</div>
         <div class="hidden sm:block sm:col-span-2 text-right">TONE</div>
       </div>
-      <div id="era-index-rows" class="divide-y divide-slate-200/70">
+      <div id="era-index-rows" class="divide-y divide-slate-900/8">
         <!-- JS 动态生成 -->
       </div>
     </div>
@@ -722,87 +601,72 @@
   <!-- ===================================================================== -->
   <section id="darkroom-gallery" data-chapter-num="04" data-chapter-title="冬夜胶片暗房" class="chapter-sheet chapter-sheet--darkroom relative z-20 bg-midnight-900 text-snow py-24 md:py-32 overflow-hidden">
     <!-- 暗房顶部与底部极细胶片齿孔装饰 -->
-    <div class="absolute top-3 left-0 right-0 h-3 film-sprockets opacity-80 pointer-events-none"></div>
-    <div class="absolute bottom-3 left-0 right-0 h-3 film-sprockets opacity-80 pointer-events-none"></div>
-    <!-- 暗房冰蓝微光 -->
-    <div class="pointer-events-none absolute top-1/4 -left-32 w-[500px] h-[500px] rounded-full ambient-glow-night"></div>
-    <div class="pointer-events-none absolute bottom-10 -right-32 w-[540px] h-[540px] rounded-full ambient-glow-night"></div>
+    <div class="absolute top-3 left-0 right-0 h-3 film-sprockets opacity-75 pointer-events-none"></div>
+    <div class="absolute bottom-3 left-0 right-0 h-3 film-sprockets opacity-75 pointer-events-none"></div>
 
     <div class="max-w-7xl mx-auto px-5 sm:px-8 relative">
       <div class="focus-reveal flex flex-col gap-6 mb-8">
-        <div>
-          <div class="font-mono text-[11px] tracking-[0.24em] text-ice-300 uppercase mb-3" data-scramble="CHAPTER 04 // 35MM DARKROOM · 20 FRAMES">
-            CHAPTER 04 // 35MM DARKROOM · 20 FRAMES
-          </div>
-          <h2 class="font-display italic text-4xl sm:text-5xl font-semibold text-white">
-            Midnight Darkroom <span class="font-serif not-italic text-2xl sm:text-3xl font-normal text-ice-200/80 ml-2">冬夜胶片暗房</span>
-          </h2>
-          <p class="font-sans text-sm sm:text-base text-slate-400 mt-3 max-w-2xl leading-relaxed">
-            二十帧精选舞台与珍藏胶片底片在暗房传送带上缓缓流动。悬停即可定格细赏、切换显影滤镜或直接下载原图，点击任意画面将以丝滑窗口展开全屏暗房灯箱。
-          </p>
-        </div>
+        <h2 class="font-display italic text-4xl sm:text-5xl font-semibold text-white">
+          Midnight Darkroom <span class="font-serif not-italic text-2xl sm:text-3xl font-normal text-ice-200/80 ml-2">冬夜胶片暗房</span>
+        </h2>
 
-        <!-- 4 种暗房滤镜切换器 + 传送带控制（单行舒展排版，消除孤立折行按钮） -->
+        <!-- 4 种暗房滤镜切换器 + 传送带控制（简洁直白，无多余符号） -->
         <div class="flex flex-wrap items-center gap-1.5 self-start">
-          <div id="darkroom-filter-group" class="relative inline-flex flex-wrap gap-0.5 p-1 rounded-2xl bg-midnight-800/90 border border-slate-700/70">
+          <div id="darkroom-filter-group" class="relative inline-flex flex-wrap gap-0.5 p-1 rounded-lg bg-midnight-800 border border-slate-700/70">
             <span id="darkroom-filter-pill" class="darkroom-filter-pill" aria-hidden="true"></span>
-            <button type="button" data-filter="natural" class="darkroom-filter-btn relative z-10 px-2.5 py-1.5 rounded-xl text-xs font-sans text-midnight-900 font-medium transition-colors cursor-pointer">
+            <button type="button" data-filter="natural" class="darkroom-filter-btn relative z-10 px-2.5 py-1.5 rounded-md text-xs font-sans text-midnight-900 font-medium transition-colors cursor-pointer">
               雪日原片
             </button>
-            <button type="button" data-filter="fuji" class="darkroom-filter-btn relative z-10 px-2.5 py-1.5 rounded-xl text-xs font-sans text-slate-300 hover:text-white transition-colors cursor-pointer">
+            <button type="button" data-filter="fuji" class="darkroom-filter-btn relative z-10 px-2.5 py-1.5 rounded-md text-xs font-sans text-slate-300 hover:text-white transition-colors cursor-pointer">
               富士冷调
             </button>
-            <button type="button" data-filter="grain" class="darkroom-filter-btn relative z-10 px-2.5 py-1.5 rounded-xl text-xs font-sans text-slate-300 hover:text-white transition-colors cursor-pointer">
+            <button type="button" data-filter="grain" class="darkroom-filter-btn relative z-10 px-2.5 py-1.5 rounded-md text-xs font-sans text-slate-300 hover:text-white transition-colors cursor-pointer">
               胶片颗粒
             </button>
-            <button type="button" data-filter="polaroid" class="darkroom-filter-btn relative z-10 px-2.5 py-1.5 rounded-xl text-xs font-sans text-slate-300 hover:text-white transition-colors cursor-pointer">
+            <button type="button" data-filter="polaroid" class="darkroom-filter-btn relative z-10 px-2.5 py-1.5 rounded-md text-xs font-sans text-slate-300 hover:text-white transition-colors cursor-pointer">
               复古拍立得
             </button>
           </div>
           <button
             id="belt-speed-btn"
             type="button"
-            class="px-2.5 py-1.5 rounded-2xl bg-midnight-800/90 border border-slate-700/70 text-[11px] font-mono text-slate-300 hover:border-ice-300/70 hover:text-white transition-all cursor-pointer whitespace-nowrap"
+            class="px-2.5 py-1.5 rounded-md bg-midnight-800 border border-slate-700/70 text-[11px] font-mono text-slate-300 hover:border-ice-300/70 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
             title="切换传送带巡航速度"
           >
-            1.0× 巡航
+            1.0×
           </button>
           <button
             id="belt-toggle-btn"
             type="button"
-            class="px-2.5 py-1.5 rounded-2xl bg-midnight-800/90 border border-slate-700/70 text-[11px] font-mono text-ice-200 hover:border-ice-300/70 hover:text-white transition-all cursor-pointer whitespace-nowrap"
+            class="px-2.5 py-1.5 rounded-md bg-midnight-800 border border-slate-700/70 text-[11px] font-mono text-ice-200 hover:border-ice-300/70 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
           >
-            PAUSE BELT ❚❚
+            暂停
           </button>
           <button
             id="darkroom-view-btn"
             type="button"
-            class="px-2.5 py-1.5 rounded-2xl bg-midnight-800/90 border border-slate-700/70 text-[11px] font-mono text-amber-200/90 hover:border-amber-300/70 hover:text-white transition-all cursor-pointer whitespace-nowrap"
-            title="在 35mm 胶片传送带与全览印样灯箱之间切换"
+            class="px-2.5 py-1.5 rounded-md bg-midnight-800 border border-slate-700/70 text-[11px] font-mono text-amber-200/90 hover:border-amber-300/70 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
           >
-            印样灯箱 ⊞
+            印样表
           </button>
           <button
             id="darkroom-trail-btn"
             type="button"
-            class="px-2.5 py-1.5 rounded-2xl bg-midnight-800/90 border border-slate-700/70 text-[11px] font-mono text-sky-200/90 hover:border-sky-300/70 hover:text-white transition-all cursor-pointer whitespace-nowrap"
-            title="开启 Codegrid 风格鼠标光影拖尾暗房画布"
+            class="px-2.5 py-1.5 rounded-md bg-midnight-800 border border-slate-700/70 text-[11px] font-mono text-sky-200/90 hover:border-sky-300/70 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
           >
-            光影拖尾 ✦
+            光影拖尾
           </button>
           <button
             id="darkroom-compare-btn"
             type="button"
-            class="px-2.5 py-1.5 rounded-2xl bg-midnight-800/90 border border-slate-700/70 text-[11px] font-mono text-emerald-200/90 hover:border-emerald-300/70 hover:text-white transition-all cursor-pointer whitespace-nowrap"
-            title="拖动滑杆左右对比 35mm 原片与暗房胶片显影色调"
+            class="px-2.5 py-1.5 rounded-md bg-midnight-800 border border-slate-700/70 text-[11px] font-mono text-emerald-200/90 hover:border-emerald-300/70 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
           >
-            显影对比 ◧
+            显影对比
           </button>
           <button
             id="shutter-sfx-btn"
             type="button"
-            class="px-2.5 py-1.5 rounded-2xl bg-midnight-800/90 border border-slate-700/70 text-[11px] font-mono text-slate-400 hover:border-ice-300/70 hover:text-white transition-all cursor-pointer whitespace-nowrap"
-            title="开启或关闭 35mm 机械快门声效（默认静音）"
+            class="px-2.5 py-1.5 rounded-md bg-midnight-800 border border-slate-700/70 text-[11px] font-mono text-slate-400 hover:border-ice-300/70 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
           >
             快门音 OFF
           </button>
@@ -919,34 +783,23 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 4. 模块 C：冬日纪念工坊 / PHOTOCARD & TICKET STUDIO（双栏互动核心） -->
+  <!-- 4. 模块 C：冬日纪念工坊 / PHOTOCARD & TICKET STUDIO -->
   <!-- ===================================================================== -->
   <section id="winter-studio" data-chapter-num="05" data-chapter-title="冬日纪念工坊" class="chapter-sheet relative z-20 py-24 md:py-32 px-5 sm:px-8 max-w-7xl mx-auto">
-    <div class="pointer-events-none absolute top-16 right-0 w-[460px] h-[460px] rounded-full ambient-glow-ice opacity-90"></div>
-
-    <div class="focus-reveal mb-14">
-      <div class="font-mono text-[11px] tracking-[0.24em] text-sky-700 uppercase mb-3" data-scramble="CHAPTER 05 // PHOTOCARD & TICKET STUDIO">
-        CHAPTER 05 // PHOTOCARD &amp; TICKET STUDIO
-      </div>
-      <h2 class="font-display italic text-4xl sm:text-5xl font-semibold text-[#1E293B]">
+    <div class="focus-reveal mb-10">
+      <h2 class="font-display italic text-4xl sm:text-5xl font-semibold text-[#0F172A]">
         Winter Studio <span class="font-serif not-italic text-2xl sm:text-3xl font-normal text-[#475569] ml-2">冬日纪念工坊</span>
       </h2>
-      <p class="font-sans text-sm sm:text-base text-[#475569] mt-3 max-w-2xl leading-relaxed">
-        在左侧抽取一张带有全息镭射反光的冬日限定小卡，或在右侧定制并保存你的专属 35mm 电子纪念票根。
-      </p>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
       <!-- 左侧：镭射小卡抽卡机 (5 columns) -->
-      <div class="focus-reveal lg:col-span-5 frosted-glass rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+      <div class="focus-reveal lg:col-span-5 frosted-glass rounded-lg p-6 sm:p-8 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between mb-6">
-            <div>
-              <div class="font-mono text-[10px] tracking-[0.2em] text-sky-700 uppercase">HOLOGRAPHIC GACHA</div>
-              <h3 class="font-serif text-xl font-semibold text-[#1E293B] mt-0.5">镭射限定小卡抽卡机</h3>
-            </div>
-            <span id="gacha-rarity-badge" class="px-2.5 py-1 rounded-full bg-white/80 border border-white font-mono text-[10px] text-sky-700">
-              SSR · 01/06
+            <h3 class="font-serif text-lg font-semibold text-[#0F172A]">镭射限定小卡</h3>
+            <span id="gacha-rarity-badge" class="px-2 py-0.5 rounded-sm bg-white border border-slate-900/10 font-mono text-[10px] text-sky-700">
+              SSR · 01/18
             </span>
           </div>
 
@@ -1001,27 +854,23 @@
         <button
           id="draw-photocard-btn"
           type="button"
-          class="mt-6 w-full py-3.5 rounded-2xl bg-midnight-900 text-white text-sm font-sans font-medium hover:bg-ice-600 transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer"
+          class="mt-6 w-full py-3 rounded-md bg-[#0F172A] text-white text-sm font-sans font-medium hover:bg-sky-700 transition-colors flex items-center justify-center gap-2 cursor-pointer"
         >
-          <span>✦</span>
           <span>抽取冬日限定小卡</span>
         </button>
       </div>
 
       <!-- 右侧：专属电子应援票根生成器 (7 columns) -->
-      <div class="focus-reveal lg:col-span-7 frosted-glass rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+      <div class="focus-reveal lg:col-span-7 frosted-glass rounded-lg p-6 sm:p-8 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between mb-6">
-            <div>
-              <div class="font-mono text-[10px] tracking-[0.2em] text-sky-700 uppercase">COMMEMORATIVE E-TICKET</div>
-              <h3 class="font-serif text-xl font-semibold text-[#1E293B] mt-0.5">专属电子应援票根生成器</h3>
-            </div>
-            <span class="font-mono text-[10px] text-slate-500">1200 × 560 PX</span>
+            <h3 class="font-serif text-lg font-semibold text-[#0F172A]">专属电子应援票根</h3>
+            <span class="font-mono text-[10px] text-slate-400">1200 × 560</span>
           </div>
 
           <!-- 实时 Canvas 预览 -->
-          <div class="rounded-2xl bg-white/50 p-3 sm:p-4 border border-dashed border-white mb-6">
-            <canvas id="ticket-canvas" class="w-full h-auto rounded-xl shadow-md bg-white"></canvas>
+          <div class="rounded-md bg-white/60 p-3 border border-slate-900/10 mb-6">
+            <canvas id="ticket-canvas" class="w-full h-auto rounded-sm bg-white"></canvas>
           </div>
 
           <!-- 票根定制表单 -->
@@ -1111,7 +960,7 @@
         <button
           id="download-ticket-btn"
           type="button"
-          class="mt-6 w-full py-3.5 rounded-2xl bg-gradient-to-r from-midnight-900 via-midnight-800 to-ice-600 text-white text-sm font-sans font-medium hover:opacity-95 transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+          class="mt-6 w-full py-3 rounded-md bg-[#0F172A] hover:bg-sky-700 text-white text-sm font-sans font-medium transition-colors flex items-center justify-center gap-2 cursor-pointer"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -1123,94 +972,79 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- Round 14 (v6.14): 借鉴 YouTube 个人站互动留言墙「冬日来信墙」(纯前端本地留存) -->
+  <!-- 冬日来信墙（去外层大盒，便签直接铺在雪地画布上） -->
   <!-- ===================================================================== -->
-  <section id="winter-letter-wall" class="relative z-20 pb-20 md:pb-24 px-5 sm:px-8 max-w-7xl mx-auto">
-    <div class="focus-reveal frosted-glass rounded-3xl p-7 sm:p-10">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-7 border-b border-slate-200/75">
-        <div>
-          <div class="flex flex-wrap items-center gap-2.5 mb-2">
-            <span class="font-mono text-[10.5px] tracking-[0.24em] text-sky-700 uppercase" data-scramble="FAN LETTERS // WINTER SNOWFALL GUESTBOOK">
-              FAN LETTERS // WINTER SNOWFALL GUESTBOOK
-            </span>
-            <span id="letter-wall-count" class="px-2 py-0.5 rounded-full bg-white/85 border border-sky-200/80 font-mono text-[9.5px] tracking-[0.14em] text-sky-700 tabular-nums">
-              06 NOTES
-            </span>
-          </div>
-          <h2 class="font-display italic text-3xl sm:text-4xl font-semibold text-[#1E293B]">
+  <section id="winter-letter-wall" class="relative z-20 pt-8 pb-20 md:pb-28 px-5 sm:px-8 max-w-7xl mx-auto">
+    <div class="focus-reveal pt-10 border-t border-slate-900/10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8">
+        <div class="flex items-baseline gap-3">
+          <h2 class="font-display italic text-3xl sm:text-4xl font-semibold text-[#0F172A]">
             Winter Letters <span class="inline-block font-serif not-italic text-xl sm:text-2xl font-normal text-[#475569] sm:ml-2">冬日来信墙</span>
           </h2>
-          <p class="font-sans text-xs sm:text-sm text-[#475569] mt-2 max-w-xl leading-relaxed">
-            把想对金冬天说的话折进雪日便签，贴在这面 35mm 纪念墙上（支持本地永久留存与点亮心动）。
-          </p>
+          <span id="letter-wall-count" class="font-mono text-[10px] tracking-[0.14em] text-slate-400 tabular-nums">
+            06 NOTES
+          </span>
         </div>
 
         <!-- 紧凑便签投递表单 -->
-        <form id="letter-wall-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
+        <form id="letter-wall-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full lg:w-auto">
           <input
             id="letter-author-input"
             type="text"
             maxlength="14"
-            placeholder="你的昵称（选填）"
-            class="sm:w-32 px-3.5 py-2.5 rounded-xl bg-white/85 border border-slate-200/90 text-xs text-[#1E293B] placeholder:text-slate-400 focus:outline-none focus:border-sky-400 transition-colors"
+            placeholder="昵称（选填）"
+            class="sm:w-32 px-3 py-2 rounded-md bg-white/85 border border-slate-900/12 text-xs text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-sky-600 transition-colors"
           />
           <input
             id="letter-text-input"
             type="text"
             maxlength="60"
             required
-            placeholder="写给金冬天的一句话（最多 60 字）..."
-            class="sm:w-64 md:w-72 px-3.5 py-2.5 rounded-xl bg-white/85 border border-slate-200/90 text-xs text-[#1E293B] placeholder:text-slate-400 focus:outline-none focus:border-sky-400 transition-colors"
+            placeholder="写给金冬天的一句话..."
+            class="sm:w-64 md:w-72 px-3 py-2 rounded-md bg-white/85 border border-slate-900/12 text-xs text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-sky-600 transition-colors"
           />
           <button
             type="submit"
-            class="cta-sweep cta-sweep--primary px-4 py-2.5 rounded-xl bg-[#0F172A] text-white font-sans text-xs font-medium shrink-0 cursor-pointer"
+            class="px-4 py-2 rounded-md bg-[#0F172A] hover:bg-sky-700 text-white font-sans text-xs font-medium shrink-0 transition-colors cursor-pointer"
           >
-            <span class="relative z-10">贴上雪墙 ✦</span>
+            贴上便签
           </button>
           <button
             id="letter-shuffle-btn"
             type="button"
-            class="px-3 py-2.5 rounded-xl bg-white/80 hover:bg-white border border-slate-200/90 font-mono text-[11px] text-slate-600 hover:text-sky-700 transition-colors shrink-0 cursor-pointer"
-            title="随机重排便签角度与顺序"
+            class="px-3 py-2 rounded-md bg-white/80 hover:bg-white border border-slate-900/12 font-mono text-[11px] text-slate-600 hover:text-[#0F172A] transition-colors shrink-0 cursor-pointer"
+            title="随机重排"
           >
-            ↻
+            重排
           </button>
         </form>
       </div>
 
-      <!-- Round 28 (v6.28): 一键灵感寄语胶囊（点击自动填入输入框，方便快速贴便签） -->
-      <div class="mt-4 flex flex-wrap items-center gap-2">
-        <span class="font-mono text-[9.5px] tracking-[0.18em] text-slate-400 uppercase mr-1">QUICK NOTE //</span>
-        <button type="button" onclick="fillLetterQuickPrompt('在零度以下的冬夜里，愿金冬天永远健康快乐 ★')" class="px-2.5 py-1 rounded-full bg-white/75 hover:bg-white border border-slate-200/80 font-sans text-[11px] text-[#475569] hover:text-sky-700 transition-colors cursor-pointer">“冬日初雪快乐 ★”</button>
-        <button type="button" onclick="fillLetterQuickPrompt('每次听《Spark》的高音都会起鸡皮疙瘩，冬日主唱永远封神！')" class="px-2.5 py-1 rounded-full bg-white/75 hover:bg-white border border-slate-200/80 font-sans text-[11px] text-[#475569] hover:text-sky-700 transition-colors cursor-pointer">“Spark 高音封神”</button>
-        <button type="button" onclick="fillLetterQuickPrompt('期待在下一场巡演灯海里，再一次听见你的清澈现场 ✦')" class="px-2.5 py-1 rounded-full bg-white/75 hover:bg-white border border-slate-200/80 font-sans text-[11px] text-[#475569] hover:text-sky-700 transition-colors cursor-pointer">“期待下次巡演相见”</button>
+      <!-- 一键灵感寄语 -->
+      <div class="flex flex-wrap items-center gap-2 pb-6">
+        <button type="button" onclick="fillLetterQuickPrompt('在零度以下的冬夜里，愿金冬天永远健康快乐')" class="px-2.5 py-1 rounded-sm bg-white/70 hover:bg-white border border-slate-900/10 font-sans text-[11px] text-[#475569] hover:text-[#0F172A] transition-colors cursor-pointer">冬日初雪快乐</button>
+        <button type="button" onclick="fillLetterQuickPrompt('每次听《Spark》的高音都会起鸡皮疙瘩，冬日主唱永远封神')" class="px-2.5 py-1 rounded-sm bg-white/70 hover:bg-white border border-slate-900/10 font-sans text-[11px] text-[#475569] hover:text-[#0F172A] transition-colors cursor-pointer">Spark 高音封神</button>
+        <button type="button" onclick="fillLetterQuickPrompt('期待在下一场巡演灯海里，再一次听见你的清澈现场')" class="px-2.5 py-1 rounded-sm bg-white/70 hover:bg-white border border-slate-900/10 font-sans text-[11px] text-[#475569] hover:text-[#0F172A] transition-colors cursor-pointer">期待下次巡演相见</button>
       </div>
 
-      <div id="letter-wall-grid" class="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-        <!-- JS 动态渲染 6 张预设冬日便签 + 用户本地新贴便签 -->
+      <div id="letter-wall-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- JS 动态渲染 -->
       </div>
     </div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- Round 7 (v6.7): 借鉴 YouTube Awwwards 极简纸媒问答手风琴 (0fr → 1fr) -->
+  <!-- 极简纸媒问答手风琴（去外层大盒，直接细线排布） -->
   <!-- ===================================================================== -->
-  <section id="winter-notes-faq" class="relative z-20 pb-20 md:pb-24 px-5 sm:px-8 max-w-5xl mx-auto">
-    <div class="focus-reveal frosted-glass rounded-3xl p-7 sm:p-10">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-slate-200/75">
-        <div>
-          <div class="font-mono text-[10.5px] tracking-[0.24em] text-sky-700 uppercase mb-2" data-scramble="LINER NOTES // WINTER TRIVIA & ARCHIVE GUIDE">
-            LINER NOTES // WINTER TRIVIA &amp; ARCHIVE GUIDE
-          </div>
-          <h2 class="font-display italic text-3xl sm:text-4xl font-semibold text-[#1E293B]">
-            Archive Q&amp;A <span class="inline-block font-serif not-italic text-lg sm:text-xl font-normal text-[#475569] sm:ml-2">冬日手记与档案指南</span>
-          </h2>
-        </div>
-        <span class="font-mono text-[10px] tracking-[0.18em] text-slate-400 uppercase">04 NOTES · CLICK TO EXPAND</span>
+  <section id="winter-notes-faq" class="relative z-20 pb-24 md:pb-32 px-5 sm:px-8 max-w-4xl mx-auto">
+    <div class="focus-reveal pt-10 border-t border-slate-900/10">
+      <div class="pb-6">
+        <h2 class="font-display italic text-3xl sm:text-4xl font-semibold text-[#0F172A]">
+          Archive Q&amp;A <span class="inline-block font-serif not-italic text-lg sm:text-xl font-normal text-[#475569] sm:ml-2">冬日手记</span>
+        </h2>
       </div>
 
-      <div id="winter-accordion" class="divide-y divide-slate-200/70">
+      <div id="winter-accordion" class="divide-y divide-slate-900/10 border-y border-slate-900/10">
         <div class="acc-item is-open">
           <button type="button" class="acc-trigger w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer" aria-expanded="true">
             <span class="flex items-baseline gap-3.5">
@@ -1709,7 +1543,7 @@
   <!-- ===================================================================== -->
   <!-- 核心脚本 -->
   <!-- ===================================================================== -->
-  <script src="./data/config.js?v=707"></script>
-  <script src="./scripts/app.js?v=707"></script>
+  <script src="./data/config.js?v=800"></script>
+  <script src="./scripts/app.js?v=800"></script>
 </body>
 </html>
