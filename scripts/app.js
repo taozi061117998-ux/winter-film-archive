@@ -792,6 +792,7 @@ function setEraFilter(key) {
   activeEra = key;
   renderEraFilters();
   renderEraCards();
+  if (typeof window.gsapAnimateEraCards === 'function') window.gsapAnimateEraCards();
 }
 
 function renderEraCards() {
@@ -1918,6 +1919,9 @@ document.getElementById('draw-photocard-btn').addEventListener('click', () => {
   setTimeout(() => {
     holoCard.classList.remove('is-flipping');
     holoCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+    if (typeof window.gsapAnimatePhotocardDraw === 'function') {
+      window.gsapAnimatePhotocardDraw(holoCard);
+    }
     showToast(`已抽中限定小卡 ${PHOTOCARD_POOL[currentCardIdx].serial}`);
   }, 650);
 });
@@ -2825,6 +2829,7 @@ function hydrateSmoothImages() {
 
 // v6.3: 借鉴 YouTube Olivier Larose 逐字滚动点亮宣言引擎 + 页脚巨幅排印聚光灯追踪
 (function initScrollRevealManifesto() {
+  if (window.gsap && window.ScrollTrigger) return;
   const el = document.getElementById('scroll-reveal-manifesto');
   if (!el) return;
   const text = el.textContent.trim();
@@ -3635,6 +3640,7 @@ function selectVinylShelfTrack(idx) {
 
 // v6.23: 借鉴 YouTube Awwwards 封面画框滚动景深微视差（轻盈上浮，尊重减弱动态偏好）
 (function initHeroCoverParallax() {
+  if (window.gsap && window.ScrollTrigger) return;
   const stage = document.getElementById('hero-photo-stage');
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!stage || reduceMotion) return;
@@ -3839,6 +3845,7 @@ function spawnHeartBurst(anchorEl) {
 
 // v7.5: 精细指针设备上的磁吸微弹性按钮交互（Hero CTA 与返回顶部环形进度钮）
 (function initMagneticControls() {
+  if (window.gsap) return;
   const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!finePointer || reduceMotion) return;
