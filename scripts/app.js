@@ -413,6 +413,15 @@ vinylAudio.defaultPlaybackRate = 1.0;
 vinylAudio.playbackRate = 1.0;
 if ('preservesPitch' in vinylAudio) vinylAudio.preservesPitch = true;
 
+// v9.2: 防止浏览器倍速扩展（如 Global Speed / Video Speed Controller）强行篡改音频播放速率
+function enforceNormalPlaybackRate() {
+  if (vinylAudio.defaultPlaybackRate !== 1.0) vinylAudio.defaultPlaybackRate = 1.0;
+  if (vinylAudio.playbackRate !== 1.0) vinylAudio.playbackRate = 1.0;
+}
+vinylAudio.addEventListener('ratechange', enforceNormalPlaybackRate);
+vinylAudio.addEventListener('play', enforceNormalPlaybackRate);
+vinylAudio.addEventListener('playing', enforceNormalPlaybackRate);
+
 const vinylBtn = document.getElementById('vinyl-toggle-btn');
 const vinylNextBtn = document.getElementById('vinyl-next-btn');
 const vinylProgressWrap = document.getElementById('vinyl-progress-wrap');
