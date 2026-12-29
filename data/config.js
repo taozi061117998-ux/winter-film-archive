@@ -82,7 +82,7 @@ function loadImageConfig() {
  * =========================================================================
  */
 const VINYL_TRACKS = [
-  { title: 'Spark (Winter Solo)', mood: '2024 · 清澈星河抒情氛围', liner: '“ 在漫天星火里，听见冬日最清澈的心跳 ”', duration: '03:28', aura: 'rgba(125, 211, 252, 0.58)', src: './audio/aespa - Spark (WINTER Solo).mp3' },
+  { title: 'Spark (Winter Solo)', mood: '2024 · 清澈星河抒情氛围', liner: '“ 在漫天星火里，听见冬日最清澈的心跳 ”', duration: '03:21', aura: 'rgba(125, 211, 252, 0.58)', src: './audio/aespa - Spark (WINTER Solo).mp3' },
   { title: 'Supernova', mood: '2024 · 末世星尘与灵动咬字', liner: '“ 如超新星骤然点亮整片银白宇宙 ”', duration: '02:58', aura: 'rgba(56, 189, 248, 0.54)', src: './audio/aespa - Supernova.mp3' },
   { title: 'Drama', mood: '2023 · 炽烈红发与戏剧张力', liner: '“ 一记凌厉回眸，掀起银幕级戏剧风暴 ”', duration: '03:34', aura: 'rgba(244, 63, 94, 0.36)', src: './audio/aespa - Drama.mp3' },
   { title: 'Whiplash', mood: '2024 · 极简先锋冷冽节拍', liner: '“ 在极简冷银节拍里定格绝对舞台锋芒 ”', duration: '03:03', aura: 'rgba(148, 163, 184, 0.50)', src: './audio/aespa - Whiplash.mp3' },

@@ -409,6 +409,9 @@ let loadedTrackIndex = -1;
 const vinylAudio = new Audio();
 vinylAudio.preload = 'metadata';
 vinylAudio.volume = 0.85;
+vinylAudio.defaultPlaybackRate = 1.0;
+vinylAudio.playbackRate = 1.0;
+if ('preservesPitch' in vinylAudio) vinylAudio.preservesPitch = true;
 
 const vinylBtn = document.getElementById('vinyl-toggle-btn');
 const vinylNextBtn = document.getElementById('vinyl-next-btn');
@@ -428,6 +431,8 @@ function loadTrack(idx) {
   if (!track) return;
   if (loadedTrackIndex !== idx) {
     vinylAudio.src = encodeURI(track.src);
+    vinylAudio.defaultPlaybackRate = 1.0;
+    vinylAudio.playbackRate = 1.0;
     vinylAudio.load();
     loadedTrackIndex = idx;
     if (vinylProgressBar) vinylProgressBar.style.width = '0%';
@@ -441,21 +446,10 @@ let vinylAnalyser = null;
 let vinylFreqData = null;
 let vinylPulseRaf = null;
 
+// v9.1: 使用浏览器原生 HTML5 Audio 管线直出原速音频，避免 Web Audio createMediaElementSource 在 48kHz 音频/部分声卡下引发重采样加速
 function ensureVinylAnalyser() {
-  if (vinylAnalyser || !window.AudioContext && !window.webkitAudioContext) return;
-  try {
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    vinylAudioCtx = new Ctx();
-    const src = vinylAudioCtx.createMediaElementSource(vinylAudio);
-    vinylAnalyser = vinylAudioCtx.createAnalyser();
-    vinylAnalyser.fftSize = 64;
-    vinylAnalyser.smoothingTimeConstant = 0.82;
-    src.connect(vinylAnalyser);
-    vinylAnalyser.connect(vinylAudioCtx.destination);
-    vinylFreqData = new Uint8Array(vinylAnalyser.frequencyBinCount);
-  } catch (e) {
-    vinylAnalyser = null;
-  }
+  vinylAudio.defaultPlaybackRate = 1.0;
+  vinylAudio.playbackRate = 1.0;
 }
 
 function startVinylAuraPulse() {
